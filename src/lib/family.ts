@@ -41,6 +41,18 @@ export function isGravestoneSrc(src?: string): boolean {
   return Boolean(src && src.includes('gravestone'))
 }
 
+export function isDocumentScanSrc(src?: string): boolean {
+  if (!src) return false
+  return (
+    src.includes('duma-') ||
+    src.includes('palestine-gazette') ||
+    src.includes('revision') ||
+    src.includes('marriage') ||
+    src.includes('cza_') ||
+    src.includes('klimovichi_duma')
+  )
+}
+
 export function personGravestoneImage(person: Person) {
   return person.images.find((image) => isGravestoneSrc(image.src))
 }

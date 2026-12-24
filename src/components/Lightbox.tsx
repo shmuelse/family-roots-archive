@@ -1,5 +1,5 @@
 import { assetUrl } from '../lib/assets'
-import { NLI_TIDHAR_CREDIT } from '../lib/family'
+import { isDocumentScanSrc, NLI_TIDHAR_CREDIT } from '../lib/family'
 
 interface LightboxProps {
   src: string
@@ -26,6 +26,9 @@ export function Lightbox({ src, caption, credit, transcription, pencilNote, onCl
         )}
         {src.includes('palestine-gazette') && (
           <p className="image-pencil-note">אפשר לגלול בתוך הסריקה כדי לקרוא את שורת שינוי השם: Prostakow Girsas אל Benarje Zwi Meir.</p>
+        )}
+        {isDocumentScanSrc(src) && !src.includes('duma-') && !src.includes('palestine-gazette') && (
+          <p className="image-pencil-note">אפשר לגלול בתוך הסריקה כדי לקרוא את הרשומה במלואה.</p>
         )}
         <figcaption>
           <span>{caption}</span>

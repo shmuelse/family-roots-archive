@@ -409,6 +409,10 @@ img { max-width: 100%; display: block; }
 }
 .drawer-images img[src*="duma-"],
 .drawer-images img[src*="palestine-gazette"],
+.drawer-images img[src*="revision"],
+.drawer-images img[src*="marriage"],
+.drawer-images img[src*="cza_"],
+.drawer-images img[src*="klimovichi_duma"],
 .archive-images.document-scans img {
   max-height: none;
   width: 100%;
@@ -420,7 +424,11 @@ img { max-width: 100%; display: block; }
   -webkit-overflow-scrolling: touch;
 }
 .lightbox img[src*="duma-"],
-.lightbox img[src*="palestine-gazette"] {
+.lightbox img[src*="palestine-gazette"],
+.lightbox img[src*="revision"],
+.lightbox img[src*="marriage"],
+.lightbox img[src*="cza_"],
+.lightbox img[src*="klimovichi_duma"] {
   max-height: none;
   width: 100%;
   max-width: 100%;
@@ -429,7 +437,11 @@ img { max-width: 100%; display: block; }
 }
 @media (max-width: 767px) {
   .lightbox img[src*="duma-"],
-  .lightbox img[src*="palestine-gazette"] {
+  .lightbox img[src*="palestine-gazette"],
+  .lightbox img[src*="revision"],
+  .lightbox img[src*="marriage"],
+  .lightbox img[src*="cza_"],
+  .lightbox img[src*="klimovichi_duma"] {
     width: 760px;
     max-width: none;
   }
@@ -516,13 +528,21 @@ th { background: #f6efe3; font-weight: 600; }
 }
 .lightbox figure { width: min(920px, 100%); display: grid; gap: 10px; }
 .lightbox:has(img[src*="duma-"]) figure,
-.lightbox:has(img[src*="palestine-gazette"]) figure {
+.lightbox:has(img[src*="palestine-gazette"]) figure,
+.lightbox:has(img[src*="revision"]) figure,
+.lightbox:has(img[src*="marriage"]) figure,
+.lightbox:has(img[src*="cza_"]) figure,
+.lightbox:has(img[src*="klimovichi_duma"]) figure {
   width: min(1180px, 100%);
   max-height: min(94vh, 1100px);
   overflow: auto;
 }
 .lightbox:has(img[src*="duma-"]) .lightbox-scan,
-.lightbox:has(img[src*="palestine-gazette"]) .lightbox-scan {
+.lightbox:has(img[src*="palestine-gazette"]) .lightbox-scan,
+.lightbox:has(img[src*="revision"]) .lightbox-scan,
+.lightbox:has(img[src*="marriage"]) .lightbox-scan,
+.lightbox:has(img[src*="cza_"]) .lightbox-scan,
+.lightbox:has(img[src*="klimovichi_duma"]) .lightbox-scan {
   direction: ltr;
 }
 .lightbox .ghost-btn { justify-self: start; }
