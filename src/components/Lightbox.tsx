@@ -18,7 +18,9 @@ export function Lightbox({ src, caption, credit, transcription, pencilNote, onCl
   return (
     <div className="lightbox" role="dialog" aria-modal="true" onClick={onClose}>
       <figure onClick={(event) => event.stopPropagation()}>
-        <img src={assetUrl(src)} alt={caption} />
+        <div className="lightbox-scan">
+          <img src={assetUrl(src)} alt={caption} />
+        </div>
         {src.includes('duma-') && (
           <p className="image-pencil-note">אפשר לגלול בתוך הסריקה כדי לקרוא את השורות ברוסית.</p>
         )}
