@@ -57,28 +57,6 @@ export function ArchiveSection({ data, onOpenPerson, onOpenImage }: Props) {
         ))}
       </div>
 
-      <div className="archive-images grave-gallery">
-        {data.archive.graves.flatMap((grave) => {
-          if (!grave.image) return []
-          const image = grave.image
-          return [(
-            <button
-              key={image.src}
-              type="button"
-              onClick={() => onOpenImage({
-                ...image,
-                credit: imageCredit(image) || image.credit,
-              })}
-            >
-              <img src={assetUrl(image.src)} alt={image.caption} />
-              <span>{image.caption}</span>
-              <span className="scan-date">{grave.death}</span>
-              <span className="image-credit">{imageCredit(image) || image.credit}</span>
-            </button>
-          )]
-        })}
-      </div>
-
       <article className="info-card tidhar-card">
         <h3>{data.archive.tidhar.title}</h3>
         <p>
