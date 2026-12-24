@@ -132,3 +132,32 @@ export function statusLabel(person: Person): string {
   if (person.status === 'deceased') return 'ז״ל'
   return ''
 }
+
+export function childrenOf(people: Person[], id: string): Person[] {
+  return people.filter((person) => person.parentIds.includes(id) || person.stepParentIds.includes(id))
+}
+
+export function siblingsOf(people: Person[], person: Person): Person[] {
+  const parents = new Set([...person.parentIds, ...person.stepParentIds])
+  if (parents.size === 0) return []
+  return people.filter(
+    (other) =>
+      other.id !== person.id &&
+      [...other.parentIds, ...other.stepParentIds].some((parentId) => parents.has(parentId)),
+  )
+}
+
+export function personSearchText(person: Person): string {
+  return [
+    person.displayName,
+    person.shortName,
+    person.maidenName,
+    person.role,
+    person.birthPlace,
+    person.residence,
+    person.deathPlace,
+    person.burial,
+  ]
+    .filter(Boolean)
+    .join(' ')
+}

@@ -18,6 +18,7 @@ import { ArchiveSection } from './components/ArchiveSection'
 import { ResearchSection } from './components/ResearchSection'
 import { EditModal } from './components/EditModal'
 import { Lightbox } from './components/Lightbox'
+import { InstallBanner } from './components/InstallBanner'
 
 export default function App() {
   const [data, setData] = useState<FamilyData | null>(null)
@@ -159,6 +160,7 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      <InstallBanner />
       <Header
         section={section}
         onSection={setSection}
@@ -243,25 +245,40 @@ export default function App() {
       </footer>
 
       {selectedExists && (
-        <PersonDrawer
-          data={data}
-          personId={selectedId}
-          creating={creating}
-          editMode={editMode}
-          onClose={() => {
-            setSelectedId(null)
-            setCreating(false)
-          }}
-          onOpenImage={(src, caption) => setLightbox({ src, caption })}
-          onSavePerson={handleSavePerson}
-          onDeletePerson={(id) => {
-            updateData({ ...data, people: removePerson(data.people, id) })
-            setSelectedId(null)
-          }}
-          onConnect={(fromId, toId, kind) => {
-            updateData({ ...data, people: connectPeople(data.people, fromId, toId, kind) })
-          }}
-        />
+        <>
+          <button
+            type="button"
+            className="drawer-backdrop"
+            aria-label="סגירת כרטיס האדם"
+            onClick={() => {
+              setSelectedId(null)
+              setCreating(false)
+            }}
+          />
+          <PersonDrawer
+            data={data}
+            personId={selectedId}
+            creating={creating}
+            editMode={editMode}
+            onClose={() => {
+              setSelectedId(null)
+              setCreating(false)
+            }}
+            onOpenPerson={(id) => {
+              setCreating(false)
+              setSelectedId(id)
+            }}
+            onOpenImage={(src, caption) => setLightbox({ src, caption })}
+            onSavePerson={handleSavePerson}
+            onDeletePerson={(id) => {
+              updateData({ ...data, people: removePerson(data.people, id) })
+              setSelectedId(null)
+            }}
+            onConnect={(fromId, toId, kind) => {
+              updateData({ ...data, people: connectPeople(data.people, fromId, toId, kind) })
+            }}
+          />
+        </>
       )}
 
       {editOpen && (

@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Branch, Person } from '../types'
 import { layoutTree, NODE_H, NODE_W } from '../lib/layout'
-import { peopleById, statusLabel } from '../lib/family'
+import { peopleById, personSearchText, statusLabel } from '../lib/family'
+import { GenerationalTree } from './GenerationalTree'
+
+type TreeView = 'generations' | 'canvas'
 
 interface FamilyTreeProps {
   people: Person[]
@@ -12,6 +15,11 @@ interface FamilyTreeProps {
   onAddPerson: () => void
 }
 
+function preferredView(): TreeView {
+  if (typeof window === 'undefined') return 'canvas'
+  return window.innerWidth < 768 ? 'generations' : 'canvas'
+}
+
 export function FamilyTree({
   people,
   branches,
@@ -20,66 +28,55 @@ export function FamilyTree({
   onSelect,
   onAddPerson,
 }: FamilyTreeProps) {
-  const viewportRef = useRef<HTMLDivElement>(null)
-  const [scale, setScale] = useState(0.72)
-  const [offset, setOffset] = useState({ x: 40, y: 20 })
-  const drag = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null)
+  const [view, setView] = useState<TreeView>(preferredView)
   const [query, setQuery] = useState('')
-
-  const layout = useMemo(() => layoutTree(people, rootId), [people, rootId])
-  const byId = useMemo(() => peopleById(people), [people])
-  const branchColor = useMemo(
-    () => Object.fromEntries(branches.map((branch) => [branch.id, branch.color])),
-    [branches],
-  )
-  const positions = useMemo(
-    () => Object.fromEntries(layout.nodes.map((node) => [node.id, node])),
-    [layout.nodes],
-  )
-
-  const focusRoot = () => {
-    const viewport = viewportRef.current
-    const root = layout.nodes.find((node) => node.id === rootId)
-    if (!viewport || !root) return
-    const nextScale = viewport.clientWidth < 700 ? 0.78 : 0.92
-    setScale(nextScale)
-    setOffset({
-      x: viewport.clientWidth / 2 - (root.x + NODE_W / 2) * nextScale,
-      y: viewport.clientHeight * 0.58 - (root.y + NODE_H / 2) * nextScale,
-    })
-  }
-
-  const fitView = () => {
-    const viewport = viewportRef.current
-    if (!viewport) return
-    const nextScale = Math.min(
-      1,
-      Math.max(0.22, Math.min((viewport.clientWidth - 24) / layout.width, (viewport.clientHeight - 24) / layout.height)),
-    )
-    setScale(nextScale)
-    setOffset({
-      x: (viewport.clientWidth - layout.width * nextScale) / 2,
-      y: Math.max(12, (viewport.clientHeight - layout.height * nextScale) / 2),
-    })
-  }
-
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => focusRoot())
-    return () => cancelAnimationFrame(frame)
-    // Center the opening view on the root person once layout is ready.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [layout.width, layout.height, rootId])
+  const [branchFilter, setBranchFilter] = useState('all')
 
   const matches = query.trim()
-    ? people.filter((person) =>
-        `${person.displayName} ${person.shortName} ${person.maidenName} ${person.role}`
-          .includes(query.trim()),
-      )
+    ? people.filter((person) => personSearchText(person).includes(query.trim()))
     : []
 
   return (
     <section className="tree-section">
       <div className="tree-toolbar">
+        <div className="view-toggle" role="tablist" aria-label="תצוגת העץ">
+          <button
+            type="button"
+            className={view === 'generations' ? 'tab active' : 'tab'}
+            onClick={() => setView('generations')}
+          >
+            תצוגת דורות
+          </button>
+          <button
+            type="button"
+            className={view === 'canvas' ? 'tab active' : 'tab'}
+            onClick={() => setView('canvas')}
+          >
+            מפת עץ גרפית
+          </button>
+        </div>
+
+        <div className="branch-filters" aria-label="סינון לפי ענף">
+          <button
+            type="button"
+            className={branchFilter === 'all' ? 'filter-pill active' : 'filter-pill'}
+            onClick={() => setBranchFilter('all')}
+          >
+            הכל
+          </button>
+          {branches.map((branch) => (
+            <button
+              key={branch.id}
+              type="button"
+              className={branchFilter === branch.id ? 'filter-pill active' : 'filter-pill'}
+              onClick={() => setBranchFilter(branch.id)}
+            >
+              <i style={{ background: branch.color }} />
+              {branch.label}
+            </button>
+          ))}
+        </div>
+
         <div className="legend">
           {branches.map((branch) => (
             <span key={branch.id} className="legend-item">
@@ -91,33 +88,15 @@ export function FamilyTree({
           <span className="legend-item living">תבדלח״א</span>
           <span className="legend-item deceased">ז״ל</span>
         </div>
-        <div className="toolbar-controls">
-          <label className="search-field">
-            <span>חיפוש בעץ</span>
-            <input
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="שם או תפקיד"
-            />
-          </label>
-          <button type="button" className="ghost-btn" onClick={() => setScale((value) => Math.min(1.8, value + 0.12))}>
-            התקרבות
-          </button>
-          <button type="button" className="ghost-btn" onClick={() => setScale((value) => Math.max(0.25, value - 0.12))}>
-            התרחקות
-          </button>
-          <button type="button" className="ghost-btn" onClick={focusRoot}>
-            חזרה לסבתא רחל
-          </button>
-          <button type="button" className="ghost-btn" onClick={fitView}>
-            הצגת העץ כולו
-          </button>
-          {editMode && (
-            <button type="button" className="primary-btn" onClick={onAddPerson}>
-              הוספת אדם
-            </button>
-          )}
-        </div>
+
+        <label className="search-field">
+          <span>חיפוש בעץ</span>
+          <input
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="שם או עיירה"
+          />
+        </label>
       </div>
 
       {matches.length > 0 && (
@@ -130,27 +109,234 @@ export function FamilyTree({
         </div>
       )}
 
+      {view === 'generations' ? (
+        <GenerationalTree
+          people={people}
+          branches={branches}
+          rootId={rootId}
+          editMode={editMode}
+          query={query}
+          branchFilter={branchFilter}
+          onSelect={onSelect}
+          onAddPerson={onAddPerson}
+          onResetFilters={() => {
+            setQuery('')
+            setBranchFilter('all')
+          }}
+        />
+      ) : (
+        <GraphicalTree
+          people={people}
+          branches={branches}
+          rootId={rootId}
+          editMode={editMode}
+          branchFilter={branchFilter}
+          onSelect={onSelect}
+          onAddPerson={onAddPerson}
+        />
+      )}
+    </section>
+  )
+}
+
+interface GraphicalTreeProps {
+  people: Person[]
+  branches: Branch[]
+  rootId: string
+  editMode: boolean
+  branchFilter: string
+  onSelect: (id: string) => void
+  onAddPerson: () => void
+}
+
+function GraphicalTree({
+  people,
+  branches,
+  rootId,
+  editMode,
+  branchFilter,
+  onSelect,
+  onAddPerson,
+}: GraphicalTreeProps) {
+  const viewportRef = useRef<HTMLDivElement>(null)
+  const [scale, setScale] = useState(0.72)
+  const [offset, setOffset] = useState({ x: 40, y: 20 })
+  const scaleRef = useRef(scale)
+  const offsetRef = useRef(offset)
+  const drag = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null)
+  const pointers = useRef(new Map<number, { x: number; y: number }>())
+  const pinch = useRef<{ distance: number; scale: number } | null>(null)
+
+  const layout = useMemo(() => layoutTree(people, rootId), [people, rootId])
+  const byId = useMemo(() => peopleById(people), [people])
+  const branchColor = useMemo(
+    () => Object.fromEntries(branches.map((branch) => [branch.id, branch.color])),
+    [branches],
+  )
+  const positions = useMemo(
+    () => Object.fromEntries(layout.nodes.map((node) => [node.id, node])),
+    [layout.nodes],
+  )
+
+  useEffect(() => {
+    scaleRef.current = scale
+  }, [scale])
+  useEffect(() => {
+    offsetRef.current = offset
+  }, [offset])
+
+  const clampScale = (value: number) => Math.min(2.2, Math.max(0.08, value))
+
+  const zoomAt = (nextScale: number, clientX: number, clientY: number) => {
+    const viewport = viewportRef.current
+    if (!viewport) return
+    const rect = viewport.getBoundingClientRect()
+    const px = clientX - rect.left
+    const py = clientY - rect.top
+    const currentScale = scaleRef.current
+    const currentOffset = offsetRef.current
+    const canvasX = (px - currentOffset.x) / currentScale
+    const canvasY = (py - currentOffset.y) / currentScale
+    const clamped = clampScale(nextScale)
+    const nextOffset = {
+      x: px - canvasX * clamped,
+      y: py - canvasY * clamped,
+    }
+    scaleRef.current = clamped
+    offsetRef.current = nextOffset
+    setScale(clamped)
+    setOffset(nextOffset)
+  }
+
+  const focusRoot = () => {
+    const viewport = viewportRef.current
+    const root = layout.nodes.find((node) => node.id === rootId)
+    if (!viewport || !root) return
+    if (window.innerWidth < 768) {
+      viewport.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    }
+    const mobile = viewport.clientWidth < 768
+    const nextScale = mobile ? 1.05 : 0.8
+    setScale(nextScale)
+    setOffset({
+      x: viewport.clientWidth / 2 - (root.x + NODE_W / 2) * nextScale,
+      y: viewport.clientHeight * (mobile ? 0.48 : 0.64) - (root.y + NODE_H / 2) * nextScale,
+    })
+  }
+
+  const fitView = () => {
+    const viewport = viewportRef.current
+    if (!viewport) return
+    viewport.scrollIntoView({ behavior: 'smooth', block: window.innerWidth < 768 ? 'center' : 'nearest' })
+    const nextScale = Math.min(
+      1,
+      Math.max(0.08, Math.min((viewport.clientWidth - 28) / layout.width, (viewport.clientHeight - 28) / layout.height)),
+    )
+    setScale(nextScale)
+    setOffset({
+      x: (viewport.clientWidth - layout.width * nextScale) / 2,
+      y: Math.max(12, (viewport.clientHeight - layout.height * nextScale) / 2),
+    })
+  }
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      focusRoot()
+      if (window.innerWidth < 768) {
+        viewportRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      }
+    })
+    return () => cancelAnimationFrame(frame)
+    // Center the opening view on the root person once layout is ready.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [layout.width, layout.height, rootId])
+
+  const pointerDistance = () => {
+    const points = [...pointers.current.values()]
+    if (points.length < 2) return 0
+    return Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y)
+  }
+
+  const pointerCenter = () => {
+    const points = [...pointers.current.values()]
+    return {
+      x: (points[0].x + points[1].x) / 2,
+      y: (points[0].y + points[1].y) / 2,
+    }
+  }
+
+  return (
+    <>
+      <div className="toolbar-controls canvas-controls">
+        <button type="button" className="ghost-btn" onClick={() => setScale((value) => clampScale(value + 0.12))}>
+          התקרבות
+        </button>
+        <button type="button" className="ghost-btn" onClick={() => setScale((value) => clampScale(value - 0.12))}>
+          התרחקות
+        </button>
+        <button type="button" className="ghost-btn" onClick={focusRoot}>
+          מרכז על סבתא רחל
+        </button>
+        <button type="button" className="ghost-btn" onClick={fitView}>
+          התאם למסך
+        </button>
+        {editMode && (
+          <button type="button" className="primary-btn" onClick={onAddPerson}>
+            הוספת אדם
+          </button>
+        )}
+      </div>
+
       <div
         ref={viewportRef}
         className="tree-viewport"
         onWheel={(event) => {
           event.preventDefault()
           const delta = event.deltaY > 0 ? -0.08 : 0.08
-          setScale((value) => Math.min(1.8, Math.max(0.25, value + delta)))
+          zoomAt(scaleRef.current + delta, event.clientX, event.clientY)
         }}
         onPointerDown={(event) => {
+          pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY })
+          if (pointers.current.size === 2) {
+            drag.current = null
+            pinch.current = { distance: pointerDistance(), scale: scaleRef.current }
+            ;(event.currentTarget as HTMLElement).setPointerCapture(event.pointerId)
+            return
+          }
           if ((event.target as HTMLElement).closest('.tree-node')) return
-          drag.current = { x: event.clientX, y: event.clientY, ox: offset.x, oy: offset.y }
           ;(event.currentTarget as HTMLElement).setPointerCapture(event.pointerId)
+          drag.current = {
+            x: event.clientX,
+            y: event.clientY,
+            ox: offsetRef.current.x,
+            oy: offsetRef.current.y,
+          }
         }}
         onPointerMove={(event) => {
+          if (pointers.current.has(event.pointerId)) {
+            pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY })
+          }
+          if (pinch.current && pointers.current.size >= 2) {
+            const distance = pointerDistance()
+            if (!distance || !pinch.current.distance) return
+            const center = pointerCenter()
+            zoomAt(pinch.current.scale * (distance / pinch.current.distance), center.x, center.y)
+            return
+          }
           if (!drag.current) return
           setOffset({
             x: drag.current.ox + (event.clientX - drag.current.x),
             y: drag.current.oy + (event.clientY - drag.current.y),
           })
         }}
-        onPointerUp={() => {
+        onPointerUp={(event) => {
+          pointers.current.delete(event.pointerId)
+          if (pointers.current.size < 2) pinch.current = null
+          if (pointers.current.size === 0) drag.current = null
+        }}
+        onPointerCancel={(event) => {
+          pointers.current.delete(event.pointerId)
+          pinch.current = null
           drag.current = null
         }}
       >
@@ -207,11 +393,12 @@ export function FamilyTree({
           {layout.nodes.map((node) => {
             const person = byId[node.id]
             if (!person) return null
+            const dimmed = branchFilter !== 'all' && person.branch !== branchFilter
             return (
               <button
                 key={person.id}
                 type="button"
-                className={`tree-node status-${person.status} ${person.id === rootId ? 'root' : ''}`}
+                className={`tree-node status-${person.status} ${person.id === rootId ? 'root' : ''} ${dimmed ? 'dimmed' : ''}`}
                 style={{
                   left: node.x,
                   top: node.y,
@@ -229,7 +416,9 @@ export function FamilyTree({
           })}
         </div>
       </div>
-      <p className="tree-hint">גררו להזזה, גללו לשינוי קנה המידה, ולחצו על אדם לפתיחת כרטיס מלא. קו מקווקו מסמן קשר של הורות חורגת.</p>
-    </section>
+      <p className="tree-hint">
+        בטלפון: גררו באצבע להזזה, צבטו לשינוי קנה המידה, ולחצו על אדם לפתיחת כרטיס מלא. קו מקווקו מסמן קשר של הורות חורגת.
+      </p>
+    </>
   )
 }

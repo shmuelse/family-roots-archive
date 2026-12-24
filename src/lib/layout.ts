@@ -1,13 +1,13 @@
 import type { LayoutNode, LayoutResult, Person } from '../types'
 
-export const NODE_W = 188
-export const NODE_H = 92
+export const NODE_W = 204
+export const NODE_H = 104
 const H_GAP = 34
 const V_GAP = 128
 const PAD_X = 90
 const PAD_Y = 80
 
-function assignGenerations(people: Person[], rootId: string): Record<string, number> {
+export function assignGenerations(people: Person[], rootId: string): Record<string, number> {
   const byId = Object.fromEntries(people.map((person) => [person.id, person]))
   const generation: Record<string, number> = {}
   const queue: string[] = []
