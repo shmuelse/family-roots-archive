@@ -956,7 +956,7 @@ for row in YIZKOR:
 
 DATA = {
     "meta": {
-        "title": "ארכיון משפחת בן-אריה (פרוסטקוב) ושפירא",
+        "title": "משפחת סגל — עץ שורשים וארכיון",
         "rootId": "rachel",
         "locale": "he",
         "updated": "2026-12-24",

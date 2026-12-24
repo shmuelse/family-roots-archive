@@ -27,9 +27,9 @@ export function Header({
   return (
     <header className="site-header">
       <div className="brand">
-        <p className="eyebrow">ארכיון משפחתי מאומת</p>
-        <h1>משפחות בן-אריה (פרוסטקוב) ושפירא</h1>
-        <p className="subtitle">עץ המשפחה נפתח מסבתא רחל סגל לבית בן-אריה, ועולה אל הדורות והענפים המאומתים.</p>
+        <p className="eyebrow">לבני משפחת סגל, לנכדים ולנינים</p>
+        <h1>משפחת סגל — עץ שורשים וארכיון</h1>
+        <p className="subtitle">עץ המשפחה נפתח מסבתא רחל סגל לבית בן-אריה, ועולה אל ענפי בן-אריה / פרוסטקוב, שפירא, שלוסברג, סולובייצ׳יק, סגלוביץ וברמן.</p>
       </div>
       <div className="header-actions">
         {editMode ? (

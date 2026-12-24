@@ -40,7 +40,10 @@ export default function App() {
         if (!response.ok) throw new Error('לא ניתן לטעון את נתוני העץ.')
         return response.json() as Promise<FamilyData>
       })
-      .then(setData)
+      .then((payload) => {
+        setData(payload)
+        document.title = payload.meta.title
+      })
       .catch((error: Error) => setLoadError(error.message))
   }, [])
 
@@ -217,6 +220,7 @@ export default function App() {
       </main>
 
       <footer className="site-footer">
+        <p>{data.meta.title}</p>
         <p>{data.meta.sourceNote}</p>
         <p>עודכן לאחרונה: {data.meta.updated}</p>
       </footer>
