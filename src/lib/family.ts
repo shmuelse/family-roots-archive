@@ -49,7 +49,8 @@ export function isDocumentScanSrc(src?: string): boolean {
     src.includes('revision') ||
     src.includes('marriage') ||
     src.includes('cza_') ||
-    src.includes('klimovichi_duma')
+    src.includes('klimovichi_duma') ||
+    src.includes('evacuation')
   )
 }
 
@@ -219,6 +220,17 @@ export function siblingsOf(people: Person[], person: Person): Person[] {
       other.id !== person.id &&
       [...other.parentIds, ...other.stepParentIds].some((parentId) => parents.has(parentId)),
   )
+}
+
+const LTR_RUN =
+  /[A-Za-z\u0400-\u04FF0-9]+(?:(?:\s*[./:'’+\-–—]\s*|\s+)[A-Za-z\u0400-\u04FF0-9]+)*/g
+
+export function isolateLtrRuns(text: string): string {
+  if (!text) return text
+  return text.replace(LTR_RUN, (run) => {
+    const gluedYears = run.replace(/(\d)[–-](\d)/g, '$1\u2060–\u2060$2')
+    return `\u2066${gluedYears}\u2069`
+  })
 }
 
 export function personSearchText(person: Person): string {
