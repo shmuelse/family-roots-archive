@@ -1,0 +1,162 @@
+export type PersonStatus = 'living' | 'deceased' | 'martyr' | 'unknown'
+export type Gender = 'male' | 'female' | 'unknown'
+export type BranchId =
+  | 'ben-aryeh'
+  | 'shapira'
+  | 'schlossberg'
+  | 'soloveitchik'
+  | 'sagalovich'
+  | 'berman'
+  | string
+
+export interface SourceLink {
+  label: string
+  url: string
+}
+
+export interface PersonImage {
+  src: string
+  caption: string
+}
+
+export interface Person {
+  id: string
+  displayName: string
+  shortName: string
+  maidenName: string
+  gender: Gender
+  status: PersonStatus
+  honorific: string
+  branch: BranchId
+  role: string
+  birthYear: string
+  birthPlace: string
+  deathHebrew: string
+  deathGregorian: string
+  deathPlace: string
+  burial: string
+  occupation: string
+  residence: string
+  bio: string
+  notes: string
+  gravestoneInscription: string
+  images: PersonImage[]
+  sources: SourceLink[]
+  parentIds: string[]
+  spouseIds: string[]
+  stepParentIds: string[]
+  yadVashemIds: string[]
+}
+
+export interface Relationship {
+  type: 'parent' | 'spouse' | 'step-parent' | string
+  from: string
+  to: string
+  note: string
+}
+
+export interface Branch {
+  id: string
+  label: string
+  color: string
+}
+
+export interface YadVashemRecord {
+  id: string
+  name: string
+  relation?: string
+  birth?: string
+  death?: string
+  personId?: string
+  url: string
+  note?: string
+}
+
+export interface YizkorRecord {
+  book: string
+  group: string
+  name: string
+  id: string
+  url: string
+  lead?: boolean
+}
+
+export interface GraveRecord {
+  personId: string
+  name: string
+  place: string
+  details: string
+  death: string
+  inscription?: string
+  url: string
+}
+
+export interface ResearchLead {
+  id: string
+  title: string
+  badge: string
+  body: string
+  links: SourceLink[]
+}
+
+export interface FamilyData {
+  meta: {
+    title: string
+    rootId: string
+    locale: string
+    updated: string
+    sourceNote: string
+    repo: string
+    dataPath: string
+  }
+  branches: Branch[]
+  people: Person[]
+  relationships: Relationship[]
+  yadVashem: {
+    submitter: {
+      name: string
+      date: string
+      address: string
+      spellings: string[]
+      clusterUrl: string
+      recordCount: number
+    }
+    dobaRecords: YadVashemRecord[]
+    birnbaumRecords: YadVashemRecord[]
+    yizkor: YizkorRecord[]
+    testimonyScan: PersonImage & { url: string }
+  }
+  archive: {
+    graves: GraveRecord[]
+    tidhar: {
+      title: string
+      shelfmark: string
+      record: string
+      barcode: string
+      url: string
+      note: string
+      images: PersonImage[]
+    }
+    haaretz: {
+      title: string
+      summary: string
+      url: string
+    }
+  }
+  researchLeads: ResearchLead[]
+}
+
+export type SectionId = 'tree' | 'testimony' | 'archive' | 'research'
+
+export interface LayoutNode {
+  id: string
+  x: number
+  y: number
+  generation: number
+}
+
+export interface LayoutResult {
+  nodes: LayoutNode[]
+  width: number
+  height: number
+}

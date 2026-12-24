@@ -1,0 +1,1090 @@
+#!/usr/bin/env python3
+"""Generate public/data/family-tree.json from verified brief facts only."""
+import json
+from pathlib import Path
+
+PEOPLE = []
+RELS = []
+
+
+def person(**kwargs):
+    defaults = {
+        "maidenName": "",
+        "honorific": "",
+        "birthYear": "",
+        "birthPlace": "",
+        "deathHebrew": "",
+        "deathGregorian": "",
+        "deathPlace": "",
+        "burial": "",
+        "occupation": "",
+        "residence": "",
+        "notes": "",
+        "gravestoneInscription": "",
+        "images": [],
+        "sources": [],
+        "parentIds": [],
+        "spouseIds": [],
+        "stepParentIds": [],
+        "yadVashemIds": [],
+    }
+    defaults.update(kwargs)
+    PEOPLE.append(defaults)
+    return defaults["id"]
+
+
+def rel(rtype, a, b, note=""):
+    RELS.append({"type": rtype, "from": a, "to": b, "note": note})
+
+
+# --- Prostkov / Ben-Aryeh ---
+person(
+    id="rachel",
+    displayName="רחל סגל (לבית בן-אריה / פרוסטקוב)",
+    shortName="רחל סגל",
+    maidenName="בן-אריה / פרוסטקוב",
+    gender="female",
+    status="deceased",
+    honorific="ז״ל",
+    branch="ben-aryeh",
+    role="סבתא — שורש העץ",
+    residence="בני ברק",
+    deathHebrew="יום חמישי י׳ בסיון תשנ״ח",
+    deathGregorian="4 ביוני 1998",
+    burial="הר המנוחות, ירושלים — חברה קדישא ראשית כללית, גוש פרושים 31 / לא, חלקה 1, שורה 7, מקום 5, לצד אמה הרבנית דובא",
+    bio="רחל סגל לבית בן-אריה (פרוסטקוב) היא שורש עץ המשפחה באתר זה. בתם של הרב צבי מאיר בן-אריה (פרוסטקוב) והרבנית דובא (דובה) בן-אריה לבית שפירא, ואחותה של זיוה. התגוררה בבני ברק. נפטרה ביום חמישי י׳ בסיון תשנ״ח (4 ביוני 1998) ונטמנה בהר המנוחות בירושלים, לצד אמה.",
+    parentIds=["tzvi-meir", "doba"],
+    sources=[
+        {
+            "label": "Gravez — רחל סגל",
+            "url": "https://gravez.me/deceased/1457B5DA-367E-4BCE-9C5D-6B7739D9130F",
+        }
+    ],
+)
+
+person(
+    id="ziva",
+    displayName="זיוה",
+    shortName="זיוה",
+    gender="female",
+    status="living",
+    honorific="תבדלח״א",
+    branch="ben-aryeh",
+    role="אחותה של סבתא רחל",
+    bio="זיוה היא אחותה של סבתא רחל, בתם של הרב צבי מאיר בן-אריה (פרוסטקוב) והרבנית דובא בן-אריה לבית שפירא. תבדלח״א.",
+    parentIds=["tzvi-meir", "doba"],
+)
+
+person(
+    id="tzvi-meir",
+    displayName="הרב צבי מאיר בן-אריה (פרוסטקוב)",
+    shortName="הרב צבי מאיר בן-אריה",
+    gender="male",
+    status="deceased",
+    honorific="ז״ל",
+    branch="ben-aryeh",
+    role="אביה של סבתא רחל",
+    occupation="רב ולמדן; מסר שיעור תלמוד",
+    deathHebrew="י״ג בתמוז תשי״ב",
+    deathGregorian="6 ביולי 1952",
+    burial="בית העלמין קריית שאול, תל אביב — גוש 5, אזור 3, שורה 14, מקום 16",
+    bio="הרב צבי מאיר בן-אריה (פרוסטקוב), בנו של מנחם מענדל לייב פרוסטקוב מקלימוביץ׳ (פלך מוהילב, בלארוס) ושל רבקה. תלמיד ישיבות מיר וסלבודקה, מעשרת מייסדי ישיבת חברון, וניצול מאורעות תרפ״ט (1929). מסר שיעור תלמוד בהיכל התלמוד ברחוב יהודה הלוי 13 בתל אביב, כפי שדווח בעיתון הארץ ב־7 ביולי 1938. נפטר בי״ג בתמוז תשי״ב (6 ביולי 1952) ונטמן בבית העלמין קריית שאול.",
+    notes="בקטלוג הספרייה הלאומית נרשמה בטעות שנת פטירה 1942 במקום 1952. ב־24 בדצמבר 2026 נשלחה פנייה לארכיון הספרייה הלאומית בבקשה לבדוק ולסרוק את התצלום שבמעטפה.",
+    gravestoneInscription="פ״נ\nהרב ר׳ צבי מאיר\nב״ר מנחם מנדל לייב ז״ל\nבן – אריה\n(פרוסטקוב)\nישב באהלה של תורה\nכל ימיו\nביסורים ובסבל\nנפטר י״ג תמוז תשי״ב\nת.נ.צ.ב.ה.",
+    parentIds=["menachem-mendel", "rivka"],
+    spouseIds=["doba"],
+    images=[
+        {
+            "src": "images/tidhar_prostkov.jpg",
+            "caption": "תיק ארכיון דוד תדהר בספרייה הלאומית, ARC. 4* 1489 03 6886",
+        },
+        {
+            "src": "images/back_fixed.jpg",
+            "caption": "מעטפת התצלום בתיק: ״בן-אריה, הרב צבי מאיר (פרוסטקוב)״ ו״תמונה״",
+        },
+    ],
+    sources=[
+        {
+            "label": "Gravez — הרב צבי מאיר בן-אריה",
+            "url": "https://gravez.me/deceased/69CE7413-0D2A-4258-BFF9-8C1245F011A8",
+        },
+        {
+            "label": "הארץ, 7 ביולי 1938",
+            "url": "https://www.nli.org.il/he/newspapers/?a=d&d=haretz19380707-01.2.64",
+        },
+        {
+            "label": "הספרייה הלאומית — ארכיון דוד תדהר",
+            "url": "https://www.nli.org.il/he/archives/NNL_ARCHIVE_AL997014373140905171",
+        },
+    ],
+)
+
+person(
+    id="doba",
+    displayName="הרבנית דובא (דובה) בן-אריה לבית שפירא",
+    shortName="הרבנית דובא בן-אריה",
+    maidenName="שפירא",
+    gender="female",
+    status="deceased",
+    honorific="ז״ל",
+    branch="shapira",
+    role="אמה של סבתא רחל",
+    residence="רחוב רבי עקיבא 112, בני ברק (1956)",
+    deathHebrew="א׳ באלול תשנ״ט",
+    deathGregorian="13 באוגוסט 1999",
+    burial="הר המנוחות, ירושלים — גוש פרושים 31, חלקה 1, שורה 7, מקום 4, לצד בתה רחל",
+    bio="הרבנית דובא (דובה) בן-אריה לבית שפירא, בתם של ישעיהו שפירא הי״ד והניה (חניה). אמה החורגת הייתה בלהה שפירא לבית שלוסברג הי״ד. ב־13 ביוני 1956 מילאה דפי עד ל־19 נספים ממשפחתה. ביד ושם היא מאונדקסת תחת ארבעה איותים: דובה בן אריו, דובה בן אריה, דובה בן ארי, דובה בן אריי. התגוררה בשנת 1956 ברחוב רבי עקיבא 112 בבני ברק. נפטרה בא׳ באלול תשנ״ט (13 באוגוסט 1999) ונטמנה בהר המנוחות בירושלים, לצד בתה רחל.",
+    parentIds=["yeshayahu", "henia"],
+    stepParentIds=["bella"],
+    spouseIds=["tzvi-meir"],
+    images=[
+        {
+            "src": "images/pot1094079.jpg",
+            "caption": "דף העד המקורי שמילאה דובה בכתב ידה ב־13.6.1956 על אביה ישעיהו שפירא",
+        }
+    ],
+    sources=[
+        {
+            "label": "Gravez — דובא בן-אריה",
+            "url": "https://gravez.me/deceased/CA1A4D35-2D23-4E5C-8C46-81AA308C7568",
+        },
+        {
+            "label": "יד ושם — אשכול ניצולה / מגישה",
+            "url": "https://collections.yadvashem.org/he/names/16989611",
+        },
+        {
+            "label": "יד ושם — דף עד ישעיהו שפירא",
+            "url": "https://collections.yadvashem.org/he/names/1094079",
+        },
+    ],
+)
+
+person(
+    id="menachem-mendel",
+    displayName="מנחם מענדל לייב פרוסטקוב",
+    shortName="מנחם מענדל לייב פרוסטקוב",
+    gender="male",
+    status="unknown",
+    branch="ben-aryeh",
+    role="סבא רבא של סבתא רחל מצד אביה",
+    birthPlace="קלימוביץ׳ (Klimovichi), פלך מוהילב, בלארוס",
+    bio="מנחם מענדל לייב פרוסטקוב מקלימוביץ׳, פלך מוהילב, בלארוס. אביו של הרב צבי מאיר בן-אריה (פרוסטקוב). על המצבה של בנו נכתב: ב״ר מנחם מנדל לייב ז״ל.",
+    spouseIds=["rivka"],
+)
+
+person(
+    id="rivka",
+    displayName="רבקה",
+    shortName="רבקה",
+    gender="female",
+    status="unknown",
+    branch="ben-aryeh",
+    role="סבתא רבא של סבתא רחל מצד אביה",
+    bio="רבקה, אמו של הרב צבי מאיר בן-אריה (פרוסטקוב). שמה עולה מרישום חברה קדישא בבית העלמין קריית שאול.",
+    notes="שם הנעורים של רבקה טרם אומת במקורות שבארכיון זה.",
+    spouseIds=["menachem-mendel"],
+)
+
+# --- Shapira ---
+person(
+    id="yitzhak-yosef",
+    displayName="יצחק יוסף שפירא",
+    shortName="יצחק יוסף שפירא",
+    gender="male",
+    status="unknown",
+    branch="shapira",
+    role="סבא של הרבנית דובא; אביו של ישעיהו שפירא",
+    birthPlace="קופיל (Kopyl)",
+    bio="יצחק יוסף שפירא מקופיל, אביו של ישעיהו שפירא וסבו של הרבנית דובא.",
+    spouseIds=["zelda-shapira"],
+)
+
+person(
+    id="zelda-shapira",
+    displayName="זלדה",
+    shortName="זלדה",
+    gender="female",
+    status="unknown",
+    branch="shapira",
+    role="סבתא של הרבנית דובא; אמו של ישעיהו שפירא",
+    birthPlace="קופיל (Kopyl)",
+    bio="זלדה, אשת יצחק יוסף שפירא ואמו של ישעיהו שפירא מקופיל.",
+    spouseIds=["yitzhak-yosef"],
+)
+
+person(
+    id="yeshayahu",
+    displayName="ישעיהו שפירא הי״ד",
+    shortName="ישעיהו שפירא",
+    gender="male",
+    status="martyr",
+    honorific="הי״ד",
+    branch="shapira",
+    role="אביה של הרבנית דובא",
+    birthYear="1880",
+    birthPlace="קופיל (Kopyl)",
+    occupation="סוחר",
+    deathGregorian="1942",
+    deathPlace="רוביז׳ביץ׳ (Rubiezewicze)",
+    bio="ישעיהו שפירא נולד ב־1880 בקופיל, בן יצחק יוסף שפירא וזלדה. סוחר. אשתו הראשונה הייתה הניה (חניה), אמם הביולוגית של דובה, שולמית, הנדה ומלכה. אשתו השנייה הייתה בלהה לבית שלוסברג הי״ד. נרצח ברוביז׳ביץ׳ בשנת 1942.",
+    parentIds=["yitzhak-yosef", "zelda-shapira"],
+    spouseIds=["henia", "bella"],
+    yadVashemIds=["1094079"],
+    images=[
+        {
+            "src": "images/pot1094079.jpg",
+            "caption": "דף העד המקורי שהגישה דובה בן-אריה ביד ושם ב־13.6.1956",
+        }
+    ],
+    sources=[
+        {
+            "label": "יד ושם — ישעיהו שפירא",
+            "url": "https://collections.yadvashem.org/he/names/1094079",
+        }
+    ],
+)
+
+person(
+    id="henia",
+    displayName="הניה (חניה)",
+    shortName="הניה (חניה)",
+    gender="female",
+    status="unknown",
+    branch="shapira",
+    role="אמה הביולוגית של הרבנית דובא",
+    bio="הניה (חניה), אשתו הראשונה של ישעיהו שפירא ואמם הביולוגית של דובה, שולמית, הנדה ומלכה.",
+    notes="שם נעוריה טרם נמצא. ראו מדור קצוות חוט ומחקר פתוח.",
+    spouseIds=["yeshayahu"],
+)
+
+person(
+    id="bella",
+    displayName="בלהה (בלה) שפירא לבית שלוסברג הי״ד",
+    shortName="בלהה שפירא",
+    maidenName="שלוסברג",
+    gender="female",
+    status="martyr",
+    honorific="הי״ד",
+    branch="schlossberg",
+    role="אמה החורגת של הרבנית דובא",
+    birthYear="1890",
+    birthPlace="נליבוקי (Naliboki)",
+    deathGregorian="1942",
+    deathPlace="רוביז׳ביץ׳ (Rubiezewicze)",
+    bio="בלהה (בלה) לבית שלוסברג נולדה ב־1890 בנליבוקי, בת יצחק והינדה שלוסברג. אשתו השנייה של ישעיהו שפירא ואמה החורגת של דובה, שרשמה בדף העד: בת חורגת. ייתכן שנישאה קודם לכן לדוד שלוסברג. נרצחה ברוביז׳ביץ׳ בשנת 1942.",
+    notes="האפשרות לנישואים קודמים לדוד שלוסברג מצוינת במקור כהשערה פתוחה.",
+    parentIds=["yitzhak-schlossberg", "hinda-schlossberg-mother"],
+    spouseIds=["yeshayahu"],
+    yadVashemIds=["932155"],
+    sources=[
+        {
+            "label": "יד ושם — בלהה שפירא",
+            "url": "https://collections.yadvashem.org/he/names/932155",
+        }
+    ],
+)
+
+person(
+    id="shulamit",
+    displayName="שולמית סולובייצ׳יק לבית שפירא הי״ד",
+    shortName="שולמית סולובייצ׳יק",
+    maidenName="שפירא",
+    gender="female",
+    status="martyr",
+    honorific="הי״ד",
+    branch="shapira",
+    role="אחותה של הרבנית דובא",
+    birthYear="1907",
+    birthPlace="רוביז׳ביץ׳ (Rubiezewicze)",
+    deathGregorian="1942",
+    deathPlace="רוביז׳ביץ׳ / דבורץ",
+    bio="שולמית סולובייצ׳יק לבית שפירא נולדה ב־1907 ברוביז׳ביץ׳, בת ישעיהו והניה. נישאה לדוד סולובייצ׳יק, אחיין של בלהה. נרצחה ברוביז׳ביץ׳/דבורץ בשנת 1942.",
+    parentIds=["yeshayahu", "henia"],
+    spouseIds=["david-soloveitchik"],
+    yadVashemIds=["827612", "1672258"],
+    sources=[
+        {
+            "label": "יד ושם — דף עד מדובה בן-אריה",
+            "url": "https://collections.yadvashem.org/he/names/827612",
+        },
+        {
+            "label": "יד ושם — דף עד מאסתר בירנבוים",
+            "url": "https://collections.yadvashem.org/he/names/1672258",
+        },
+    ],
+)
+
+person(
+    id="hinda-sagalovich",
+    displayName="הנדה סגלוביץ לבית שפירא הי״ד",
+    shortName="הנדה סגלוביץ",
+    maidenName="שפירא",
+    gender="female",
+    status="martyr",
+    honorific="הי״ד",
+    branch="sagalovich",
+    role="אחותה של הרבנית דובא",
+    birthYear="1911",
+    birthPlace="רוביז׳ביץ׳ (Rubiezewicze)",
+    occupation="מורה",
+    deathGregorian="1942",
+    deathPlace="רוביז׳ביץ׳ (Rubiezewicze)",
+    bio="הנדה סגלוביץ לבית שפירא נולדה ב־1911 ברוביז׳ביץ׳, בת ישעיהו והניה. מורה. נישאה ליהודה ארי סגלוביץ. נרצחה ברוביז׳ביץ׳ בשנת 1942.",
+    parentIds=["yeshayahu", "henia"],
+    spouseIds=["yehuda-aryeh"],
+    yadVashemIds=["384297"],
+    sources=[
+        {
+            "label": "יד ושם — הנדה סגלוביץ",
+            "url": "https://collections.yadvashem.org/he/names/384297",
+        }
+    ],
+)
+
+person(
+    id="malka-shapira",
+    displayName="מלכה שפירא הי״ד",
+    shortName="מלכה שפירא",
+    gender="female",
+    status="martyr",
+    honorific="הי״ד",
+    branch="shapira",
+    role="אחותה של הרבנית דובא",
+    birthYear="1913",
+    birthPlace="רוביז׳ביץ׳ (Rubiezewicze)",
+    deathGregorian="1942",
+    deathPlace="דבורץ (Dworzec)",
+    bio="מלכה שפירא נולדה ב־1913 ברוביז׳ביץ׳, בת ישעיהו והניה. רווקה. נרצחה בדבורץ בשנת 1942.",
+    notes="רווקה.",
+    parentIds=["yeshayahu", "henia"],
+    yadVashemIds=["1677959"],
+    sources=[
+        {
+            "label": "יד ושם — מלכה שפירא",
+            "url": "https://collections.yadvashem.org/he/names/1677959",
+        }
+    ],
+)
+
+person(
+    id="tzvi-aryeh",
+    displayName="צבי אריה שפירא הי״ד",
+    shortName="צבי אריה שפירא",
+    gender="male",
+    status="martyr",
+    honorific="הי״ד",
+    branch="shapira",
+    role="אח למחצה של הרבנית דובא",
+    birthYear="1920",
+    birthPlace="דולין / סטולין",
+    occupation="תלמיד ישיבה",
+    deathGregorian="1942",
+    deathPlace="לטביה",
+    bio="צבי אריה שפירא נולד ב־1920 בדולין/סטולין, בן ישעיהו ובלהה לבית שלוסברג. תלמיד ישיבה. נרצח בלטביה בשנת 1942.",
+    parentIds=["yeshayahu", "bella"],
+    yadVashemIds=["464290"],
+    sources=[
+        {
+            "label": "יד ושם — צבי אריה שפירא",
+            "url": "https://collections.yadvashem.org/he/names/464290",
+        }
+    ],
+)
+
+person(
+    id="yosef-yitzhak",
+    displayName="יוסף יצחק שפירא הי״ד",
+    shortName="יוסף יצחק שפירא",
+    gender="male",
+    status="martyr",
+    honorific="הי״ד",
+    branch="shapira",
+    role="אח למחצה של הרבנית דובא",
+    deathPlace="רוביז׳ביץ׳ (Rubiezewicze)",
+    bio="יוסף יצחק שפירא, בן ישעיהו ובלהה לבית שלוסברג. בן 18 במותו. נרצח ברוביז׳ביץ׳.",
+    notes="בן 18 בעת הרצחו.",
+    parentIds=["yeshayahu", "bella"],
+    yadVashemIds=["13769491"],
+    sources=[
+        {
+            "label": "יד ושם — יוסף יצחק שפירא",
+            "url": "https://collections.yadvashem.org/he/names/13769491",
+        }
+    ],
+)
+
+person(
+    id="chana-shapira",
+    displayName="חנה שפירא הי״ד",
+    shortName="חנה שפירא",
+    gender="female",
+    status="martyr",
+    honorific="הי״ד",
+    branch="shapira",
+    role="אחות למחצה של הרבנית דובא",
+    deathPlace="רוביז׳ביץ׳ (Rubiezewicze)",
+    bio="חנה שפירא, בת ישעיהו ובלהה לבית שלוסברג. בת 17 במותה. נרצחה ברוביז׳ביץ׳.",
+    notes="בת 17 בעת הרצחה.",
+    parentIds=["yeshayahu", "bella"],
+    yadVashemIds=["13731619"],
+    sources=[
+        {
+            "label": "יד ושם — חנה שפירא",
+            "url": "https://collections.yadvashem.org/he/names/13731619",
+        }
+    ],
+)
+
+person(
+    id="hinda-schlossberg",
+    displayName="הנדה (הינדה) שלוסברג הי״ד",
+    shortName="הנדה שלוסברג",
+    gender="female",
+    status="martyr",
+    honorific="הי״ד",
+    branch="schlossberg",
+    role="אחות חורגת של הרבנית דובא (רשומה כאחות)",
+    birthYear="1913",
+    birthPlace="רוביז׳ביץ׳ (Rubiezewicze)",
+    occupation="תלמידה",
+    deathPlace="דבורץ (Dworzec)",
+    bio="הנדה (הינדה) שלוסברג נולדה ב־1913 ברוביז׳ביץ׳, בת דוד ובלהה, תלמידה. נרצחה בדבורץ. דובה הגדירה אותה ״אחות״; ככל הנראה הייתה בתה של בלהה מנישואים קודמים.",
+    parentIds=["david-schlossberg", "bella"],
+    yadVashemIds=["1364615"],
+    sources=[
+        {
+            "label": "יד ושם — הנדה שלוסברג",
+            "url": "https://collections.yadvashem.org/he/names/1364615",
+        }
+    ],
+)
+
+person(
+    id="david-schlossberg",
+    displayName="דוד שלוסברג",
+    shortName="דוד שלוסברג",
+    gender="male",
+    status="unknown",
+    branch="schlossberg",
+    role="אביה של הנדה שלוסברג",
+    bio="דוד שלוסברג נזכר כמי שהנדה (הינדה) שלוסברג הייתה בתו ובתה של בלהה. במקור צוין כי ייתכן שבלהה נישאה לו בנישואים קודמים.",
+    notes="הקשר לנישואין עם בלהה מצוין כהשערה.",
+    spouseIds=["bella"],
+)
+
+# --- Schlossberg parents ---
+person(
+    id="yitzhak-schlossberg",
+    displayName="יצחק שלוסברג",
+    shortName="יצחק שלוסברג",
+    gender="male",
+    status="unknown",
+    branch="schlossberg",
+    role="אביהן של בלהה ומלכה שלוסברג",
+    birthPlace="נליבוקי (Naliboki)",
+    bio="יצחק שלוסברג מנליבוקי, אביהן של בלהה (אמה החורגת של דובה) ושל אחותה מלכה.",
+    spouseIds=["hinda-schlossberg-mother"],
+)
+
+person(
+    id="hinda-schlossberg-mother",
+    displayName="הינדה שלוסברג",
+    shortName="הינדה שלוסברג",
+    gender="female",
+    status="unknown",
+    branch="schlossberg",
+    role="אמן של בלהה ומלכה שלוסברג",
+    birthPlace="נליבוקי (Naliboki)",
+    bio="הינדה שלוסברג מנליבוקי, אשת יצחק שלוסברג ואמן של בלהה ומלכה.",
+    spouseIds=["yitzhak-schlossberg"],
+)
+
+# --- Sagalovich ---
+person(
+    id="yehuda-aryeh",
+    displayName="יהודה ארי סגלוביץ הי״ד",
+    shortName="יהודה ארי סגלוביץ",
+    gender="male",
+    status="martyr",
+    honorific="הי״ד",
+    branch="sagalovich",
+    role="בעלה של הנדה; גיסה של הרבנית דובא",
+    birthYear="1907",
+    birthPlace="רוביז׳ביץ׳ (Rubiezewicze)",
+    occupation="רואה חשבון",
+    deathGregorian="1942",
+    deathPlace="דבורץ (Dworzec)",
+    bio="יהודה ארי סגלוביץ נולד ב־1907 ברוביז׳ביץ׳, בן בנימין וינטע. רואה חשבון. בעלה של הנדה לבית שפירא. נרצח בדבורץ בשנת 1942.",
+    parentIds=["binyamin-father", "yenta"],
+    spouseIds=["hinda-sagalovich"],
+    yadVashemIds=["819004"],
+    sources=[
+        {
+            "label": "יד ושם — יהודה ארי סגלוביץ",
+            "url": "https://collections.yadvashem.org/he/names/819004",
+        }
+    ],
+)
+
+person(
+    id="zelda-heni",
+    displayName="זלדה הני סגלוביץ הי״ד",
+    shortName="זלדה הני סגלוביץ",
+    gender="female",
+    status="martyr",
+    honorific="הי״ד",
+    branch="sagalovich",
+    role="בתם של הנדה ויהודה ארי; אחייניתה של דובה",
+    bio="זלדה הני סגלוביץ, בתם של הנדה ויהודה ארי סגלוביץ. בת 3 במותה.",
+    notes="בת 3 בעת הרצחה.",
+    parentIds=["yehuda-aryeh", "hinda-sagalovich"],
+    yadVashemIds=["8900276"],
+    sources=[
+        {
+            "label": "יד ושם — זלדה הני סגלוביץ",
+            "url": "https://collections.yadvashem.org/he/names/8900276",
+        }
+    ],
+)
+
+person(
+    id="binyamin-child",
+    displayName="בנימין סגלוביץ הי״ד",
+    shortName="בנימין סגלוביץ",
+    gender="male",
+    status="martyr",
+    honorific="הי״ד",
+    branch="sagalovich",
+    role="בנם של הנדה ויהודה ארי; אחיינה של דובה",
+    bio="בנימין סגלוביץ, בנם של הנדה ויהודה ארי סגלוביץ. בן שנה במותו.",
+    notes="בן שנה בעת הרצחו.",
+    parentIds=["yehuda-aryeh", "hinda-sagalovich"],
+    yadVashemIds=["8900277"],
+    sources=[
+        {
+            "label": "יד ושם — בנימין סגלוביץ",
+            "url": "https://collections.yadvashem.org/he/names/8900277",
+        }
+    ],
+)
+
+person(
+    id="binyamin-father",
+    displayName="בנימין סגלוביץ",
+    shortName="בנימין סגלוביץ (האב)",
+    gender="male",
+    status="unknown",
+    branch="sagalovich",
+    role="אביו של יהודה ארי סגלוביץ",
+    bio="בנימין סגלוביץ, אביו של יהודה ארי סגלוביץ.",
+    spouseIds=["yenta"],
+)
+
+person(
+    id="yenta",
+    displayName="ינטע",
+    shortName="ינטע",
+    gender="female",
+    status="unknown",
+    branch="sagalovich",
+    role="אמו של יהודה ארי סגלוביץ",
+    bio="ינטע, אשת בנימין סגלוביץ ואמו של יהודה ארי סגלוביץ.",
+    spouseIds=["binyamin-father"],
+)
+
+# --- Soloveitchik / Berman ---
+person(
+    id="malka-soloveitchik",
+    displayName="מלכה סולובייצ׳יק לבית שלוסברג הי״ד",
+    shortName="מלכה סולובייצ׳יק",
+    maidenName="שלוסברג",
+    gender="female",
+    status="martyr",
+    honorific="הי״ד",
+    branch="soloveitchik",
+    role="אחותה של בלהה; דודתה החורגת של דובה",
+    birthYear="1870",
+    birthPlace="נליבוקי (Naliboki)",
+    deathGregorian="1942",
+    deathPlace="רוביז׳ביץ׳ (Rubiezewicze)",
+    bio="מלכה סולובייצ׳יק לבית שלוסברג נולדה ב־1870 בנליבוקי, אחותה של בלהה. נישאה לאברהם סולובייצ׳יק. נרצחה ברוביז׳ביץ׳ בשנת 1942.",
+    parentIds=["yitzhak-schlossberg", "hinda-schlossberg-mother"],
+    spouseIds=["avraham-soloveitchik"],
+    yadVashemIds=["851840", "3571449"],
+    sources=[
+        {
+            "label": "יד ושם — דף עד מדובה בן-אריה",
+            "url": "https://collections.yadvashem.org/he/names/851840",
+        },
+        {
+            "label": "יד ושם — דף עד מאסתר בירנבוים",
+            "url": "https://collections.yadvashem.org/he/names/3571449",
+        },
+    ],
+)
+
+person(
+    id="avraham-soloveitchik",
+    displayName="אברהם סולובייצ׳יק הי״ד",
+    shortName="אברהם סולובייצ׳יק",
+    gender="male",
+    status="martyr",
+    honorific="הי״ד",
+    branch="soloveitchik",
+    role="בעלה של מלכה לבית שלוסברג",
+    birthYear="1868",
+    birthPlace="נליבוקי (Naliboki)",
+    occupation="סוחר ביצים / חוכר אחוזה",
+    deathGregorian="1942",
+    deathPlace="רוביז׳ביץ׳ (Rubiezewicze)",
+    bio="אברהם סולובייצ׳יק נולד ב־1868 בנליבוקי, בן דוד ומוסיוה. סוחר ביצים וחוכר אחוזה. בעלה של מלכה לבית שלוסברג. נרצח ברוביז׳ביץ׳ בשנת 1942.",
+    parentIds=["david-elder", "musia-elder"],
+    spouseIds=["malka-soloveitchik"],
+    yadVashemIds=["1522014", "401121"],
+    sources=[
+        {
+            "label": "יד ושם — דף עד מדובה בן-אריה",
+            "url": "https://collections.yadvashem.org/he/names/1522014",
+        },
+        {
+            "label": "יד ושם — דף עד מאסתר בירנבוים",
+            "url": "https://collections.yadvashem.org/he/names/401121",
+        },
+    ],
+)
+
+person(
+    id="david-elder",
+    displayName="דוד",
+    shortName="דוד",
+    gender="male",
+    status="unknown",
+    branch="soloveitchik",
+    role="אביו של אברהם סולובייצ׳יק",
+    bio="דוד, אביו של אברהם סולובייצ׳יק מנליבוקי, כפי שנרשם בדפי העד.",
+    spouseIds=["musia-elder"],
+)
+
+person(
+    id="musia-elder",
+    displayName="מוסיוה",
+    shortName="מוסיוה",
+    gender="female",
+    status="unknown",
+    branch="soloveitchik",
+    role="אמו של אברהם סולובייצ׳יק",
+    bio="מוסיוה, אמו של אברהם סולובייצ׳יק מנליבוקי, כפי שנרשם בדפי העד.",
+    spouseIds=["david-elder"],
+)
+
+person(
+    id="david-soloveitchik",
+    displayName="דוד סולובייצ׳יק הי״ד",
+    shortName="דוד סולובייצ׳יק",
+    gender="male",
+    status="martyr",
+    honorific="הי״ד",
+    branch="soloveitchik",
+    role="בעלה של שולמית; אחיין של בלהה",
+    birthYear="1902",
+    birthPlace="נליבוקי (Naliboki)",
+    occupation="סוחר אריגים",
+    bio="דוד סולובייצ׳יק, בנם של אברהם ומלכה, נולד ב־1902 בנליבוקי. סוחר אריגים. בעלה של שולמית לבית שפירא. אחיין של בלהה.",
+    parentIds=["avraham-soloveitchik", "malka-soloveitchik"],
+    spouseIds=["shulamit"],
+    yadVashemIds=["14865917", "682570"],
+    sources=[
+        {
+            "label": "יד ושם — דף עד מדובה בן-אריה",
+            "url": "https://collections.yadvashem.org/he/names/14865917",
+        },
+        {
+            "label": "יד ושם — דף עד מאסתר בירנבוים",
+            "url": "https://collections.yadvashem.org/he/names/682570",
+        },
+    ],
+)
+
+person(
+    id="heniu-zelda",
+    displayName="הניו זלדה (העניה) סולובייצ׳יק הי״ד",
+    shortName="הניו זלדה סולובייצ׳יק",
+    gender="female",
+    status="martyr",
+    honorific="הי״ד",
+    branch="soloveitchik",
+    role="בתם של דוד ושולמית",
+    bio="הניו זלדה (העניה), בתם של דוד ושולמית סולובייצ׳יק. בת 10 במותה.",
+    notes="בת 10 בעת הרצחה.",
+    parentIds=["david-soloveitchik", "shulamit"],
+    yadVashemIds=["13744442", "8659747"],
+    sources=[
+        {
+            "label": "יד ושם — דף עד מדובה בן-אריה",
+            "url": "https://collections.yadvashem.org/he/names/13744442",
+        },
+        {
+            "label": "יד ושם — דף עד מאסתר בירנבוים",
+            "url": "https://collections.yadvashem.org/he/names/8659747",
+        },
+    ],
+)
+
+person(
+    id="aryu",
+    displayName="אריו סולובייצ׳יק הי״ד",
+    shortName="אריו סולובייצ׳יק",
+    gender="male",
+    status="martyr",
+    honorific="הי״ד",
+    branch="soloveitchik",
+    role="בנם של דוד ושולמית",
+    bio="אריו, בנם של דוד ושולמית סולובייצ׳יק. בן 8 במותו.",
+    notes="בן 8 בעת הרצחו.",
+    parentIds=["david-soloveitchik", "shulamit"],
+    yadVashemIds=["14313637"],
+    sources=[
+        {
+            "label": "יד ושם — אריו סולובייצ׳יק",
+            "url": "https://collections.yadvashem.org/he/names/14313637",
+        }
+    ],
+)
+
+person(
+    id="sima-soloveitchik",
+    displayName="סימה סולובייצ׳יק הי״ד",
+    shortName="סימה סולובייצ׳יק",
+    gender="female",
+    status="martyr",
+    honorific="הי״ד",
+    branch="soloveitchik",
+    role="בתם של דוד ושולמית",
+    bio="סימה, בתם של דוד ושולמית סולובייצ׳יק. בת 6 במותה.",
+    notes="בת 6 בעת הרצחה.",
+    parentIds=["david-soloveitchik", "shulamit"],
+    yadVashemIds=["13739599"],
+    sources=[
+        {
+            "label": "יד ושם — סימה סולובייצ׳יק",
+            "url": "https://collections.yadvashem.org/he/names/13739599",
+        }
+    ],
+)
+
+person(
+    id="rivka-soloveitchik",
+    displayName="רבקה סולובייצ׳יק הי״ד",
+    shortName="רבקה סולובייצ׳יק",
+    gender="female",
+    status="martyr",
+    honorific="הי״ד",
+    branch="soloveitchik",
+    role="בתם של דוד ושולמית",
+    bio="רבקה, בתם של דוד ושולמית סולובייצ׳יק. בת שנתיים במותה.",
+    notes="בת 2 בעת הרצחה.",
+    parentIds=["david-soloveitchik", "shulamit"],
+    yadVashemIds=["13732331"],
+    sources=[
+        {
+            "label": "יד ושם — רבקה סולובייצ׳יק",
+            "url": "https://collections.yadvashem.org/he/names/13732331",
+        }
+    ],
+)
+
+person(
+    id="musia-berman",
+    displayName="מוסיה ברמן לבית סולובייצ׳יק הי״ד",
+    shortName="מוסיה ברמן",
+    maidenName="סולובייצ׳יק",
+    gender="female",
+    status="martyr",
+    honorific="הי״ד",
+    branch="berman",
+    role="אחותו של דוד סולובייצ׳יק",
+    deathPlace="דבורץ (Dworzec)",
+    bio="מוסיה ברמן לבית סולובייצ׳יק, אחותו של דוד סולובייצ׳יק ובתם של אברהם ומלכה מנליבוקי. תועדה בידי אסתר בירנבוים. נרצחה בדבורץ.",
+    parentIds=["avraham-soloveitchik", "malka-soloveitchik"],
+    spouseIds=["leizer-berman"],
+    yadVashemIds=["898441"],
+    sources=[
+        {
+            "label": "יד ושם — מוסיה ברמן (אסתר בירנבוים)",
+            "url": "https://collections.yadvashem.org/he/names/898441",
+        }
+    ],
+)
+
+person(
+    id="leizer-berman",
+    displayName="לייזר (אליעזר) ברמן הי״ד",
+    shortName="לייזר ברמן",
+    gender="male",
+    status="martyr",
+    honorific="הי״ד",
+    branch="berman",
+    role="בעלה של מוסיה ברמן",
+    birthPlace="מולצ׳דז",
+    bio="לייזר (אליעזר) ברמן ממולצ׳דז, בעלה של מוסיה לבית סולובייצ׳יק.",
+    spouseIds=["musia-berman"],
+    yadVashemIds=["349986"],
+    sources=[
+        {
+            "label": "יד ושם — לייזר ברמן",
+            "url": "https://collections.yadvashem.org/he/names/349986",
+        }
+    ],
+)
+
+person(
+    id="sima-berman",
+    displayName="סימה ברמן הי״ד",
+    shortName="סימה ברמן",
+    gender="female",
+    status="martyr",
+    honorific="הי״ד",
+    branch="berman",
+    role="בתם של מוסיה ולייזר ברמן",
+    birthYear="1921",
+    bio="סימה ברמן, בתם של מוסיה ולייזר ברמן, נולדה ב־1921.",
+    parentIds=["leizer-berman", "musia-berman"],
+    yadVashemIds=["372871"],
+    sources=[
+        {
+            "label": "יד ושם — סימה ברמן",
+            "url": "https://collections.yadvashem.org/he/names/372871",
+        }
+    ],
+)
+
+person(
+    id="rivka-berman",
+    displayName="רבקה ברמן הי״ד",
+    shortName="רבקה ברמן",
+    gender="female",
+    status="martyr",
+    honorific="הי״ד",
+    branch="berman",
+    role="בתם של מוסיה ולייזר ברמן",
+    birthYear="1923",
+    bio="רבקה ברמן, בתם של מוסיה ולייזר ברמן, נולדה ב־1923.",
+    parentIds=["leizer-berman", "musia-berman"],
+    yadVashemIds=["300586"],
+    sources=[
+        {
+            "label": "יד ושם — רבקה ברמן",
+            "url": "https://collections.yadvashem.org/he/names/300586",
+        }
+    ],
+)
+
+# Relationships from parent/spouse/step fields
+seen_spouse = set()
+for p in PEOPLE:
+    for parent in p["parentIds"]:
+        rel("parent", parent, p["id"])
+    for step in p["stepParentIds"]:
+        rel("step-parent", step, p["id"], "אם חורגת")
+    for spouse in p["spouseIds"]:
+        key = tuple(sorted([p["id"], spouse]))
+        if key not in seen_spouse:
+            seen_spouse.add(key)
+            rel("spouse", p["id"], spouse)
+
+YV_DOBA = [
+    {"id": "1094079", "name": "ישעיהו שפירא", "relation": "אב", "birth": "1880, קופיל", "death": "נרצח ברוביז׳ביץ׳, 1942", "personId": "yeshayahu", "url": "https://collections.yadvashem.org/he/names/1094079"},
+    {"id": "932155", "name": "בלהה שפירא לבית שלוסברג", "relation": "אם חורגת", "birth": "1890, נליבוקי", "death": "נרצחה ברוביז׳ביץ׳, 1942", "personId": "bella", "url": "https://collections.yadvashem.org/he/names/932155"},
+    {"id": "827612", "name": "שולמית סולובייצ׳יק לבית שפירא", "relation": "אחות", "birth": "1907, רוביז׳ביץ׳", "death": "נרצחה ברוביז׳ביץ׳/דבורץ, 1942", "personId": "shulamit", "url": "https://collections.yadvashem.org/he/names/827612"},
+    {"id": "384297", "name": "הנדה סגלוביץ לבית שפירא", "relation": "אחות", "birth": "1911, רוביז׳ביץ׳", "death": "נרצחה ברוביז׳ביץ׳, 1942", "personId": "hinda-sagalovich", "url": "https://collections.yadvashem.org/he/names/384297"},
+    {"id": "1677959", "name": "מלכה שפירא", "relation": "אחות", "birth": "1913, רוביז׳ביץ׳", "death": "נרצחה בדבורץ, 1942", "personId": "malka-shapira", "url": "https://collections.yadvashem.org/he/names/1677959"},
+    {"id": "464290", "name": "צבי אריה שפירא", "relation": "אח למחצה", "birth": "1920, דולין/סטולין", "death": "נרצח בלטביה, 1942", "personId": "tzvi-aryeh", "url": "https://collections.yadvashem.org/he/names/464290"},
+    {"id": "13769491", "name": "יוסף יצחק שפירא", "relation": "אח למחצה", "birth": "בן 18 במותו", "death": "נרצח ברוביז׳ביץ׳", "personId": "yosef-yitzhak", "url": "https://collections.yadvashem.org/he/names/13769491"},
+    {"id": "13731619", "name": "חנה שפירא", "relation": "אחות למחצה", "birth": "בת 17 במותה", "death": "נרצחה ברוביז׳ביץ׳", "personId": "chana-shapira", "url": "https://collections.yadvashem.org/he/names/13731619"},
+    {"id": "1364615", "name": "הנדה (הינדה) שלוסברג", "relation": "אחות חורגת (רשומה כאחות)", "birth": "1913, רוביז׳ביץ׳", "death": "נרצחה בדבורץ", "personId": "hinda-schlossberg", "url": "https://collections.yadvashem.org/he/names/1364615"},
+    {"id": "819004", "name": "יהודה ארי סגלוביץ", "relation": "גיס", "birth": "1907, רוביז׳ביץ׳", "death": "נרצח בדבורץ, 1942", "personId": "yehuda-aryeh", "url": "https://collections.yadvashem.org/he/names/819004"},
+    {"id": "8900276", "name": "זלדה הני סגלוביץ", "relation": "אחיינית", "birth": "בת 3 במותה", "death": "נרצחה", "personId": "zelda-heni", "url": "https://collections.yadvashem.org/he/names/8900276"},
+    {"id": "8900277", "name": "בנימין סגלוביץ", "relation": "אחיין", "birth": "בן שנה במותו", "death": "נרצח", "personId": "binyamin-child", "url": "https://collections.yadvashem.org/he/names/8900277"},
+    {"id": "851840", "name": "מלכה סולובייצ׳יק לבית שלוסברג", "relation": "אחות בלהה", "birth": "1870, נליבוקי", "death": "נרצחה ברוביז׳ביץ׳, 1942", "personId": "malka-soloveitchik", "url": "https://collections.yadvashem.org/he/names/851840"},
+    {"id": "1522014", "name": "אברהם סולובייצ׳יק", "relation": "בעלה של מלכה שלוסברג", "birth": "1868, נליבוקי", "death": "נרצח ברוביז׳ביץ׳, 1942", "personId": "avraham-soloveitchik", "url": "https://collections.yadvashem.org/he/names/1522014"},
+    {"id": "14865917", "name": "דוד סולובייצ׳יק", "relation": "גיס (בעל שולמית)", "birth": "1902, נליבוקי", "death": "הי״ד", "personId": "david-soloveitchik", "url": "https://collections.yadvashem.org/he/names/14865917"},
+    {"id": "13744442", "name": "הניו זלדה (העניה) סולובייצ׳יק", "relation": "אחיינית", "birth": "בת 10 במותה", "death": "נרצחה", "personId": "heniu-zelda", "url": "https://collections.yadvashem.org/he/names/13744442"},
+    {"id": "14313637", "name": "אריו סולובייצ׳יק", "relation": "אחיין", "birth": "בן 8 במותו", "death": "נרצח", "personId": "aryu", "url": "https://collections.yadvashem.org/he/names/14313637"},
+    {"id": "13739599", "name": "סימה סולובייצ׳יק", "relation": "אחיינית", "birth": "בת 6 במותה", "death": "נרצחה", "personId": "sima-soloveitchik", "url": "https://collections.yadvashem.org/he/names/13739599"},
+    {"id": "13732331", "name": "רבקה סולובייצ׳יק", "relation": "אחיינית", "birth": "בת 2 במותה", "death": "נרצחה", "personId": "rivka-soloveitchik", "url": "https://collections.yadvashem.org/he/names/13732331"},
+]
+
+YV_BIRNBAUM = [
+    {"id": "1672258", "name": "שולמית סולובייצ׳יק לבית שפירא", "personId": "shulamit", "url": "https://collections.yadvashem.org/he/names/1672258"},
+    {"id": "3571449", "name": "מלכה סולובייצ׳יק לבית שלוסברג", "personId": "malka-soloveitchik", "url": "https://collections.yadvashem.org/he/names/3571449"},
+    {"id": "401121", "name": "אברהם סולובייצ׳יק", "personId": "avraham-soloveitchik", "url": "https://collections.yadvashem.org/he/names/401121"},
+    {"id": "682570", "name": "דוד סולובייצ׳יק", "personId": "david-soloveitchik", "url": "https://collections.yadvashem.org/he/names/682570"},
+    {"id": "8659747", "name": "הניו זלדה (העניה) סולובייצ׳יק", "personId": "heniu-zelda", "url": "https://collections.yadvashem.org/he/names/8659747"},
+    {"id": "898441", "name": "מוסיה ברמן לבית סולובייצ׳יק", "personId": "musia-berman", "url": "https://collections.yadvashem.org/he/names/898441", "note": "אחותו של דוד סולובייצ׳יק; נרצחה בדבורץ"},
+]
+
+YIZKOR = [
+    {"book": "עיירתנו נליבוק, חייה וחורבנה (1967)", "group": "סולובייצ׳יק", "name": "אברהם", "id": "5059862"},
+    {"book": "עיירתנו נליבוק, חייה וחורבנה (1967)", "group": "סולובייצ׳יק", "name": "מלכה", "id": "5059863"},
+    {"book": "עיירתנו נליבוק, חייה וחורבנה (1967)", "group": "סולובייצ׳יק", "name": "דוד יצחק", "id": "5059864"},
+    {"book": "עיירתנו נליבוק, חייה וחורבנה (1967)", "group": "סולובייצ׳יק", "name": "לייב מאשע", "id": "5059865"},
+    {"book": "עיירתנו נליבוק, חייה וחורבנה (1967)", "group": "ברמן", "name": "אליעזר", "id": "5059800"},
+    {"book": "עיירתנו נליבוק, חייה וחורבנה (1967)", "group": "ברמן", "name": "מושע", "id": "5059801"},
+    {"book": "עיירתנו נליבוק, חייה וחורבנה (1967)", "group": "ברמן", "name": "סימה", "id": "5059802"},
+    {"book": "עיירתנו נליבוק, חייה וחורבנה (1967)", "group": "ברמן", "name": "רבקה", "id": "5059803"},
+    {"book": "עיירתנו נליבוק, חייה וחורבנה (1967)", "group": "שלוסברג", "name": "רשימה נרחבת", "id": "5059939–5059961"},
+    {"book": "ספר רוביז׳ביץ׳, דרבנה והסביבה (1968)", "group": "קבוצת ישעיהו שפירא", "name": "ישעיהו", "id": "5954578"},
+    {"book": "ספר רוביז׳ביץ׳, דרבנה והסביבה (1968)", "group": "קבוצת ישעיהו שפירא", "name": "ביילע", "id": "5954579"},
+    {"book": "ספר רוביז׳ביץ׳, דרבנה והסביבה (1968)", "group": "קבוצת ישעיהו שפירא", "name": "מלכה", "id": "5954580"},
+    {"book": "ספר רוביז׳ביץ׳, דרבנה והסביבה (1968)", "group": "קבוצת ישעיהו שפירא", "name": "חנה", "id": "5954581"},
+    {"book": "ספר רוביז׳ביץ׳, דרבנה והסביבה (1968)", "group": "קבוצת ישעיהו שפירא", "name": "יצחק יוסף", "id": "5954582"},
+    {"book": "ספר רוביז׳ביץ׳, דרבנה והסביבה (1968)", "group": "קבוצת שוליע סולובייצ׳יק", "name": "שוליע", "id": "5954678"},
+    {"book": "ספר רוביז׳ביץ׳, דרבנה והסביבה (1968)", "group": "קבוצת שוליע סולובייצ׳יק", "name": "העניע", "id": "5954679"},
+    {"book": "ספר רוביז׳ביץ׳, דרבנה והסביבה (1968)", "group": "קבוצת שוליע סולובייצ׳יק", "name": "אריה", "id": "5954680"},
+    {"book": "ספר רוביז׳ביץ׳, דרבנה והסביבה (1968)", "group": "קבוצת שוליע סולובייצ׳יק", "name": "סימע", "id": "5954681"},
+    {"book": "ספר רוביז׳ביץ׳, דרבנה והסביבה (1968)", "group": "סמוך אליהם (קצה חוט)", "name": "הירשל לייב", "id": "5954674", "lead": True},
+    {"book": "ספר רוביז׳ביץ׳, דרבנה והסביבה (1968)", "group": "סמוך אליהם (קצה חוט)", "name": "הינדע שאפירא אסנעס", "id": "5954675", "lead": True},
+    {"book": "ספר רוביז׳ביץ׳, דרבנה והסביבה (1968)", "group": "סמוך אליהם (קצה חוט)", "name": "העניע", "id": "5954676", "lead": True},
+    {"book": "ספר רוביז׳ביץ׳, דרבנה והסביבה (1968)", "group": "סמוך אליהם (קצה חוט)", "name": "בנימין", "id": "5954677", "lead": True},
+]
+
+for row in YIZKOR:
+    if "–" in row["id"] or "-" in row["id"]:
+        row["url"] = "https://collections.yadvashem.org/he/names"
+    else:
+        row["url"] = f"https://collections.yadvashem.org/he/names/{row['id']}"
+
+DATA = {
+    "meta": {
+        "title": "ארכיון משפחת בן-אריה (פרוסטקוב) ושפירא",
+        "rootId": "rachel",
+        "locale": "he",
+        "updated": "2026-12-24",
+        "sourceNote": "כל הפרטים באתר מבוססים על מקורות מאומתים שנאספו לארכיון המשפחתי. אין להוסיף עובדות שלא אומתו.",
+        "repo": "shmuelse/family-roots-archive",
+        "dataPath": "public/data/family-tree.json",
+    },
+    "branches": [
+        {"id": "ben-aryeh", "label": "בן-אריה / פרוסטקוב", "color": "#2c3d55"},
+        {"id": "shapira", "label": "שפירא", "color": "#7a3e3e"},
+        {"id": "schlossberg", "label": "שלוסברג", "color": "#4d5c3d"},
+        {"id": "soloveitchik", "label": "סולובייצ׳יק", "color": "#2f5d62"},
+        {"id": "sagalovich", "label": "סגלוביץ", "color": "#5c4566"},
+        {"id": "berman", "label": "ברמן", "color": "#7a5a32"},
+    ],
+    "people": PEOPLE,
+    "relationships": RELS,
+    "yadVashem": {
+        "submitter": {
+            "name": "דובא (דובה) בן-אריה לבית שפירא",
+            "date": "13 ביוני 1956",
+            "address": "רחוב רבי עקיבא 112, בני ברק",
+            "spellings": ["דובה בן אריו", "דובה בן אריה", "דובה בן ארי", "דובה בן אריי"],
+            "clusterUrl": "https://collections.yadvashem.org/he/names/16989611",
+            "recordCount": 19,
+        },
+        "dobaRecords": YV_DOBA,
+        "birnbaumRecords": YV_BIRNBAUM,
+        "yizkor": YIZKOR,
+        "testimonyScan": {
+            "src": "images/pot1094079.jpg",
+            "caption": "דף העד המקורי בכתב ידה של דובה בן-אריה, 13.6.1956, על ישעיהו שפירא",
+            "url": "https://collections.yadvashem.org/he/names/1094079",
+        },
+    },
+    "archive": {
+        "graves": [
+            {
+                "personId": "rachel",
+                "name": "רחל סגל (לבית בן-אריה / פרוסטקוב)",
+                "place": "הר המנוחות, ירושלים",
+                "details": "חברה קדישא ראשית כללית, גוש פרושים 31 / לא, חלקה 1, שורה 7, מקום 5 — לצד אמה הרבנית דובא",
+                "death": "י׳ בסיון תשנ״ח (4 ביוני 1998)",
+                "url": "https://gravez.me/deceased/1457B5DA-367E-4BCE-9C5D-6B7739D9130F",
+            },
+            {
+                "personId": "doba",
+                "name": "הרבנית דובא (דובה) בן-אריה לבית שפירא",
+                "place": "הר המנוחות, ירושלים",
+                "details": "גוש פרושים 31, חלקה 1, שורה 7, מקום 4 — לצד בתה רחל",
+                "death": "א׳ באלול תשנ״ט (13 באוגוסט 1999)",
+                "url": "https://gravez.me/deceased/CA1A4D35-2D23-4E5C-8C46-81AA308C7568",
+            },
+            {
+                "personId": "tzvi-meir",
+                "name": "הרב צבי מאיר בן-אריה (פרוסטקוב)",
+                "place": "בית העלמין קריית שאול, תל אביב",
+                "details": "גוש 5, אזור 3, שורה 14, מקום 16",
+                "death": "י״ג בתמוז תשי״ב (6 ביולי 1952)",
+                "inscription": "פ״נ\nהרב ר׳ צבי מאיר\nב״ר מנחם מנדל לייב ז״ל\nבן – אריה\n(פרוסטקוב)\nישב באהלה של תורה\nכל ימיו\nביסורים ובסבל\nנפטר י״ג תמוז תשי״ב\nת.נ.צ.ב.ה.",
+                "url": "https://gravez.me/deceased/69CE7413-0D2A-4258-BFF9-8C1245F011A8",
+            },
+        ],
+        "tidhar": {
+            "title": "ארכיון דוד תדהר — הספרייה הלאומית",
+            "shelfmark": "ARC. 4* 1489 03 6886",
+            "record": "997014373140905171",
+            "barcode": "NLI1378678",
+            "url": "https://www.nli.org.il/he/archives/NNL_ARCHIVE_AL997014373140905171",
+            "note": "קטלוג הספרייה הלאומית רושם בטעות את שנת הפטירה 1942 במקום 1952.",
+            "images": [
+                {"src": "images/tidhar_prostkov.jpg", "caption": "תיק הארכיון על שם צבי מאיר בן-אריה (פרוסטקוב)"},
+                {"src": "images/back_fixed.jpg", "caption": "מעטפת התצלום: ״בן-אריה, הרב צבי מאיר (פרוסטקוב)״ ו״תמונה״"},
+            ],
+        },
+        "haaretz": {
+            "title": "הארץ, 7 ביולי 1938",
+            "summary": "דיווח על שיעור תלמוד שמסר הרב צבי מאיר בן-אריה בהיכל התלמוד, רחוב יהודה הלוי 13, תל אביב.",
+            "url": "https://www.nli.org.il/he/newspapers/?a=d&d=haretz19380707-01.2.64",
+        },
+    },
+    "researchLeads": [
+        {
+            "id": "rivkin",
+            "title": "קשר ריבקין – פרוסטקוב",
+            "badge": "מחקר פתוח / טרם אומת",
+            "body": "מסורת משפחתית: סבתא רחל, אחותה זיוה ואמן דובה נחשבו קרובות של משפחת ריבקין בכפר חב״ד, והיו סועדות חינם במסעדת ״ישורון״ של זושא ריבקין בתל אביב. בכרטיסיות חיפוש קרובים נרשם כי מאיר ריבקין (יליד 1900 חוטימסק, נפטר 1975 כפר חב״ד) חיפש את צבי מאיר פרוסטקוב ורשם שהוא ״בן דוד״. ענף ריבקין הידוע: נחמן יהושע ריבקין (יליד כ־1846 מציסלאבל, בן איצ׳ה נח ריבקין) ואשתו רישא רחל לבית קרסיק. שאלה פתוחה: האם לאחד מהם הייתה אחות בשם רבקה שנישאה למנחם מענדל לייב פרוסטקוב? קצה חוט נוסף ממציסלאבל ביד ושם: רודה לבית פרוסטקובה, נשואה לישראל קוגן, מציסלאבל, פלך מוהילב.",
+            "links": [
+                {"label": "יד ושם — רודה לבית פרוסטקובה", "url": "https://collections.yadvashem.org/en/names/13184919"}
+            ],
+        },
+        {
+            "id": "tidhar-scan",
+            "title": "תצלום בארכיון דוד תדהר",
+            "badge": "מחקר פתוח / טרם אומת",
+            "body": "ב־24.12.2026 נשלחה פנייה למחלקת הארכיונים של הספרייה הלאומית (mssrr@nli.org.il) בבקשה לבדוק ולסרוק את התצלום שבתיק ARC. 4* 1489 03 6886, ולתקן את שנת הפטירה בקטלוג מ־1942 ל־1952.",
+            "links": [
+                {"label": "רשומת הארכיון בספרייה הלאומית", "url": "https://www.nli.org.il/he/archives/NNL_ARCHIVE_AL997014373140905171"}
+            ],
+        },
+        {
+            "id": "henia-maiden",
+            "title": "שם נעוריה של הניה",
+            "badge": "מחקר פתוח / טרם אומת",
+            "body": "הניה (חניה) הייתה אשתו הראשונה של ישעיהו שפירא ואמה הביולוגית של דובה, שולמית, הנדה ומלכה. שם נעוריה טרם נמצא.",
+            "links": [],
+        },
+        {
+            "id": "yv-extra",
+            "title": "קצוות חוט נוספים מיד ושם ומארכיונים",
+            "badge": "מחקר פתוח / טרם אומת",
+            "body": "מגיש צבי גרמיזה הגיש דפי עד על עטיל סולובייצ׳יק לבית שפירא (705259) ועל משה לייב סולובייצ׳יק (818747). חיה מערי קאופמן לבית שלוסברג (418430) נרשמה כבת ראובן והינדה מנליבוקי — ייתכן שהייתה בת דודה של בלהה ומלכה. כמו כן יש לאתר בארכיון הציוני המרכזי, במדור לחיפוש קרובים, את כרטיסיית מאיר ריבקין.",
+            "links": [
+                {"label": "יד ושם — עטיל סולובייצ׳יק לבית שפירא", "url": "https://collections.yadvashem.org/he/names/705259"},
+                {"label": "יד ושם — משה לייב סולובייצ׳יק", "url": "https://collections.yadvashem.org/he/names/818747"},
+                {"label": "יד ושם — חיה מערי קאופמן לבית שלוסברג", "url": "https://collections.yadvashem.org/he/names/418430"},
+            ],
+        },
+    ],
+}
+
+assert len(YV_DOBA) == 19, len(YV_DOBA)
+ids = [p["id"] for p in PEOPLE]
+assert len(ids) == len(set(ids))
+for p in PEOPLE:
+    for pid in p["parentIds"] + p["spouseIds"] + p["stepParentIds"]:
+        assert pid in ids, (p["id"], pid)
+
+out = Path("/workspace/public/data/family-tree.json")
+out.write_text(json.dumps(DATA, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+print(f"Wrote {out} with {len(PEOPLE)} people and {len(RELS)} relationships")
