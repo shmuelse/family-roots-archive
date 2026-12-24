@@ -1,0 +1,134 @@
+import type { FamilyData, Person, Relationship } from '../types'
+
+export function peopleById(people: Person[]): Record<string, Person> {
+  return Object.fromEntries(people.map((person) => [person.id, person]))
+}
+
+export function rebuildRelationships(people: Person[]): Relationship[] {
+  const relationships: Relationship[] = []
+  const seenSpouse = new Set<string>()
+
+  for (const person of people) {
+    for (const parentId of person.parentIds) {
+      relationships.push({ type: 'parent', from: parentId, to: person.id, note: '' })
+    }
+    for (const stepId of person.stepParentIds) {
+      relationships.push({
+        type: 'step-parent',
+        from: stepId,
+        to: person.id,
+        note: 'הורה חורג',
+      })
+    }
+    for (const spouseId of person.spouseIds) {
+      const key = [person.id, spouseId].sort().join('|')
+      if (!seenSpouse.has(key)) {
+        seenSpouse.add(key)
+        relationships.push({ type: 'spouse', from: person.id, to: spouseId, note: '' })
+      }
+    }
+  }
+
+  return relationships
+}
+
+export function syncFamilyData(data: FamilyData): FamilyData {
+  return {
+    ...data,
+    relationships: rebuildRelationships(data.people),
+  }
+}
+
+export function emptyPerson(id: string): Person {
+  return {
+    id,
+    displayName: '',
+    shortName: '',
+    maidenName: '',
+    gender: 'unknown',
+    status: 'unknown',
+    honorific: '',
+    branch: 'ben-aryeh',
+    role: '',
+    birthYear: '',
+    birthPlace: '',
+    deathHebrew: '',
+    deathGregorian: '',
+    deathPlace: '',
+    burial: '',
+    occupation: '',
+    residence: '',
+    bio: '',
+    notes: '',
+    gravestoneInscription: '',
+    images: [],
+    sources: [],
+    parentIds: [],
+    spouseIds: [],
+    stepParentIds: [],
+    yadVashemIds: [],
+  }
+}
+
+export function slugifyId(name: string): string {
+  const base = name
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, '-')
+    .replace(/[^\u0590-\u05FFa-z0-9-]/g, '')
+  return `${base || 'person'}-${Math.random().toString(36).slice(2, 7)}`
+}
+
+export function connectPeople(
+  people: Person[],
+  fromId: string,
+  toId: string,
+  kind: 'parent' | 'child' | 'spouse' | 'sibling',
+): Person[] {
+  const next = people.map((person) => ({
+    ...person,
+    parentIds: [...person.parentIds],
+    spouseIds: [...person.spouseIds],
+    stepParentIds: [...person.stepParentIds],
+  }))
+  const from = next.find((person) => person.id === fromId)
+  const to = next.find((person) => person.id === toId)
+  if (!from || !to || fromId === toId) return people
+
+  const addUnique = (list: string[], value: string) => {
+    if (!list.includes(value)) list.push(value)
+  }
+
+  if (kind === 'parent') {
+    addUnique(from.parentIds, to.id)
+  } else if (kind === 'child') {
+    addUnique(to.parentIds, from.id)
+  } else if (kind === 'spouse') {
+    addUnique(from.spouseIds, to.id)
+    addUnique(to.spouseIds, from.id)
+  } else if (kind === 'sibling') {
+    for (const parentId of from.parentIds) addUnique(to.parentIds, parentId)
+    for (const parentId of to.parentIds) addUnique(from.parentIds, parentId)
+  }
+
+  return next
+}
+
+export function removePerson(people: Person[], id: string): Person[] {
+  return people
+    .filter((person) => person.id !== id)
+    .map((person) => ({
+      ...person,
+      parentIds: person.parentIds.filter((item) => item !== id),
+      spouseIds: person.spouseIds.filter((item) => item !== id),
+      stepParentIds: person.stepParentIds.filter((item) => item !== id),
+    }))
+}
+
+export function statusLabel(person: Person): string {
+  if (person.honorific) return person.honorific
+  if (person.status === 'living') return 'תבדלח״א'
+  if (person.status === 'martyr') return 'הי״ד'
+  if (person.status === 'deceased') return 'ז״ל'
+  return ''
+}
