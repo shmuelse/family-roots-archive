@@ -152,6 +152,30 @@ img { max-width: 100%; display: block; }
 }
 .tree-node.has-portrait strong,
 .tree-node.has-portrait em { padding-inline-start: 0; }
+.tree-node.has-portrait-credit {
+  grid-template-rows: auto auto auto;
+  align-content: center;
+  row-gap: 2px;
+}
+.tree-node.has-portrait-credit .tree-node-portrait {
+  grid-row: 1 / span 2;
+}
+.tree-node-portrait-credit {
+  grid-column: 1 / -1;
+  color: var(--navy);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.tree-portrait-credit {
+  margin: 0 0 10px;
+  color: var(--navy);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.tree-portrait-credit span { display: block; }
 .tree-node.root { box-shadow: 0 0 0 3px rgba(176, 137, 72, 0.28), var(--shadow); }
 .tree-node.dimmed { opacity: 0.28; }
 .tree-node strong { font-family: "Frank Ruhl Libre", serif; font-size: 1.12rem; line-height: 1.25; padding-inline-start: 12px; }
@@ -239,6 +263,15 @@ img { max-width: 100%; display: block; }
 .person-card-copy strong { font-family: "Frank Ruhl Libre", serif; font-size: 1.28rem; line-height: 1.3; font-weight: 500; }
 .person-card-role, .person-card-meta { color: var(--muted); font-size: 0.95rem; }
 .person-card-meta { display: grid; gap: 2px; }
+.person-card-portrait-credit {
+  display: block;
+  margin-top: 2px;
+  color: var(--navy);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
 .relation-groups { display: grid; gap: 8px; padding: 0 14px 14px; }
 .relation-group { display: grid; gap: 6px; }
 .relation-group > span { color: var(--muted); font-size: 0.82rem; }

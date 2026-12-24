@@ -1,7 +1,7 @@
 import type { LayoutNode, LayoutResult, Person } from '../types'
 
 export const NODE_W = 204
-export const NODE_H = 104
+export const NODE_H = 148
 const H_GAP = 34
 const V_GAP = 128
 const PAD_X = 90

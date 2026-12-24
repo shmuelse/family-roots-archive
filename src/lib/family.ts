@@ -14,6 +14,14 @@ export function imageCredit(image: { credit?: string; src: string }): string {
   return ''
 }
 
+export function personPortraitCredit(person: Person): string {
+  if (!person.portrait) return ''
+  if (person.portraitCredit?.trim()) return person.portraitCredit.trim()
+  const matching = person.images.find((image) => image.src === person.portrait)
+  if (matching) return imageCredit(matching)
+  return imageCredit({ src: person.portrait })
+}
+
 export function rebuildRelationships(people: Person[]): Relationship[] {
   const relationships: Relationship[] = []
   const seenSpouse = new Set<string>()
@@ -72,6 +80,7 @@ export function emptyPerson(id: string): Person {
     notes: '',
     gravestoneInscription: '',
     portrait: '',
+    portraitCredit: '',
     images: [],
     sources: [],
     parentIds: [],

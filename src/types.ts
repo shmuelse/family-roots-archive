@@ -44,6 +44,7 @@ export interface Person {
   notes: string
   gravestoneInscription: string
   portrait?: string
+  portraitCredit?: string
   images: PersonImage[]
   sources: SourceLink[]
   parentIds: string[]

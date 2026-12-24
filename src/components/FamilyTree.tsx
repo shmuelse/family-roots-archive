@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Branch, Person } from '../types'
 import { layoutTree, NODE_H, NODE_W } from '../lib/layout'
 import { assetUrl } from '../lib/assets'
-import { peopleById, personSearchText, statusLabel } from '../lib/family'
+import { peopleById, personPortraitCredit, personSearchText, statusLabel } from '../lib/family'
 import { GenerationalTree } from './GenerationalTree'
 
 type TreeView = 'generations' | 'canvas'
@@ -36,6 +36,10 @@ export function FamilyTree({
   const matches = query.trim()
     ? people.filter((person) => personSearchText(person).includes(query.trim()))
     : []
+  const creditedPortraits = useMemo(
+    () => people.filter((person) => personPortraitCredit(person)),
+    [people],
+  )
 
   return (
     <section className="tree-section">
@@ -108,6 +112,16 @@ export function FamilyTree({
             </button>
           ))}
         </div>
+      )}
+
+      {creditedPortraits.length > 0 && (
+        <p className="tree-portrait-credit">
+          {creditedPortraits.map((person) => (
+            <span key={person.id}>
+              {person.shortName}: {personPortraitCredit(person)}
+            </span>
+          ))}
+        </p>
       )}
 
       {view === 'generations' ? (
@@ -395,11 +409,12 @@ function GraphicalTree({
             const person = byId[node.id]
             if (!person) return null
             const dimmed = branchFilter !== 'all' && person.branch !== branchFilter
+            const portraitCredit = personPortraitCredit(person)
             return (
               <button
                 key={person.id}
                 type="button"
-                className={`tree-node status-${person.status} ${person.id === rootId ? 'root' : ''} ${dimmed ? 'dimmed' : ''} ${person.portrait ? 'has-portrait' : ''}`}
+                className={`tree-node status-${person.status} ${person.id === rootId ? 'root' : ''} ${dimmed ? 'dimmed' : ''} ${person.portrait ? 'has-portrait' : ''} ${portraitCredit ? 'has-portrait-credit' : ''}`}
                 style={{
                   left: node.x,
                   top: node.y,
@@ -415,6 +430,9 @@ function GraphicalTree({
                 )}
                 <strong>{person.shortName}</strong>
                 <em>{statusLabel(person) || person.role}</em>
+                {portraitCredit && (
+                  <span className="tree-node-portrait-credit">{portraitCredit}</span>
+                )}
               </button>
             )
           })}

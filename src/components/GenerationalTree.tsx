@@ -5,6 +5,7 @@ import { assignGenerations } from '../lib/layout'
 import {
   childrenOf,
   peopleById,
+  personPortraitCredit,
   personSearchText,
   siblingsOf,
   statusLabel,
@@ -263,6 +264,7 @@ function PersonCard({
   const children = childrenOf(people, person.id)
   const dates = [person.birthYear, person.birthPlace].filter(Boolean).join(', ')
   const death = [person.deathHebrew || person.deathGregorian, person.deathPlace].filter(Boolean).join(' · ')
+  const portraitCredit = personPortraitCredit(person)
 
   return (
     <article
@@ -286,6 +288,9 @@ function PersonCard({
               {dates && <span>לידה: {dates}</span>}
               {death && <span>פטירה: {death}</span>}
             </span>
+          )}
+          {portraitCredit && (
+            <span className="person-card-portrait-credit">{portraitCredit}</span>
           )}
         </span>
         {statusLabel(person) && (
