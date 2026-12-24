@@ -1,7 +1,17 @@
 import type { FamilyData, Person, Relationship } from '../types'
 
+export const NLI_TIDHAR_CREDIT = 'מקור / קרדיט: ארכיון דוד תדהר, הספרייה הלאומית'
+
 export function peopleById(people: Person[]): Record<string, Person> {
   return Object.fromEntries(people.map((person) => [person.id, person]))
+}
+
+export function imageCredit(image: { credit?: string; src: string }): string {
+  if (image.credit) return image.credit
+  if (image.src.includes('tidhar') || image.src.includes('tzvi-meir-portrait-nli')) {
+    return NLI_TIDHAR_CREDIT
+  }
+  return ''
 }
 
 export function rebuildRelationships(people: Person[]): Relationship[] {
@@ -61,6 +71,7 @@ export function emptyPerson(id: string): Person {
     bio: '',
     notes: '',
     gravestoneInscription: '',
+    portrait: '',
     images: [],
     sources: [],
     parentIds: [],

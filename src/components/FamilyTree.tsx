@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Branch, Person } from '../types'
 import { layoutTree, NODE_H, NODE_W } from '../lib/layout'
+import { assetUrl } from '../lib/assets'
 import { peopleById, personSearchText, statusLabel } from '../lib/family'
 import { GenerationalTree } from './GenerationalTree'
 
@@ -398,7 +399,7 @@ function GraphicalTree({
               <button
                 key={person.id}
                 type="button"
-                className={`tree-node status-${person.status} ${person.id === rootId ? 'root' : ''} ${dimmed ? 'dimmed' : ''}`}
+                className={`tree-node status-${person.status} ${person.id === rootId ? 'root' : ''} ${dimmed ? 'dimmed' : ''} ${person.portrait ? 'has-portrait' : ''}`}
                 style={{
                   left: node.x,
                   top: node.y,
@@ -409,6 +410,9 @@ function GraphicalTree({
                 onClick={() => onSelect(person.id)}
               >
                 <span className="node-branch" style={{ background: branchColor[person.branch] }} />
+                {person.portrait && (
+                  <img className="tree-node-portrait" src={assetUrl(person.portrait)} alt="" />
+                )}
                 <strong>{person.shortName}</strong>
                 <em>{statusLabel(person) || person.role}</em>
               </button>

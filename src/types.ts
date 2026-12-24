@@ -17,6 +17,9 @@ export interface SourceLink {
 export interface PersonImage {
   src: string
   caption: string
+  credit?: string
+  transcription?: string
+  pencilNote?: string
 }
 
 export interface Person {
@@ -40,6 +43,7 @@ export interface Person {
   bio: string
   notes: string
   gravestoneInscription: string
+  portrait?: string
   images: PersonImage[]
   sources: SourceLink[]
   parentIds: string[]
@@ -135,6 +139,9 @@ export interface FamilyData {
       barcode: string
       url: string
       note: string
+      credit: string
+      transcription: string
+      pencilNote: string
       images: PersonImage[]
     }
     haaretz: {

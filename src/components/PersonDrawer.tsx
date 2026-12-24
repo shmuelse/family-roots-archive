@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Branch, FamilyData, Person } from '../types'
 import { assetUrl } from '../lib/assets'
-import { childrenOf, emptyPerson, peopleById, siblingsOf, slugifyId, statusLabel } from '../lib/family'
+import { childrenOf, emptyPerson, imageCredit, peopleById, siblingsOf, slugifyId, statusLabel } from '../lib/family'
 
 interface PersonDrawerProps {
   data: FamilyData
@@ -10,7 +10,13 @@ interface PersonDrawerProps {
   editMode: boolean
   onClose: () => void
   onOpenPerson: (id: string) => void
-  onOpenImage: (src: string, caption: string) => void
+  onOpenImage: (image: {
+    src: string
+    caption: string
+    credit?: string
+    transcription?: string
+    pencilNote?: string
+  }) => void
   onSavePerson: (person: Person) => void
   onDeletePerson: (id: string) => void
   onConnect: (fromId: string, toId: string, kind: 'parent' | 'child' | 'spouse' | 'sibling') => void
@@ -150,6 +156,28 @@ export function PersonDrawer({
         </form>
       ) : (
         <div className="person-body">
+          {draft.images.length > 0 && (
+            <div className="drawer-images">
+              {draft.images.map((image) => {
+                const credit = imageCredit(image)
+                const featured = Boolean(draft.portrait && image.src === draft.portrait)
+                return (
+                  <button
+                    key={image.src}
+                    type="button"
+                    className={featured ? 'drawer-portrait' : undefined}
+                    onClick={() => onOpenImage({ ...image, credit })}
+                  >
+                    <img src={assetUrl(image.src)} alt={image.caption} />
+                    <span>{image.caption}</span>
+                    {image.transcription && <span className="image-transcription">{image.transcription}</span>}
+                    {image.pencilNote && <span className="image-pencil-note">הערת עיפרון: {image.pencilNote}</span>}
+                    {credit && <span className="image-credit">{credit}</span>}
+                  </button>
+                )
+              })}
+            </div>
+          )}
           {draft.maidenName && <p><strong>שם נעורים:</strong> {draft.maidenName}</p>}
           {(draft.birthYear || draft.birthPlace) && (
             <p><strong>לידה:</strong> {[draft.birthYear, draft.birthPlace].filter(Boolean).join(', ')}</p>
@@ -195,16 +223,6 @@ export function PersonDrawer({
             byId={byId}
             onOpenPerson={onOpenPerson}
           />
-          {draft.images.length > 0 && (
-            <div className="drawer-images">
-              {draft.images.map((image) => (
-                <button key={image.src} type="button" onClick={() => onOpenImage(image.src, image.caption)}>
-                  <img src={assetUrl(image.src)} alt={image.caption} />
-                  <span>{image.caption}</span>
-                </button>
-              ))}
-            </div>
-          )}
           {draft.sources.length > 0 && (
             <ul className="source-list">
               {draft.sources.map((source) => (

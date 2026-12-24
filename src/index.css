@@ -132,6 +132,26 @@ img { max-width: 100%; display: block; }
   gap: 2px;
   direction: rtl;
 }
+.tree-node.has-portrait {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 8px;
+  padding-inline-start: 10px;
+}
+.tree-node.has-portrait .tree-node-portrait {
+  grid-row: 1 / span 2;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 16%;
+  border: 1px solid var(--gold-soft);
+  background: #1b1b1b;
+}
+.tree-node.has-portrait strong,
+.tree-node.has-portrait em { padding-inline-start: 0; }
 .tree-node.root { box-shadow: 0 0 0 3px rgba(176, 137, 72, 0.28), var(--shadow); }
 .tree-node.dimmed { opacity: 0.28; }
 .tree-node strong { font-family: "Frank Ruhl Libre", serif; font-size: 1.12rem; line-height: 1.25; padding-inline-start: 12px; }
@@ -200,6 +220,18 @@ img { max-width: 100%; display: block; }
   padding: 14px 14px 8px;
   text-align: right;
   cursor: pointer;
+}
+.person-card-main:has(.person-card-portrait) {
+  grid-template-columns: 8px 64px 1fr auto;
+}
+.person-card-portrait {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 16%;
+  border: 2px solid var(--gold-soft);
+  background: #1b1b1b;
 }
 .person-card-accent { width: 8px; min-height: 72px; border-radius: 999px; }
 .person-card-copy { display: grid; gap: 4px; }
@@ -281,6 +313,38 @@ img { max-width: 100%; display: block; }
   cursor: pointer;
   text-align: right;
 }
+.drawer-images { margin-bottom: 14px; }
+.drawer-portrait img,
+.archive-images img,
+.lightbox img {
+  max-height: min(58vh, 520px);
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+  object-fit: contain;
+  background: #161616;
+  border-radius: 10px;
+}
+.image-transcription, .image-pencil-note, .image-credit {
+  display: block;
+  margin-top: 6px;
+}
+.image-transcription {
+  font-family: "Frank Ruhl Libre", serif;
+  line-height: 1.45;
+}
+.image-pencil-note { color: var(--muted); font-size: 0.92rem; }
+.image-credit {
+  color: var(--navy);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.tidhar-card .image-credit { margin: 8px 0 4px; }
+.lightbox figcaption {
+  display: grid;
+  gap: 6px;
+  text-align: right;
+}
 .source-list { padding-inline-start: 18px; }
 .edit-form, .connect-box, .modal form { display: grid; gap: 10px; }
 .edit-form label, .modal label, .connect-box { display: grid; gap: 4px; }
@@ -321,7 +385,8 @@ th { background: #f6efe3; font-weight: 600; }
   padding: 22px;
   box-shadow: var(--shadow);
 }
-.lightbox figure { width: min(920px, 100%); }
+.lightbox figure { width: min(920px, 100%); display: grid; gap: 10px; }
+.lightbox .ghost-btn { justify-self: start; }
 .instructions { margin-top: 16px; background: #f7f0e4; border-radius: 14px; padding: 12px 14px; }
 .instructions ol { margin: 8px 0 0; padding-inline-start: 22px; }
 .instructions li { margin-bottom: 8px; }
@@ -367,7 +432,10 @@ th { background: #f6efe3; font-weight: 600; }
     min-height: 44px;
   }
   .person-card-main { grid-template-columns: 8px 1fr; }
+  .person-card-main:has(.person-card-portrait) { grid-template-columns: 8px 56px 1fr; }
+  .person-card-portrait { width: 56px; height: 56px; }
   .person-card-main .status-pill { grid-column: 2; justify-self: start; }
+  .person-card-main:has(.person-card-portrait) .status-pill { grid-column: 3; }
   .tree-node strong { font-size: 1.2rem; }
   .tree-node em { font-size: 0.95rem; }
   .modal, .lightbox figure { padding: 16px; border-radius: 16px; }

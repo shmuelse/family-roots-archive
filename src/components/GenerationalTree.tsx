@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { Branch, Person } from '../types'
+import { assetUrl } from '../lib/assets'
 import { assignGenerations } from '../lib/layout'
 import {
   childrenOf,
@@ -270,6 +271,9 @@ function PersonCard({
     >
       <button type="button" className="person-card-main" onClick={() => onSelect(person.id)}>
         <span className="person-card-accent" style={{ background: color }} />
+        {person.portrait && (
+          <img className="person-card-portrait" src={assetUrl(person.portrait)} alt="" />
+        )}
         <span className="person-card-copy">
           <span className="person-card-kicker">
             <i style={{ background: color }} />

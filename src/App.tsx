@@ -26,7 +26,13 @@ export default function App() {
   const [section, setSection] = useState<SectionId>('tree')
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [creating, setCreating] = useState(false)
-  const [lightbox, setLightbox] = useState<{ src: string; caption: string } | null>(null)
+  const [lightbox, setLightbox] = useState<{
+    src: string
+    caption: string
+    credit?: string
+    transcription?: string
+    pencilNote?: string
+  } | null>(null)
   const [editOpen, setEditOpen] = useState(false)
   const [editMode, setEditMode] = useState(false)
   const [editorName, setEditorName] = useState('')
@@ -222,7 +228,7 @@ export default function App() {
               setSection('tree')
               setSelectedId(id)
             }}
-            onOpenImage={(src, caption) => setLightbox({ src, caption })}
+            onOpenImage={(image) => setLightbox(image)}
           />
         )}
         {section === 'archive' && (
@@ -232,7 +238,7 @@ export default function App() {
               setSection('tree')
               setSelectedId(id)
             }}
-            onOpenImage={(src, caption) => setLightbox({ src, caption })}
+            onOpenImage={(image) => setLightbox(image)}
           />
         )}
         {section === 'research' && <ResearchSection data={data} />}
@@ -268,7 +274,7 @@ export default function App() {
               setCreating(false)
               setSelectedId(id)
             }}
-            onOpenImage={(src, caption) => setLightbox({ src, caption })}
+            onOpenImage={(image) => setLightbox(image)}
             onSavePerson={handleSavePerson}
             onDeletePerson={(id) => {
               updateData({ ...data, people: removePerson(data.people, id) })
@@ -291,7 +297,14 @@ export default function App() {
       )}
 
       {lightbox && (
-        <Lightbox src={lightbox.src} caption={lightbox.caption} onClose={() => setLightbox(null)} />
+        <Lightbox
+          src={lightbox.src}
+          caption={lightbox.caption}
+          credit={lightbox.credit}
+          transcription={lightbox.transcription}
+          pencilNote={lightbox.pencilNote}
+          onClose={() => setLightbox(null)}
+        />
       )}
     </div>
   )

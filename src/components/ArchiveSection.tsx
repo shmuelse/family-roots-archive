@@ -1,13 +1,22 @@
 import type { FamilyData } from '../types'
 import { assetUrl } from '../lib/assets'
+import { imageCredit, NLI_TIDHAR_CREDIT } from '../lib/family'
 
 interface Props {
   data: FamilyData
   onOpenPerson: (id: string) => void
-  onOpenImage: (src: string, caption: string) => void
+  onOpenImage: (image: {
+    src: string
+    caption: string
+    credit?: string
+    transcription?: string
+    pencilNote?: string
+  }) => void
 }
 
 export function ArchiveSection({ data, onOpenPerson, onOpenImage }: Props) {
+  const tidharCredit = data.archive.tidhar.credit || NLI_TIDHAR_CREDIT
+
   return (
     <section className="content-section">
       <div className="section-intro">
@@ -34,24 +43,43 @@ export function ArchiveSection({ data, onOpenPerson, onOpenImage }: Props) {
         ))}
       </div>
 
-      <h3>{data.archive.tidhar.title}</h3>
-      <p>
-        סימול {data.archive.tidhar.shelfmark} · רשומה {data.archive.tidhar.record} · ברקוד {data.archive.tidhar.barcode}
-      </p>
-      <p>{data.archive.tidhar.note}</p>
-      <p>
-        <a href={data.archive.tidhar.url} target="_blank" rel="noreferrer">
-          הרשומה באתר הספרייה הלאומית
-        </a>
-      </p>
-      <div className="archive-images">
-        {data.archive.tidhar.images.map((image) => (
-          <button key={image.src} type="button" onClick={() => onOpenImage(image.src, image.caption)}>
-            <img src={assetUrl(image.src)} alt={image.caption} />
-            <span>{image.caption}</span>
-          </button>
-        ))}
-      </div>
+      <article className="info-card tidhar-card">
+        <h3>{data.archive.tidhar.title}</h3>
+        <p>
+          סימול {data.archive.tidhar.shelfmark} · רשומה {data.archive.tidhar.record} · ברקוד {data.archive.tidhar.barcode}
+        </p>
+        <p>{data.archive.tidhar.note}</p>
+        {data.archive.tidhar.transcription && (
+          <blockquote className="inscription">{data.archive.tidhar.transcription}</blockquote>
+        )}
+        {data.archive.tidhar.pencilNote && (
+          <p className="image-pencil-note">הערת עיפרון על גבי התצלום: {data.archive.tidhar.pencilNote}</p>
+        )}
+        <p className="image-credit">{tidharCredit}</p>
+        <p>
+          <a href={data.archive.tidhar.url} target="_blank" rel="noreferrer">
+            הרשומה באתר הספרייה הלאומית
+          </a>
+        </p>
+        <div className="archive-images">
+          {data.archive.tidhar.images.map((image) => (
+            <button
+              key={image.src}
+              type="button"
+              onClick={() => onOpenImage({
+                ...image,
+                credit: imageCredit(image) || tidharCredit,
+              })}
+            >
+              <img src={assetUrl(image.src)} alt={image.caption} />
+              <span>{image.caption}</span>
+              {image.transcription && <span className="image-transcription">{image.transcription}</span>}
+              {image.pencilNote && <span className="image-pencil-note">הערת עיפרון: {image.pencilNote}</span>}
+              <span className="image-credit">{imageCredit(image) || tidharCredit}</span>
+            </button>
+          ))}
+        </div>
+      </article>
 
       <article className="info-card">
         <h3>{data.archive.haaretz.title}</h3>

@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { readdirSync, statSync, writeFileSync } from 'node:fs'
+import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -28,7 +28,13 @@ function pwaServiceWorker(): Plugin {
         `${BASE}index.html`,
         ...files.map((file) => `${BASE}${file}`),
       ])]
-      const version = createHash('sha1').update(precache.join('|')).digest('hex').slice(0, 10)
+      const hash = createHash('sha1')
+      hash.update(BASE)
+      for (const file of files) {
+        hash.update(file)
+        hash.update(readFileSync(join(dist, file)))
+      }
+      const version = hash.digest('hex').slice(0, 10)
       const source = `/* משפחת סגל — service worker */
 const CACHE = 'family-roots-${version}';
 const PRECACHE = ${JSON.stringify(precache, null, 2)};
@@ -49,7 +55,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
+      .then((keys) => Promise.all(keys.filter((key) => key.startsWith('family-roots-') && key !== CACHE).map((key) => caches.delete(key))))
       .then(() => self.clients.claim()),
   );
 });

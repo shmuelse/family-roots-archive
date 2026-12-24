@@ -1,17 +1,30 @@
 import { assetUrl } from '../lib/assets'
+import { NLI_TIDHAR_CREDIT } from '../lib/family'
 
 interface LightboxProps {
   src: string
   caption: string
+  credit?: string
+  transcription?: string
+  pencilNote?: string
   onClose: () => void
 }
 
-export function Lightbox({ src, caption, onClose }: LightboxProps) {
+export function Lightbox({ src, caption, credit, transcription, pencilNote, onClose }: LightboxProps) {
+  const resolvedCredit = credit || (
+    src.includes('tidhar') || src.includes('tzvi-meir-portrait-nli') ? NLI_TIDHAR_CREDIT : ''
+  )
+
   return (
     <div className="lightbox" role="dialog" aria-modal="true" onClick={onClose}>
       <figure onClick={(event) => event.stopPropagation()}>
         <img src={assetUrl(src)} alt={caption} />
-        <figcaption>{caption}</figcaption>
+        <figcaption>
+          <span>{caption}</span>
+          {transcription && <span className="image-transcription">{transcription}</span>}
+          {pencilNote && <span className="image-pencil-note">הערת עיפרון: {pencilNote}</span>}
+          {resolvedCredit && <span className="image-credit">{resolvedCredit}</span>}
+        </figcaption>
         <button type="button" className="ghost-btn" onClick={onClose}>
           סגירה
         </button>

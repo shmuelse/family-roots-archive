@@ -5,7 +5,7 @@ export function ResearchSection({ data }: { data: FamilyData }) {
     <section className="content-section">
       <div className="section-intro">
         <h2>קצוות חוט ומחקר פתוח</h2>
-        <p>הפריטים במדור זה מסומנים במפורש כמחקר פתוח שטרם אומת, ואינם חלק מהעובדות המאומתות בעץ.</p>
+        <p>רוב הפריטים במדור זה עדיין פתוחים וטרם אומתו. תצלום הדיוקן מארכיון דוד תדהר נמצא והתקבל ב־24.12.2026, ונותר רק תיקון שנת הפטירה בקטלוג הספרייה הלאומית.</p>
       </div>
       <div className="card-grid">
         {data.researchLeads.map((lead) => (
