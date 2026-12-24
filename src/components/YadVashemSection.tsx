@@ -5,7 +5,7 @@ import { assetUrl } from '../lib/assets'
 interface Props {
   data: FamilyData
   onOpenPerson: (id: string) => void
-  onOpenImage: (src: string, caption: string) => void
+  onOpenImage: (image: { src: string; caption: string; credit?: string }) => void
 }
 
 export function YadVashemSection({ data, onOpenPerson, onOpenImage }: Props) {
@@ -43,7 +43,7 @@ export function YadVashemSection({ data, onOpenPerson, onOpenImage }: Props) {
       <div className="scan-card">
         <button
           type="button"
-          onClick={() => onOpenImage(data.yadVashem.testimonyScan.src, data.yadVashem.testimonyScan.caption)}
+          onClick={() => onOpenImage(data.yadVashem.testimonyScan)}
         >
           <img src={assetUrl(data.yadVashem.testimonyScan.src)} alt={data.yadVashem.testimonyScan.caption} />
         </button>
