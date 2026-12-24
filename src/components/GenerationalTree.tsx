@@ -109,14 +109,14 @@ export function GenerationalTree({
     const built: TreeSection[] = [
       {
         id: 'root',
-        title: 'דור השורש — סבתא רחל סגל ואחותה זיוה',
+        title: 'דור השורש — סבתא רחל סגל ואחותה זלדה (זיווה)',
         hint: 'העץ נפתח מכאן',
         people: uniquePeople([root, ...rootSiblings].filter((person): person is Person => Boolean(person))),
         defaultOpen: true,
       },
       {
         id: 'parents',
-        title: 'הורי סבתא רחל — הרב צבי מאיר והרבנית דובא בן-אריה',
+        title: 'הורי סבתא רחל — הרב צבי מאיר והרבנית דובה בן-אריה',
         hint: 'דור ההורים',
         people: parents,
         defaultOpen: true,
