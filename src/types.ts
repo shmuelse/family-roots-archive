@@ -55,6 +55,7 @@ export interface Person {
   spouseIds: string[]
   stepParentIds: string[]
   yadVashemIds: string[]
+  dobaStepSide?: boolean
 }
 
 export interface Relationship {

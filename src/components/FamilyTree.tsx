@@ -2,7 +2,16 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Branch, Person } from '../types'
 import { generationLabel, layoutTree, NODE_H, NODE_W } from '../lib/layout'
 import { assetUrl } from '../lib/assets'
-import { isGravestoneSrc, peopleById, personPortraitCredit, personSearchText, personTreePhoto, statusLabel } from '../lib/family'
+import {
+  dobaStepSideCount,
+  isGravestoneSrc,
+  peopleById,
+  personPortraitCredit,
+  personSearchText,
+  personTreePhoto,
+  statusLabel,
+  visibleTreePeople,
+} from '../lib/family'
 import { GenerationalTree } from './GenerationalTree'
 
 type TreeView = 'generations' | 'canvas'
@@ -12,6 +21,8 @@ interface FamilyTreeProps {
   branches: Branch[]
   rootId: string
   editMode: boolean
+  showDobaStepSide: boolean
+  onToggleDobaStepSide: () => void
   onSelect: (id: string) => void
   onAddPerson: () => void
 }
@@ -26,20 +37,37 @@ export function FamilyTree({
   branches,
   rootId,
   editMode,
+  showDobaStepSide,
+  onToggleDobaStepSide,
   onSelect,
   onAddPerson,
 }: FamilyTreeProps) {
   const [view, setView] = useState<TreeView>(preferredView)
   const [query, setQuery] = useState('')
   const [branchFilter, setBranchFilter] = useState('all')
+  const hiddenCount = dobaStepSideCount(people)
+  const treePeople = useMemo(
+    () => visibleTreePeople(people, showDobaStepSide),
+    [people, showDobaStepSide],
+  )
+  const visibleBranches = useMemo(
+    () => branches.filter((branch) => treePeople.some((person) => person.branch === branch.id)),
+    [branches, treePeople],
+  )
 
   const matches = query.trim()
     ? people.filter((person) => personSearchText(person).includes(query.trim()))
     : []
   const creditedPortraits = useMemo(
-    () => people.filter((person) => personPortraitCredit(person)),
-    [people],
+    () => treePeople.filter((person) => personPortraitCredit(person)),
+    [treePeople],
   )
+
+  useEffect(() => {
+    if (branchFilter !== 'all' && !visibleBranches.some((branch) => branch.id === branchFilter)) {
+      setBranchFilter('all')
+    }
+  }, [branchFilter, visibleBranches])
 
   return (
     <section className="tree-section">
@@ -61,6 +89,19 @@ export function FamilyTree({
           </button>
         </div>
 
+        {hiddenCount > 0 && (
+          <button
+            type="button"
+            className={showDobaStepSide ? 'filter-pill step-side-toggle active' : 'filter-pill step-side-toggle'}
+            aria-pressed={showDobaStepSide}
+            onClick={onToggleDobaStepSide}
+          >
+            {showDobaStepSide
+              ? 'הצד החורג של סבתא דובה מוצג (הסתר)'
+              : `הצג צד חורג של סבתא דובה (+${hiddenCount})`}
+          </button>
+        )}
+
         <div className="branch-filters" aria-label="סינון לפי ענף">
           <button
             type="button"
@@ -69,7 +110,7 @@ export function FamilyTree({
           >
             הכל
           </button>
-          {branches.map((branch) => (
+          {visibleBranches.map((branch) => (
             <button
               key={branch.id}
               type="button"
@@ -83,7 +124,7 @@ export function FamilyTree({
         </div>
 
         <div className="legend">
-          {branches.map((branch) => (
+          {visibleBranches.map((branch) => (
             <span key={branch.id} className="legend-item">
               <i style={{ background: branch.color }} />
               {branch.label}
@@ -114,6 +155,12 @@ export function FamilyTree({
         </div>
       )}
 
+      <p className="tree-people-count">
+        {showDobaStepSide || hiddenCount === 0
+          ? `${treePeople.length} כרטיסים בעץ`
+          : `${treePeople.length} כרטיסים בעץ · ${hiddenCount} מהצד החורג של סבתא דובה מוסתרים`}
+      </p>
+
       {creditedPortraits.length > 0 && (
         <p className="tree-portrait-credit">
           {creditedPortraits.map((person) => (
@@ -126,8 +173,8 @@ export function FamilyTree({
 
       {view === 'generations' ? (
         <GenerationalTree
-          people={people}
-          branches={branches}
+          people={treePeople}
+          branches={visibleBranches}
           rootId={rootId}
           editMode={editMode}
           query={query}
@@ -141,8 +188,8 @@ export function FamilyTree({
         />
       ) : (
         <GraphicalTree
-          people={people}
-          branches={branches}
+          people={treePeople}
+          branches={visibleBranches}
           rootId={rootId}
           editMode={editMode}
           branchFilter={branchFilter}

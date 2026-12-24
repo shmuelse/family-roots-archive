@@ -6,6 +6,25 @@ export function peopleById(people: Person[]): Record<string, Person> {
   return Object.fromEntries(people.map((person) => [person.id, person]))
 }
 
+export function isDobaStepSide(person: Person): boolean {
+  return Boolean(person.dobaStepSide)
+}
+
+export function dobaStepSideCount(people: Person[]): number {
+  return people.filter(isDobaStepSide).length
+}
+
+export function visibleTreePeople(people: Person[], showDobaStepSide: boolean): Person[] {
+  const visible = showDobaStepSide ? people : people.filter((person) => !isDobaStepSide(person))
+  const visibleIds = new Set(visible.map((person) => person.id))
+  return visible.map((person) => ({
+    ...person,
+    parentIds: person.parentIds.filter((id) => visibleIds.has(id)),
+    spouseIds: person.spouseIds.filter((id) => visibleIds.has(id)),
+    stepParentIds: person.stepParentIds.filter((id) => visibleIds.has(id)),
+  }))
+}
+
 export function imageCredit(image: { credit?: string; src: string }): string {
   if (image.credit) return image.credit
   if (image.src.includes('tidhar') || image.src.includes('tzvi-meir-portrait-nli')) {
@@ -109,6 +128,7 @@ export function emptyPerson(id: string): Person {
     spouseIds: [],
     stepParentIds: [],
     yadVashemIds: [],
+    dobaStepSide: false,
   }
 }
 

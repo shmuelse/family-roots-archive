@@ -975,6 +975,46 @@ person(
     ],
 )
 
+# Stepmother Bella's side: her birth family, half/step-siblings, and that
+# branch's spouses and descendants. Doba, her biological parents, full
+# siblings, and those siblings' own families stay untagged and visible.
+DOBA_STEP_SIDE_IDS = {
+    "bella",
+    "tzvi-aryeh",
+    "yosef-yitzhak",
+    "chana-shapira",
+    "hinda-schlossberg",
+    "david-schlossberg",
+    "yitzhak-schlossberg",
+    "hinda-schlossberg-mother",
+    "malka-soloveitchik",
+    "avraham-soloveitchik",
+    "david-elder",
+    "musia-elder",
+    "musia-berman",
+    "leizer-berman",
+    "sima-berman",
+    "rivka-berman",
+}
+CORE_VISIBLE_IDS = {
+    "doba",
+    "yeshayahu",
+    "henia",
+    "shulamit",
+    "hinda-sagalovich",
+    "malka-shapira",
+    "david-soloveitchik",
+    "heniu-zelda",
+    "aryu",
+    "sima-soloveitchik",
+    "rivka-soloveitchik",
+}
+for p in PEOPLE:
+    if p["id"] in DOBA_STEP_SIDE_IDS:
+        p["dobaStepSide"] = True
+assert DOBA_STEP_SIDE_IDS.isdisjoint(CORE_VISIBLE_IDS)
+assert DOBA_STEP_SIDE_IDS <= {p["id"] for p in PEOPLE}
+
 # Relationships from parent/spouse/step fields
 seen_spouse = set()
 for p in PEOPLE:
