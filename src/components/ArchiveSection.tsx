@@ -21,7 +21,7 @@ export function ArchiveSection({ data, onOpenPerson, onOpenImage }: Props) {
     <section className="content-section">
       <div className="section-intro">
         <h2>ארכיון, מסמכים ומצבות</h2>
-        <p>מצבות מאומתות, תיק ארכיון דוד תדהר בספרייה הלאומית, רשימות הבוחרים לדומה מקלימוביץ׳ ומחוטימסק, ודיווח עיתונאי משנת 1938. הענפים המתועדים כאן כוללים את בן-אריה / פרוסטקוב, שפירא, שלוסברג, סולובייצ׳יק, סגלוביץ וברמן.</p>
+        <p>מצבות מאומתות, תיק ארכיון דוד תדהר בספרייה הלאומית, תצלום מנחם מענדל לייב סופר פרוסטקוב, שינוי השם בעתון הרשמי משנת 1936, תמונות חתונת ריבקין בכפר חב״ד, רשימות הבוחרים לדומה מקלימוביץ׳ ומחוטימסק, ודיווח עיתונאי משנת 1938. הענפים המתועדים כאן כוללים את בן-אריה / פרוסטקוב, שפירא, שלוסברג, סולובייצ׳יק, סגלוביץ וברמן.</p>
       </div>
 
       <h3>מצבות</h3>
@@ -102,6 +102,113 @@ export function ArchiveSection({ data, onOpenPerson, onOpenImage }: Props) {
           גיליון הארץ בספרייה הלאומית
         </a>
       </article>
+
+      {data.archive.soferPortrait && (
+        <article className="info-card">
+          <h3>{data.archive.soferPortrait.title}</h3>
+          <p>{data.archive.soferPortrait.note}</p>
+          {data.archive.soferPortrait.credit && (
+            <p className="image-credit">{data.archive.soferPortrait.credit}</p>
+          )}
+          <div className="archive-images">
+            {data.archive.soferPortrait.images.map((image) => (
+              <button
+                key={image.src}
+                type="button"
+                onClick={() => onOpenImage({
+                  ...image,
+                  credit: imageCredit(image) || data.archive.soferPortrait?.credit,
+                })}
+              >
+                <img src={assetUrl(image.src)} alt={image.caption} />
+                <span>{image.caption}</span>
+                <span className="image-credit">{imageCredit(image) || data.archive.soferPortrait?.credit}</span>
+              </button>
+            ))}
+          </div>
+          {data.archive.soferPortrait.personId && (
+            <div className="card-actions">
+              <button type="button" className="linkish" onClick={() => onOpenPerson(data.archive.soferPortrait!.personId!)}>
+                כרטיס בעץ
+              </button>
+            </div>
+          )}
+        </article>
+      )}
+
+      {data.archive.palestineGazette && (
+        <article className="info-card duma-card">
+          <h3>{data.archive.palestineGazette.title}</h3>
+          <p>{data.archive.palestineGazette.note}</p>
+          {data.archive.palestineGazette.transcription && (
+            <blockquote className="inscription">{data.archive.palestineGazette.transcription}</blockquote>
+          )}
+          {data.archive.palestineGazette.credit && (
+            <p className="image-credit">{data.archive.palestineGazette.credit}</p>
+          )}
+          {data.archive.palestineGazette.url && (
+            <p>
+              <a href={data.archive.palestineGazette.url} target="_blank" rel="noreferrer">
+                אוסף העתון הרשמי בארכיון המדינה
+              </a>
+            </p>
+          )}
+          <div className="archive-images document-scans">
+            {data.archive.palestineGazette.images.map((image) => (
+              <div key={image.src} className="archive-scan">
+                <button
+                  type="button"
+                  onClick={() => onOpenImage({
+                    ...image,
+                    credit: imageCredit(image) || data.archive.palestineGazette?.credit,
+                  })}
+                >
+                  {image.title && <strong className="scan-title">{image.title}</strong>}
+                  {image.date && <span className="scan-date">{image.date}</span>}
+                  <img src={assetUrl(image.src)} alt={image.caption} />
+                  <span>{image.caption}</span>
+                  {image.description && <span className="image-transcription">{image.description}</span>}
+                  {image.transcription && <span className="image-transcription">{image.transcription}</span>}
+                  <span className="image-credit">{imageCredit(image) || data.archive.palestineGazette?.credit}</span>
+                </button>
+              </div>
+            ))}
+          </div>
+          {data.archive.palestineGazette.personId && (
+            <div className="card-actions">
+              <button type="button" className="linkish" onClick={() => onOpenPerson(data.archive.palestineGazette!.personId!)}>
+                כרטיס בעץ
+              </button>
+            </div>
+          )}
+        </article>
+      )}
+
+      {data.archive.rivkinWedding && (
+        <article className="info-card">
+          <h3>{data.archive.rivkinWedding.title}</h3>
+          <p>{data.archive.rivkinWedding.note}</p>
+          {data.archive.rivkinWedding.credit && (
+            <p className="image-credit">{data.archive.rivkinWedding.credit}</p>
+          )}
+          <div className="archive-images">
+            {data.archive.rivkinWedding.images.map((image) => (
+              <button
+                key={image.src}
+                type="button"
+                onClick={() => onOpenImage({
+                  ...image,
+                  credit: imageCredit(image) || data.archive.rivkinWedding?.credit,
+                })}
+              >
+                <img src={assetUrl(image.src)} alt={image.caption} />
+                <span>{image.caption}</span>
+                <span className="image-credit">{imageCredit(image) || data.archive.rivkinWedding?.credit}</span>
+              </button>
+            ))}
+          </div>
+        </article>
+      )}
 
       {data.archive.duma && (
         <article className="info-card duma-card">

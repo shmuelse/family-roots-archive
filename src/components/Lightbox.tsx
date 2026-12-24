@@ -22,6 +22,9 @@ export function Lightbox({ src, caption, credit, transcription, pencilNote, onCl
         {src.includes('duma-') && (
           <p className="image-pencil-note">אפשר לגלול בתוך הסריקה כדי לקרוא את השורות ברוסית.</p>
         )}
+        {src.includes('palestine-gazette') && (
+          <p className="image-pencil-note">אפשר לגלול בתוך הסריקה כדי לקרוא את שורת שינוי השם: Prostakow Girsas אל Benarje Zwi Meir.</p>
+        )}
         <figcaption>
           <span>{caption}</span>
           {transcription && <span className="image-transcription">{transcription}</span>}

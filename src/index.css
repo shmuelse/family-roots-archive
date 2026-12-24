@@ -408,12 +408,14 @@ img { max-width: 100%; display: block; }
   border-radius: 10px;
 }
 .drawer-images img[src*="duma-"],
+.drawer-images img[src*="palestine-gazette"],
 .archive-images.document-scans img {
   max-height: none;
   width: 100%;
   background: #f4efe6;
 }
-.lightbox img[src*="duma-"] {
+.lightbox img[src*="duma-"],
+.lightbox img[src*="palestine-gazette"] {
   max-height: none;
   width: 100%;
   max-width: 100%;
@@ -421,7 +423,8 @@ img { max-width: 100%; display: block; }
   background: #f4efe6;
 }
 @media (max-width: 767px) {
-  .lightbox img[src*="duma-"] {
+  .lightbox img[src*="duma-"],
+  .lightbox img[src*="palestine-gazette"] {
     width: 760px;
     max-width: none;
   }
