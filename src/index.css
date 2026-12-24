@@ -164,6 +164,9 @@ img { max-width: 100%; display: block; }
   border: 1px solid var(--gold-soft);
   background: #1b1b1b;
 }
+.tree-node.has-portrait .tree-node-portrait.is-gravestone {
+  object-position: 50% 10%;
+}
 .tree-node.has-portrait strong,
 .tree-node.has-portrait em { padding-inline-start: 0; }
 .tree-node.has-portrait-credit {
@@ -271,6 +274,9 @@ img { max-width: 100%; display: block; }
   border: 2px solid var(--gold-soft);
   background: #1b1b1b;
 }
+.person-card-portrait.is-gravestone {
+  object-position: 50% 10%;
+}
 .person-card-accent { width: 8px; min-height: 72px; border-radius: 999px; }
 .person-card-copy { display: grid; gap: 4px; }
 .person-card-kicker { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 0.82rem; }
@@ -337,7 +343,18 @@ img { max-width: 100%; display: block; }
   z-index: 20;
   max-width: 100%;
 }
-.drawer-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; position: sticky; top: 0; background: var(--card); padding-bottom: 8px; z-index: 1; }
+.drawer-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  position: sticky;
+  top: 0;
+  background: var(--card);
+  margin: -22px -22px 8px;
+  padding: 22px 22px 8px;
+  z-index: 1;
+}
 .drawer-close { min-height: 44px; min-width: 72px; }
 .drawer h2 { margin: 4px 0 8px; }
 .status-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #f3ead8; font-size: 0.85rem; white-space: nowrap; }
@@ -363,7 +380,9 @@ img { max-width: 100%; display: block; }
 }
 .drawer-images { margin-bottom: 14px; }
 .drawer-portrait img,
+.drawer-images img,
 .archive-images img,
+.grave-card img,
 .lightbox img {
   max-height: min(58vh, 520px);
   width: auto;
@@ -395,6 +414,18 @@ img { max-width: 100%; display: block; }
 .scan-title { display: block; margin-bottom: 4px; }
 .scan-date { display: inline-block; margin-bottom: 8px; color: var(--muted); font-size: 0.86rem; }
 .duma-card .archive-images { grid-template-columns: 1fr; }
+.grave-card .grave-photo {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  margin: 10px 0 4px;
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 8px;
+  border-radius: 14px;
+  cursor: pointer;
+  text-align: right;
+}
 .image-transcription, .image-pencil-note, .image-credit {
   display: block;
   margin-top: 6px;
@@ -510,6 +541,10 @@ th { background: #f6efe3; font-weight: 600; }
     inset: 0;
     width: 100%;
     padding: calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+  }
+  .drawer-head {
+    margin: calc(-16px - env(safe-area-inset-top)) -16px 8px;
+    padding: calc(16px + env(safe-area-inset-top)) 16px 8px;
   }
   .card-grid { grid-template-columns: 1fr; }
   .table-wrap { display: none; }

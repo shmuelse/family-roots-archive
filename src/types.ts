@@ -98,6 +98,7 @@ export interface GraveRecord {
   death: string
   inscription?: string
   url: string
+  image?: PersonImage
 }
 
 export interface ResearchLead {
