@@ -1,6 +1,7 @@
 import type { FamilyData } from '../types'
 import { assetUrl } from '../lib/assets'
 import { imageCredit, NLI_TIDHAR_CREDIT } from '../lib/family'
+import { BidiText } from './BidiText'
 
 interface Props {
   data: FamilyData
@@ -21,18 +22,18 @@ export function ArchiveSection({ data, onOpenPerson, onOpenImage }: Props) {
     <section className="content-section">
       <div className="section-intro">
         <h2>ארכיון, מסמכים ומצבות</h2>
-        <p>מצבות מאומתות, תיק ארכיון דוד תדהר בספרייה הלאומית, תצלום מנחם מענדל לייב סופר פרוסטקוב, שינוי השם בעתון הרשמי משנת 1936, תמונות חתונת ריבקין בכפר חב״ד, רשימות הבוחרים לדומה מקלימוביץ׳ ומחוטימסק, רשימות הרביזיה של שומיאץ׳ מ־1851 ומ־1858, רישום הנישואין מקלימוביץ׳ משנת 1893, תיק החיפוש 96403 בארכיון הציוני המרכזי, ודיווח עיתונאי משנת 1938. הענפים המתועדים כאן כוללים את בן-אריה / פרוסטקוב, שפירא, שלוסברג, סולובייצ׳יק, סגלוביץ וברמן.</p>
+        <p><BidiText text="מצבות מאומתות, ובהן מצבות ענף לנינגרד של שלמה זלמן פרוסטקוב ושל זלדה וסימה פרוסטקובה, תיק ארכיון דוד תדהר בספרייה הלאומית, תצלום מנחם מענדל לייב סופר פרוסטקוב, שינוי השם בעתון הרשמי משנת 1936, תמונות חתונת ריבקין בכפר חב״ד, רשימות הבוחרים לדומה מקלימוביץ׳ ומחוטימסק, רשימות הרביזיה של שומיאץ׳ מ־1851 ומ־1858, רישום הנישואין מקלימוביץ׳ משנת 1893, תיק החיפוש 96403 בארכיון הציוני המרכזי, רשימות הפינוי של יד ושם לאוסה מ־1942, ודיווח עיתונאי משנת 1938. הענפים המתועדים כאן כוללים את בן-אריה / פרוסטקוב, שפירא, שלוסברג, סולובייצ׳יק, סגלוביץ וברמן." /></p>
       </div>
 
       <h3>מצבות</h3>
       <div className="card-grid">
         {data.archive.graves.map((grave) => (
           <article key={grave.personId} className="info-card grave-card">
-            <h3>{grave.name}</h3>
-            <p>{grave.place}</p>
-            <p>{grave.details}</p>
-            <p>{grave.death}</p>
-            {grave.inscription && <blockquote className="inscription">{grave.inscription}</blockquote>}
+            <h3><BidiText text={grave.name} /></h3>
+            <p><BidiText text={grave.place} /></p>
+            <p><BidiText text={grave.details} /></p>
+            <p><BidiText text={grave.death} /></p>
+            {grave.inscription && <blockquote className="inscription" dir="auto"><BidiText text={grave.inscription} /></blockquote>}
             {grave.image && (
               <button
                 type="button"
@@ -43,7 +44,7 @@ export function ArchiveSection({ data, onOpenPerson, onOpenImage }: Props) {
                 })}
               >
                 <img src={assetUrl(grave.image.src)} alt={grave.image.caption} />
-                <span>{grave.image.caption}</span>
+                <span><BidiText text={grave.image.caption} /></span>
                 <span className="image-credit">{imageCredit(grave.image) || grave.image.credit}</span>
               </button>
             )}
@@ -88,8 +89,8 @@ export function ArchiveSection({ data, onOpenPerson, onOpenImage }: Props) {
               })}
             >
               <img src={assetUrl(image.src)} alt={image.caption} />
-              <span>{image.caption}</span>
-              {image.transcription && <span className="image-transcription">{image.transcription}</span>}
+              <span><BidiText text={image.caption} /></span>
+              {image.transcription && <span className="image-transcription"><BidiText text={image.transcription} /></span>}
               {image.pencilNote && <span className="image-pencil-note">הערת עיפרון: {image.pencilNote}</span>}
               <span className="image-credit">{imageCredit(image) || tidharCredit}</span>
             </button>
@@ -123,7 +124,7 @@ export function ArchiveSection({ data, onOpenPerson, onOpenImage }: Props) {
                 })}
               >
                 <img src={assetUrl(image.src)} alt={image.caption} />
-                <span>{image.caption}</span>
+                <span><BidiText text={image.caption} /></span>
                 <span className="image-credit">{imageCredit(image) || data.archive.soferPortrait?.credit}</span>
               </button>
             ))}
@@ -165,12 +166,12 @@ export function ArchiveSection({ data, onOpenPerson, onOpenImage }: Props) {
                     credit: imageCredit(image) || data.archive.palestineGazette?.credit,
                   })}
                 >
-                  {image.title && <strong className="scan-title">{image.title}</strong>}
-                  {image.date && <span className="scan-date">{image.date}</span>}
+                  {image.title && <strong className="scan-title"><BidiText text={image.title} /></strong>}
+                  {image.date && <span className="scan-date"><BidiText text={image.date} /></span>}
                   <img src={assetUrl(image.src)} alt={image.caption} />
-                  <span>{image.caption}</span>
-                  {image.description && <span className="image-transcription">{image.description}</span>}
-                  {image.transcription && <span className="image-transcription">{image.transcription}</span>}
+                  <span><BidiText text={image.caption} /></span>
+                  {image.description && <span className="image-transcription"><BidiText text={image.description} /></span>}
+                  {image.transcription && <span className="image-transcription"><BidiText text={image.transcription} /></span>}
                   <span className="image-credit">{imageCredit(image) || data.archive.palestineGazette?.credit}</span>
                 </button>
               </div>
@@ -204,7 +205,7 @@ export function ArchiveSection({ data, onOpenPerson, onOpenImage }: Props) {
                 })}
               >
                 <img src={assetUrl(image.src)} alt={image.caption} />
-                <span>{image.caption}</span>
+                <span><BidiText text={image.caption} /></span>
                 <span className="image-credit">{imageCredit(image) || data.archive.rivkinWedding?.credit}</span>
               </button>
             ))}
@@ -214,10 +215,10 @@ export function ArchiveSection({ data, onOpenPerson, onOpenImage }: Props) {
 
       {data.archive.primaryRecords?.map((collection) => (
         <article key={collection.id} className="info-card duma-card">
-          <h3>{collection.title}</h3>
-          <p>{collection.note}</p>
+          <h3><BidiText text={collection.title} /></h3>
+          <p><BidiText text={collection.note} /></p>
           {collection.transcription && (
-            <blockquote className="inscription">{collection.transcription}</blockquote>
+            <blockquote className="inscription" dir="auto"><BidiText text={collection.transcription} /></blockquote>
           )}
           {collection.credit && <p className="image-credit">{collection.credit}</p>}
           {collection.url && (
@@ -237,12 +238,12 @@ export function ArchiveSection({ data, onOpenPerson, onOpenImage }: Props) {
                     credit: imageCredit(image) || collection.credit,
                   })}
                 >
-                  {image.title && <strong className="scan-title">{image.title}</strong>}
-                  {image.date && <span className="scan-date">{image.date}</span>}
+                  {image.title && <strong className="scan-title"><BidiText text={image.title} /></strong>}
+                  {image.date && <span className="scan-date"><BidiText text={image.date} /></span>}
                   <img src={assetUrl(image.src)} alt={image.caption} />
-                  <span>{image.caption}</span>
-                  {image.description && <span className="image-transcription">{image.description}</span>}
-                  {image.transcription && <span className="image-transcription">{image.transcription}</span>}
+                  <span><BidiText text={image.caption} /></span>
+                  {image.description && <span className="image-transcription"><BidiText text={image.description} /></span>}
+                  {image.transcription && <span className="image-transcription"><BidiText text={image.transcription} /></span>}
                   <span className="image-credit">{imageCredit(image) || collection.credit}</span>
                 </button>
                 {image.url && (
@@ -278,12 +279,12 @@ export function ArchiveSection({ data, onOpenPerson, onOpenImage }: Props) {
                     credit: imageCredit(image) || data.archive.duma?.credit,
                   })}
                 >
-                  {image.title && <strong className="scan-title">{image.title}</strong>}
-                  {image.date && <span className="scan-date">{image.date}</span>}
+                  {image.title && <strong className="scan-title"><BidiText text={image.title} /></strong>}
+                  {image.date && <span className="scan-date"><BidiText text={image.date} /></span>}
                   <img src={assetUrl(image.src)} alt={image.caption} />
-                  <span>{image.caption}</span>
-                  {image.description && <span className="image-transcription">{image.description}</span>}
-                  {image.transcription && <span className="image-transcription">{image.transcription}</span>}
+                  <span><BidiText text={image.caption} /></span>
+                  {image.description && <span className="image-transcription"><BidiText text={image.description} /></span>}
+                  {image.transcription && <span className="image-transcription"><BidiText text={image.transcription} /></span>}
                   <span className="image-credit">{imageCredit(image) || data.archive.duma?.credit}</span>
                 </button>
                 {image.url && (

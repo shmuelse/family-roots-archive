@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { Branch, FamilyData, Person } from '../types'
 import { assetUrl } from '../lib/assets'
 import { childrenOf, emptyPerson, imageCredit, isDocumentScanSrc, peopleById, siblingsOf, slugifyId, statusLabel } from '../lib/family'
+import { BidiText } from './BidiText'
 
 interface PersonDrawerProps {
   data: FamilyData
@@ -172,13 +173,13 @@ export function PersonDrawer({
                     onClick={() => onOpenImage({ ...image, credit })}
                   >
                     <img src={assetUrl(image.src)} alt={image.caption} />
-                    <span>{image.caption}</span>
+                    <span><BidiText text={image.caption} /></span>
                     {image.src.includes('duma-') && <span className="image-pencil-note">לחצו על הסריקה כדי להגדיל ולקרוא את השורות ברוסית</span>}
                     {image.src.includes('palestine-gazette') && <span className="image-pencil-note">לחצו על הסריקה כדי להגדיל ולקרוא את שורת שינוי השם</span>}
                     {isDocumentScanSrc(image.src) && !image.src.includes('duma-') && !image.src.includes('palestine-gazette') && (
                       <span className="image-pencil-note">לחצו על הסריקה כדי להגדיל ולקרוא את הרשומה</span>
                     )}
-                    {image.transcription && <span className="image-transcription">{image.transcription}</span>}
+                    {image.transcription && <span className="image-transcription"><BidiText text={image.transcription} /></span>}
                     {image.pencilNote && <span className="image-pencil-note">הערת עיפרון: {image.pencilNote}</span>}
                     {credit && <span className="image-credit">{credit}</span>}
                   </button>
@@ -188,18 +189,18 @@ export function PersonDrawer({
           )}
           {draft.maidenName && <p><strong>שם נעורים:</strong> {draft.maidenName}</p>}
           {(draft.birthYear || draft.birthPlace) && (
-            <p><strong>לידה:</strong> {[draft.birthYear, draft.birthPlace].filter(Boolean).join(', ')}</p>
+            <p><strong>לידה:</strong> <BidiText text={[draft.birthYear, draft.birthPlace].filter(Boolean).join(', ')} /></p>
           )}
           {(draft.deathHebrew || draft.deathGregorian || draft.deathPlace) && (
-            <p><strong>פטירה:</strong> {[draft.deathHebrew, draft.deathGregorian, draft.deathPlace].filter(Boolean).join(' · ')}</p>
+            <p><strong>פטירה:</strong> <BidiText text={[draft.deathHebrew, draft.deathGregorian, draft.deathPlace].filter(Boolean).join(' · ')} /></p>
           )}
-          {draft.burial && <p><strong>קבורה:</strong> {draft.burial}</p>}
+          {draft.burial && <p><strong>קבורה:</strong> <BidiText text={draft.burial} /></p>}
           {draft.occupation && <p><strong>עיסוק:</strong> {draft.occupation}</p>}
           {draft.residence && <p><strong>מגורים:</strong> {draft.residence}</p>}
-          <p className="bio">{draft.bio}</p>
-          {draft.notes && <p className="notes">{draft.notes}</p>}
+          <p className="bio"><BidiText text={draft.bio} /></p>
+          {draft.notes && <p className="notes"><BidiText text={draft.notes} /></p>}
           {draft.gravestoneInscription && (
-            <blockquote className="inscription">{draft.gravestoneInscription}</blockquote>
+            <blockquote className="inscription" dir="auto"><BidiText text={draft.gravestoneInscription} /></blockquote>
           )}
           <RelationLinks
             label="הורים"

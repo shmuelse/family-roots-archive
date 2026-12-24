@@ -382,6 +382,8 @@ img { max-width: 100%; display: block; }
   padding: 12px 14px;
   margin: 12px 0;
   font-family: "Frank Ruhl Libre", serif;
+  unicode-bidi: plaintext;
+  text-align: start;
 }
 .drawer-images, .archive-images { display: grid; gap: 12px; }
 .archive-scan { display: grid; gap: 8px; }
@@ -413,6 +415,7 @@ img { max-width: 100%; display: block; }
 .drawer-images img[src*="marriage"],
 .drawer-images img[src*="cza_"],
 .drawer-images img[src*="klimovichi_duma"],
+.drawer-images img[src*="evacuation"],
 .archive-images.document-scans img {
   max-height: none;
   width: 100%;
@@ -428,7 +431,8 @@ img { max-width: 100%; display: block; }
 .lightbox img[src*="revision"],
 .lightbox img[src*="marriage"],
 .lightbox img[src*="cza_"],
-.lightbox img[src*="klimovichi_duma"] {
+.lightbox img[src*="klimovichi_duma"],
+.lightbox img[src*="evacuation"] {
   max-height: none;
   width: 100%;
   max-width: 100%;
@@ -441,7 +445,8 @@ img { max-width: 100%; display: block; }
   .lightbox img[src*="revision"],
   .lightbox img[src*="marriage"],
   .lightbox img[src*="cza_"],
-  .lightbox img[src*="klimovichi_duma"] {
+  .lightbox img[src*="klimovichi_duma"],
+  .lightbox img[src*="evacuation"] {
     width: 760px;
     max-width: none;
   }
@@ -469,6 +474,8 @@ img { max-width: 100%; display: block; }
   font-family: "Frank Ruhl Libre", serif;
   line-height: 1.45;
   white-space: pre-line;
+  unicode-bidi: plaintext;
+  text-align: start;
 }
 .image-pencil-note { color: var(--muted); font-size: 0.92rem; }
 .image-credit {
@@ -532,7 +539,8 @@ th { background: #f6efe3; font-weight: 600; }
 .lightbox:has(img[src*="revision"]) figure,
 .lightbox:has(img[src*="marriage"]) figure,
 .lightbox:has(img[src*="cza_"]) figure,
-.lightbox:has(img[src*="klimovichi_duma"]) figure {
+.lightbox:has(img[src*="klimovichi_duma"]) figure,
+.lightbox:has(img[src*="evacuation"]) figure {
   width: min(1180px, 100%);
   max-height: min(94vh, 1100px);
   overflow: auto;
@@ -542,7 +550,8 @@ th { background: #f6efe3; font-weight: 600; }
 .lightbox:has(img[src*="revision"]) .lightbox-scan,
 .lightbox:has(img[src*="marriage"]) .lightbox-scan,
 .lightbox:has(img[src*="cza_"]) .lightbox-scan,
-.lightbox:has(img[src*="klimovichi_duma"]) .lightbox-scan {
+.lightbox:has(img[src*="klimovichi_duma"]) .lightbox-scan,
+.lightbox:has(img[src*="evacuation"]) .lightbox-scan {
   direction: ltr;
 }
 .lightbox .ghost-btn { justify-self: start; }

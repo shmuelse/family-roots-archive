@@ -1,5 +1,6 @@
 import { assetUrl } from '../lib/assets'
 import { isDocumentScanSrc, NLI_TIDHAR_CREDIT } from '../lib/family'
+import { BidiText } from './BidiText'
 
 interface LightboxProps {
   src: string
@@ -31,8 +32,8 @@ export function Lightbox({ src, caption, credit, transcription, pencilNote, onCl
           <p className="image-pencil-note">אפשר לגלול בתוך הסריקה כדי לקרוא את הרשומה במלואה.</p>
         )}
         <figcaption>
-          <span>{caption}</span>
-          {transcription && <span className="image-transcription">{transcription}</span>}
+          <span><BidiText text={caption} /></span>
+          {transcription && <span className="image-transcription"><BidiText text={transcription} /></span>}
           {pencilNote && <span className="image-pencil-note">הערת עיפרון: {pencilNote}</span>}
           {resolvedCredit && <span className="image-credit">{resolvedCredit}</span>}
         </figcaption>
