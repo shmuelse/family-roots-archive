@@ -21,7 +21,7 @@ export function ArchiveSection({ data, onOpenPerson, onOpenImage }: Props) {
     <section className="content-section">
       <div className="section-intro">
         <h2>ארכיון, מסמכים ומצבות</h2>
-        <p>מצבות מאומתות, תיק ארכיון דוד תדהר בספרייה הלאומית, תצלום מנחם מענדל לייב סופר פרוסטקוב, שינוי השם בעתון הרשמי משנת 1936, תמונות חתונת ריבקין בכפר חב״ד, רשימות הבוחרים לדומה מקלימוביץ׳ ומחוטימסק, ודיווח עיתונאי משנת 1938. הענפים המתועדים כאן כוללים את בן-אריה / פרוסטקוב, שפירא, שלוסברג, סולובייצ׳יק, סגלוביץ וברמן.</p>
+        <p>מצבות מאומתות, תיק ארכיון דוד תדהר בספרייה הלאומית, תצלום מנחם מענדל לייב סופר פרוסטקוב, שינוי השם בעתון הרשמי משנת 1936, תמונות חתונת ריבקין בכפר חב״ד, רשימות הבוחרים לדומה מקלימוביץ׳ ומחוטימסק, רשימות הרביזיה של שומיאץ׳ מ־1851 ומ־1858, רישום הנישואין מקלימוביץ׳ משנת 1893, תיק החיפוש 96403 בארכיון הציוני המרכזי, ודיווח עיתונאי משנת 1938. הענפים המתועדים כאן כוללים את בן-אריה / פרוסטקוב, שפירא, שלוסברג, סולובייצ׳יק, סגלוביץ וברמן.</p>
       </div>
 
       <h3>מצבות</h3>
@@ -51,7 +51,9 @@ export function ArchiveSection({ data, onOpenPerson, onOpenImage }: Props) {
               <button type="button" className="linkish" onClick={() => onOpenPerson(grave.personId)}>
                 כרטיס בעץ
               </button>
-              <a href={grave.url} target="_blank" rel="noreferrer">Gravez</a>
+              {grave.url && (
+                <a href={grave.url} target="_blank" rel="noreferrer">{grave.urlLabel || 'Gravez'}</a>
+              )}
             </div>
           </article>
         ))}
@@ -209,6 +211,57 @@ export function ArchiveSection({ data, onOpenPerson, onOpenImage }: Props) {
           </div>
         </article>
       )}
+
+      {data.archive.primaryRecords?.map((collection) => (
+        <article key={collection.id} className="info-card duma-card">
+          <h3>{collection.title}</h3>
+          <p>{collection.note}</p>
+          {collection.transcription && (
+            <blockquote className="inscription">{collection.transcription}</blockquote>
+          )}
+          {collection.credit && <p className="image-credit">{collection.credit}</p>}
+          {collection.url && (
+            <p>
+              <a href={collection.url} target="_blank" rel="noreferrer">
+                {collection.urlLabel || 'המקור'}
+              </a>
+            </p>
+          )}
+          <div className="archive-images document-scans">
+            {collection.images.map((image) => (
+              <div key={image.src} className="archive-scan">
+                <button
+                  type="button"
+                  onClick={() => onOpenImage({
+                    ...image,
+                    credit: imageCredit(image) || collection.credit,
+                  })}
+                >
+                  {image.title && <strong className="scan-title">{image.title}</strong>}
+                  {image.date && <span className="scan-date">{image.date}</span>}
+                  <img src={assetUrl(image.src)} alt={image.caption} />
+                  <span>{image.caption}</span>
+                  {image.description && <span className="image-transcription">{image.description}</span>}
+                  {image.transcription && <span className="image-transcription">{image.transcription}</span>}
+                  <span className="image-credit">{imageCredit(image) || collection.credit}</span>
+                </button>
+                {image.url && (
+                  <a href={image.url} target="_blank" rel="noreferrer">
+                    המקור
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+          {collection.personId && (
+            <div className="card-actions">
+              <button type="button" className="linkish" onClick={() => onOpenPerson(collection.personId!)}>
+                כרטיס בעץ
+              </button>
+            </div>
+          )}
+        </article>
+      ))}
 
       {data.archive.duma && (
         <article className="info-card duma-card">

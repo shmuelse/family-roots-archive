@@ -12,7 +12,8 @@ export const GENERATION_LABELS: Record<number, string> = {
   1: 'דור ההורים של סבתא רחל',
   2: 'דור הסבים והסבתות',
   3: 'דור הסבא רבא של סבתא רחל',
-  4: 'דורות קדומים יותר',
+  4: 'דור מאיר ופריידה פרוסטק משומיאץ׳',
+  5: 'דור יוסל (יוסף) פרוסטק הראשון',
 }
 
 export function generationLabel(generation: number): string {

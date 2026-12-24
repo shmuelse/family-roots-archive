@@ -98,8 +98,21 @@ export interface GraveRecord {
   details: string
   death: string
   inscription?: string
-  url: string
+  url?: string
+  urlLabel?: string
   image?: PersonImage
+}
+
+export interface ArchiveCollection {
+  id: string
+  title: string
+  note: string
+  credit?: string
+  transcription?: string
+  url?: string
+  urlLabel?: string
+  personId?: string
+  images: PersonImage[]
 }
 
 export interface ResearchLead {
@@ -185,6 +198,7 @@ export interface FamilyData {
       credit?: string
       images: PersonImage[]
     }
+    primaryRecords?: ArchiveCollection[]
   }
   researchLeads: ResearchLead[]
 }

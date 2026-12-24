@@ -76,8 +76,21 @@ export function GenerationalTree({
     const grandparents = uniquePeople(relatedByIds(byId, grandparentIds))
     const greatIds = grandparents.flatMap((person) => [...person.parentIds, ...person.stepParentIds])
     const greatGrandparents = uniquePeople(relatedByIds(byId, greatIds))
-    const olderIds = greatGrandparents.flatMap((person) => [...person.parentIds, ...person.stepParentIds])
-    const olderGenerations = uniquePeople(relatedByIds(byId, olderIds))
+    const olderGenerations: Person[] = []
+    const olderSeen = new Set(
+      [root, ...rootSiblings, ...parents, ...grandparents, ...greatGrandparents]
+        .filter((person): person is Person => Boolean(person))
+        .map((person) => person.id),
+    )
+    let ancestorFrontier = greatGrandparents
+    while (ancestorFrontier.length > 0) {
+      const nextIds = ancestorFrontier.flatMap((person) => [...person.parentIds, ...person.stepParentIds])
+      const next = uniquePeople(relatedByIds(byId, nextIds)).filter((person) => !olderSeen.has(person.id))
+      if (next.length === 0) break
+      olderGenerations.push(...next)
+      next.forEach((person) => olderSeen.add(person.id))
+      ancestorFrontier = next
+    }
     const coreIds = new Set(
       [root, ...rootSiblings, ...parents, ...grandparents, ...greatGrandparents, ...olderGenerations]
         .filter((person): person is Person => Boolean(person))
@@ -118,17 +131,19 @@ export function GenerationalTree({
       {
         id: 'great',
         title: generationLabel(3),
-        hint: 'הורי הסבים והסבתות, כולל יסל (יוסף) פרוסטק',
+        hint: 'הורי הסבים והסבתות, כולל יוסל (יסאל) בן מאיר פרוסטק',
         people: greatGrandparents,
         defaultOpen: true,
       },
-      {
-        id: 'older',
-        title: generationLabel(4),
-        hint: 'דורות שקדמו לסבא רבא',
-        people: olderGenerations,
-        defaultOpen: true,
-      },
+      ...[...new Set(olderGenerations.map((person) => generations[person.id] ?? 4))]
+        .sort((a, b) => a - b)
+        .map((gen) => ({
+          id: `older-${gen}`,
+          title: generationLabel(gen),
+          hint: 'דורות שקדמו לסבא רבא, עד יוסל פרוסטק הראשון משומיאץ׳',
+          people: olderGenerations.filter((person) => (generations[person.id] ?? 4) === gen),
+          defaultOpen: true,
+        })),
       ...collateralByBranch.map((group) => ({
         id: `branch-${group.branch.id}`,
         title: `ענף ${group.branch.label}`,
