@@ -100,9 +100,9 @@ export function connectPeople(
   }
 
   if (kind === 'parent') {
-    addUnique(to.parentIds, from.id)
-  } else if (kind === 'child') {
     addUnique(from.parentIds, to.id)
+  } else if (kind === 'child') {
+    addUnique(to.parentIds, from.id)
   } else if (kind === 'spouse') {
     addUnique(from.spouseIds, to.id)
     addUnique(to.spouseIds, from.id)

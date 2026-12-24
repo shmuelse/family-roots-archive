@@ -5,6 +5,7 @@ import { connectPeople, removePerson, syncFamilyData } from './lib/family'
 import {
   clearToken,
   readStoredToken,
+  fetchFamilyFileSha,
   saveFamilyJson,
   storeToken,
   verifyPushAccess,
@@ -33,6 +34,7 @@ export default function App() {
   const [authError, setAuthError] = useState('')
   const [saveMessage, setSaveMessage] = useState('')
   const [dirty, setDirty] = useState(false)
+  const [baseSha, setBaseSha] = useState('')
 
   useEffect(() => {
     fetch(dataUrl())
@@ -51,9 +53,11 @@ export default function App() {
     const stored = readStoredToken()
     if (!stored) return
     verifyPushAccess(stored)
-      .then((auth) => {
+      .then(async (auth) => {
+        const sha = await fetchFamilyFileSha(stored, 'public/data/family-tree.json')
         setToken(stored)
         setEditorName(auth.login)
+        setBaseSha(sha)
         setEditMode(true)
       })
       .catch(() => clearToken())
@@ -75,9 +79,11 @@ export default function App() {
     setAuthError('')
     try {
       const auth = await verifyPushAccess(nextToken)
+      const sha = await fetchFamilyFileSha(nextToken, data?.meta.dataPath || 'public/data/family-tree.json')
       storeToken(nextToken, persist)
       setToken(nextToken)
       setEditorName(auth.login)
+      setBaseSha(sha)
       setEditMode(true)
       setEditOpen(false)
     } catch (error) {
@@ -89,10 +95,18 @@ export default function App() {
 
   const handleSavePerson = (person: Person) => {
     if (!data) return
-    const exists = data.people.some((item) => item.id === person.id)
-    const people = exists
-      ? data.people.map((item) => (item.id === person.id ? person : item))
-      : [...data.people, person]
+    const current = data.people.find((item) => item.id === person.id)
+    const saved = current
+      ? {
+          ...person,
+          parentIds: current.parentIds,
+          spouseIds: current.spouseIds,
+          stepParentIds: current.stepParentIds,
+        }
+      : person
+    const people = current
+      ? data.people.map((item) => (item.id === person.id ? saved : item))
+      : [...data.people, saved]
     updateData({ ...data, people })
     setCreating(false)
     setSelectedId(person.id)
@@ -117,18 +131,20 @@ export default function App() {
   }
 
   const saveToGithub = async () => {
-    if (!data || !token) return
+    if (!data || !token || !baseSha) return
     setSaveMessage('שומר ל־GitHub…')
     try {
       const payload = `${JSON.stringify(syncFamilyData(data), null, 2)}\n`
-      const url = await saveFamilyJson(
+      const result = await saveFamilyJson(
         token,
         data.meta.dataPath,
         payload,
         `עדכון ארכיון משפחתי: ${new Date().toISOString().slice(0, 10)}`,
+        baseSha,
       )
+      setBaseSha(result.sha)
       setDirty(false)
-      setSaveMessage(`השינויים נשמרו ל־main. GitHub Pages יתעדכן לאחר הבנייה. ${url}`)
+      setSaveMessage(`השינויים נשמרו ל־main. GitHub Pages יתעדכן לאחר הבנייה. ${result.url}`)
     } catch (error) {
       setSaveMessage(error instanceof Error ? error.message : 'השמירה נכשלה.')
     }
@@ -154,6 +170,7 @@ export default function App() {
           setEditMode(false)
           setToken('')
           setEditorName('')
+          setBaseSha('')
         }}
       />
 

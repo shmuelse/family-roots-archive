@@ -151,6 +151,20 @@ export function YadVashemSection({ data, onOpenPerson, onOpenImage }: Props) {
           </tbody>
         </table>
       </div>
+      <div className="card-grid yizkor-cards">
+        {data.yadVashem.yizkor.map((record) => (
+          <article key={`yizkor-card-${record.book}-${record.id}`} className={`info-card ${record.lead ? 'research-card' : ''}`}>
+            <h3>{record.name}{record.lead ? ' · קצה חוט' : ''}</h3>
+            <p>{record.book}</p>
+            <p>{record.group}</p>
+            {record.id.includes('–') ? (
+              <p>{record.id}</p>
+            ) : (
+              <a href={record.url} target="_blank" rel="noreferrer">יד ושם · {record.id}</a>
+            )}
+          </article>
+        ))}
+      </div>
     </section>
   )
 }

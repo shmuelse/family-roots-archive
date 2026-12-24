@@ -62,12 +62,7 @@ function toBase64(text: string): string {
   return btoa(binary)
 }
 
-export async function saveFamilyJson(
-  token: string,
-  path: string,
-  content: string,
-  message: string,
-): Promise<string> {
+export async function fetchFamilyFileSha(token: string, path: string): Promise<string> {
   const current = await fetch(`${API}/repos/${REPO}/contents/${path}?ref=main`, {
     headers: headers(token),
   })
@@ -75,6 +70,20 @@ export async function saveFamilyJson(
     throw new Error('לא ניתן לקרוא את קובץ הנתונים הנוכחי מ־GitHub.')
   }
   const currentJson = (await current.json()) as { sha: string }
+  return currentJson.sha
+}
+
+export async function saveFamilyJson(
+  token: string,
+  path: string,
+  content: string,
+  message: string,
+  expectedSha: string,
+): Promise<{ url: string; sha: string }> {
+  const currentSha = await fetchFamilyFileSha(token, path)
+  if (currentSha !== expectedSha) {
+    throw new Error('קובץ הנתונים ב־main השתנה מאז פתיחת העריכה. רעננו את הדף, טענו מחדש את הנתונים, ואז שמרו שוב.')
+  }
   const response = await fetch(`${API}/repos/${REPO}/contents/${path}`, {
     method: 'PUT',
     headers: {
@@ -84,7 +93,7 @@ export async function saveFamilyJson(
     body: JSON.stringify({
       message,
       content: toBase64(content),
-      sha: currentJson.sha,
+      sha: expectedSha,
       branch: 'main',
     }),
   })
@@ -92,6 +101,12 @@ export async function saveFamilyJson(
     const error = (await response.json().catch(() => ({}))) as { message?: string }
     throw new Error(error.message || 'השמירה ל־GitHub נכשלה.')
   }
-  const result = (await response.json()) as { commit?: { html_url?: string } }
-  return result.commit?.html_url || `https://github.com/${REPO}`
+  const result = (await response.json()) as {
+    commit?: { html_url?: string }
+    content?: { sha?: string }
+  }
+  return {
+    url: result.commit?.html_url || `https://github.com/${REPO}`,
+    sha: result.content?.sha || expectedSha,
+  }
 }

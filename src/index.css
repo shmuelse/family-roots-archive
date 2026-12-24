@@ -189,4 +189,5 @@ th { background: #f6efe3; font-weight: 600; }
 }
 @media (min-width: 761px) {
   .content-section .card-grid { display: grid; }
+  .content-section .yizkor-cards { display: none; }
 }
