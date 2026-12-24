@@ -3,9 +3,21 @@ import type { LayoutNode, LayoutResult, Person } from '../types'
 export const NODE_W = 204
 export const NODE_H = 148
 const H_GAP = 34
-const V_GAP = 128
+const V_GAP = 148
 const PAD_X = 90
-const PAD_Y = 80
+const PAD_Y = 108
+
+export const GENERATION_LABELS: Record<number, string> = {
+  0: 'דור השורש — סבתא רחל',
+  1: 'דור ההורים של סבתא רחל',
+  2: 'דור הסבים והסבתות',
+  3: 'דור הסבא רבא של סבתא רחל',
+  4: 'דורות קדומים יותר',
+}
+
+export function generationLabel(generation: number): string {
+  return GENERATION_LABELS[generation] || (generation > 4 ? 'דורות קדומים יותר' : `דור ${generation}`)
+}
 
 export function assignGenerations(people: Person[], rootId: string): Record<string, number> {
   const byId = Object.fromEntries(people.map((person) => [person.id, person]))
@@ -155,5 +167,6 @@ export function layoutTree(people: Person[], rootId: string): LayoutResult {
     nodes,
     width: maxWidth + PAD_X * 2,
     height: PAD_Y * 2 + (maxGen - Math.min(...gens, 0)) * (NODE_H + V_GAP) + NODE_H,
+    generations: gens,
   }
 }

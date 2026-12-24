@@ -5,14 +5,24 @@ export function ResearchSection({ data }: { data: FamilyData }) {
     <section className="content-section">
       <div className="section-intro">
         <h2>קצוות חוט ומחקר פתוח</h2>
-        <p>רוב הפריטים במדור זה עדיין פתוחים וטרם אומתו. תצלום הדיוקן מארכיון דוד תדהר נמצא והתקבל ב־24.12.2026, ונותר רק תיקון שנת הפטירה בקטלוג הספרייה הלאומית.</p>
+        <p>כאן מוסבר איך הגענו למסקנות על יסל (יוסף) פרוסטק ועל שם המשפחה פרוסטק / פרוסטקוב, ומה עדיין פתוח בקשר ריבקין–פרוסטקוב. תצלום הדיוקן מארכיון דוד תדהר נמצא והתקבל ב־24.12.2026, ונותר רק תיקון שנת הפטירה בקטלוג הספרייה הלאומית.</p>
       </div>
-      <div className="card-grid">
+      <div className="card-grid research-grid">
         {data.researchLeads.map((lead) => (
-          <article key={lead.id} className="info-card research-card">
+          <article
+            key={lead.id}
+            className={`info-card research-card ${lead.points && lead.points.length > 0 ? 'research-card-wide' : ''}`}
+          >
             <span className="badge">{lead.badge}</span>
             <h3>{lead.title}</h3>
             <p>{lead.body}</p>
+            {lead.points && lead.points.length > 0 && (
+              <ol className="research-points">
+                {lead.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ol>
+            )}
             {lead.links.length > 0 && (
               <ul className="source-list">
                 {lead.links.map((link) => (
