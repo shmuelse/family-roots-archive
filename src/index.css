@@ -165,7 +165,7 @@ img { max-width: 100%; display: block; }
   background: #1b1b1b;
 }
 .tree-node.has-portrait .tree-node-portrait.is-gravestone {
-  object-position: 50% 36%;
+  object-position: 50% 10%;
 }
 .tree-node.has-portrait strong,
 .tree-node.has-portrait em { padding-inline-start: 0; }
@@ -275,7 +275,7 @@ img { max-width: 100%; display: block; }
   background: #1b1b1b;
 }
 .person-card-portrait.is-gravestone {
-  object-position: 50% 36%;
+  object-position: 50% 10%;
 }
 .person-card-accent { width: 8px; min-height: 72px; border-radius: 999px; }
 .person-card-copy { display: grid; gap: 4px; }
