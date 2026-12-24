@@ -94,6 +94,7 @@ person(
     parentIds=["menachem-mendel", "rivka"],
     spouseIds=["doba"],
     portrait="images/tzvi-meir-portrait-nli.jpg",
+    portraitCredit="מקור / קרדיט: ארכיון דוד תדהר, הספרייה הלאומית",
     images=[
         {
             "src": "images/tzvi-meir-portrait-nli.jpg",
