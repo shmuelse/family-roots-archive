@@ -21,7 +21,7 @@ export function ArchiveSection({ data, onOpenPerson, onOpenImage }: Props) {
     <section className="content-section">
       <div className="section-intro">
         <h2>ארכיון, מסמכים ומצבות</h2>
-        <p>מצבות מאומתות, תיק ארכיון דוד תדהר בספרייה הלאומית, ודיווח עיתונאי משנת 1938. הענפים המתועדים כאן כוללים את בן-אריה / פרוסטקוב, שפירא, שלוסברג, סולובייצ׳יק, סגלוביץ וברמן.</p>
+        <p>מצבות מאומתות, תיק ארכיון דוד תדהר בספרייה הלאומית, רשימות הבוחרים לדומה מקלימוביץ׳ ומחוטימסק, ודיווח עיתונאי משנת 1938. הענפים המתועדים כאן כוללים את בן-אריה / פרוסטקוב, שפירא, שלוסברג, סולובייצ׳יק, סגלוביץ וברמן.</p>
       </div>
 
       <h3>מצבות</h3>
@@ -88,6 +88,40 @@ export function ArchiveSection({ data, onOpenPerson, onOpenImage }: Props) {
           גיליון הארץ בספרייה הלאומית
         </a>
       </article>
+
+      {data.archive.duma && (
+        <article className="info-card duma-card">
+          <h3>{data.archive.duma.title}</h3>
+          <p>{data.archive.duma.note}</p>
+          <p className="image-credit">{data.archive.duma.credit}</p>
+          <div className="archive-images document-scans">
+            {data.archive.duma.images.map((image) => (
+              <div key={image.src} className="archive-scan">
+                <button
+                  type="button"
+                  onClick={() => onOpenImage({
+                    ...image,
+                    credit: imageCredit(image) || data.archive.duma?.credit,
+                  })}
+                >
+                  {image.title && <strong className="scan-title">{image.title}</strong>}
+                  {image.date && <span className="scan-date">{image.date}</span>}
+                  <img src={assetUrl(image.src)} alt={image.caption} />
+                  <span>{image.caption}</span>
+                  {image.description && <span className="image-transcription">{image.description}</span>}
+                  {image.transcription && <span className="image-transcription">{image.transcription}</span>}
+                  <span className="image-credit">{imageCredit(image) || data.archive.duma?.credit}</span>
+                </button>
+                {image.url && (
+                  <a href={image.url} target="_blank" rel="noreferrer">
+                    המקור ב־Wikimedia Commons
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+        </article>
+      )}
     </section>
   )
 }

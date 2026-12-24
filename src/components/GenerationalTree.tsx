@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import type { Branch, Person } from '../types'
 import { assetUrl } from '../lib/assets'
-import { assignGenerations } from '../lib/layout'
+import { assignGenerations, generationLabel } from '../lib/layout'
 import {
   childrenOf,
   peopleById,
@@ -74,8 +74,10 @@ export function GenerationalTree({
     const grandparents = uniquePeople(relatedByIds(byId, grandparentIds))
     const greatIds = grandparents.flatMap((person) => [...person.parentIds, ...person.stepParentIds])
     const greatGrandparents = uniquePeople(relatedByIds(byId, greatIds))
+    const olderIds = greatGrandparents.flatMap((person) => [...person.parentIds, ...person.stepParentIds])
+    const olderGenerations = uniquePeople(relatedByIds(byId, olderIds))
     const coreIds = new Set(
-      [root, ...rootSiblings, ...parents, ...grandparents, ...greatGrandparents]
+      [root, ...rootSiblings, ...parents, ...grandparents, ...greatGrandparents, ...olderGenerations]
         .filter((person): person is Person => Boolean(person))
         .map((person) => person.id),
     )
@@ -113,9 +115,16 @@ export function GenerationalTree({
       },
       {
         id: 'great',
-        title: 'דור הסבים הרחוקים',
-        hint: 'הורים של הסבים והסבתות',
+        title: generationLabel(3),
+        hint: 'הורי הסבים והסבתות, כולל יסל (יוסף) פרוסטק',
         people: greatGrandparents,
+        defaultOpen: true,
+      },
+      {
+        id: 'older',
+        title: generationLabel(4),
+        hint: 'דורות שקדמו לסבא רבא',
+        people: olderGenerations,
         defaultOpen: true,
       },
       ...collateralByBranch.map((group) => ({

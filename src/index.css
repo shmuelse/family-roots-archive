@@ -112,6 +112,20 @@ img { max-width: 100%; display: block; }
   touch-action: none;
 }
 .tree-canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; direction: ltr; }
+.tree-gen-label {
+  position: absolute;
+  direction: rtl;
+  color: var(--navy);
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: rgba(250, 247, 242, 0.94);
+  border: 1px solid var(--line);
+  padding: 2px 10px;
+  border-radius: 999px;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 2;
+}
 .tree-node { direction: rtl; }
 .tree-lines { position: absolute; inset: 0; overflow: visible; }
 .link { fill: none; stroke: #b7aa96; stroke-width: 1.6; }
@@ -338,6 +352,7 @@ img { max-width: 100%; display: block; }
   font-family: "Frank Ruhl Libre", serif;
 }
 .drawer-images, .archive-images { display: grid; gap: 12px; }
+.archive-scan { display: grid; gap: 8px; }
 .drawer-images button, .archive-images button, .scan-card button {
   border: 1px solid var(--line);
   background: #fff;
@@ -358,6 +373,28 @@ img { max-width: 100%; display: block; }
   background: #161616;
   border-radius: 10px;
 }
+.drawer-images img[src*="duma-"],
+.archive-images.document-scans img {
+  max-height: none;
+  width: 100%;
+  background: #f4efe6;
+}
+.lightbox img[src*="duma-"] {
+  max-height: none;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  background: #f4efe6;
+}
+@media (max-width: 767px) {
+  .lightbox img[src*="duma-"] {
+    width: 760px;
+    max-width: none;
+  }
+}
+.scan-title { display: block; margin-bottom: 4px; }
+.scan-date { display: inline-block; margin-bottom: 8px; color: var(--muted); font-size: 0.86rem; }
+.duma-card .archive-images { grid-template-columns: 1fr; }
 .image-transcription, .image-pencil-note, .image-credit {
   display: block;
   margin-top: 6px;
@@ -365,6 +402,7 @@ img { max-width: 100%; display: block; }
 .image-transcription {
   font-family: "Frank Ruhl Libre", serif;
   line-height: 1.45;
+  white-space: pre-line;
 }
 .image-pencil-note { color: var(--muted); font-size: 0.92rem; }
 .image-credit {
@@ -398,6 +436,10 @@ th { background: #f6efe3; font-weight: 600; }
 .archive-images { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 12px 0 22px; }
 .badge { display: inline-block; background: #f3ead8; color: #6d5428; border-radius: 999px; padding: 2px 8px; font-size: 0.8rem; }
 .research-card { border-style: dashed; }
+.research-card-wide { grid-column: 1 / -1; }
+.research-card p { white-space: pre-line; }
+.research-points { margin: 10px 0 0; padding-inline-start: 22px; }
+.research-points li { margin-bottom: 8px; overflow-wrap: anywhere; }
 
 .edit-bar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; background: #f3ead8; border-radius: 14px; padding: 10px 14px; margin-bottom: 8px; }
 .edit-bar div { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -419,6 +461,17 @@ th { background: #f6efe3; font-weight: 600; }
   box-shadow: var(--shadow);
 }
 .lightbox figure { width: min(920px, 100%); display: grid; gap: 10px; }
+.lightbox:has(img[src*="duma-"]) figure {
+  width: min(1180px, 100%);
+  max-height: min(94vh, 1100px);
+  overflow: auto;
+  direction: ltr;
+}
+.lightbox:has(img[src*="duma-"]) figcaption,
+.lightbox:has(img[src*="duma-"]) .image-pencil-note,
+.lightbox:has(img[src*="duma-"]) .ghost-btn {
+  direction: rtl;
+}
 .lightbox .ghost-btn { justify-self: start; }
 .instructions { margin-top: 16px; background: #f7f0e4; border-radius: 14px; padding: 12px 14px; }
 .instructions ol { margin: 8px 0 0; padding-inline-start: 22px; }

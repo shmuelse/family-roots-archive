@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Branch, Person } from '../types'
-import { layoutTree, NODE_H, NODE_W } from '../lib/layout'
+import { generationLabel, layoutTree, NODE_H, NODE_W } from '../lib/layout'
 import { assetUrl } from '../lib/assets'
 import { peopleById, personPortraitCredit, personSearchText, statusLabel } from '../lib/family'
 import { GenerationalTree } from './GenerationalTree'
@@ -405,6 +405,20 @@ function GraphicalTree({
                 }),
             )}
           </svg>
+          {layout.generations.map((generation) => {
+            const rowNodes = layout.nodes.filter((node) => node.generation === generation)
+            if (rowNodes.length === 0) return null
+            const top = Math.min(...rowNodes.map((node) => node.y))
+            return (
+              <div
+                key={`generation-${generation}`}
+                className="tree-gen-label"
+                style={{ top: Math.max(10, top - 34), left: '50%', transform: 'translateX(-50%)' }}
+              >
+                {generationLabel(generation)}
+              </div>
+            )
+          })}
           {layout.nodes.map((node) => {
             const person = byId[node.id]
             if (!person) return null

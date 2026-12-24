@@ -20,6 +20,10 @@ export interface PersonImage {
   credit?: string
   transcription?: string
   pencilNote?: string
+  title?: string
+  date?: string
+  description?: string
+  url?: string
 }
 
 export interface Person {
@@ -101,6 +105,7 @@ export interface ResearchLead {
   title: string
   badge: string
   body: string
+  points?: string[]
   links: SourceLink[]
 }
 
@@ -150,6 +155,12 @@ export interface FamilyData {
       summary: string
       url: string
     }
+    duma?: {
+      title: string
+      credit: string
+      note: string
+      images: PersonImage[]
+    }
   }
   researchLeads: ResearchLead[]
 }
@@ -167,4 +178,5 @@ export interface LayoutResult {
   nodes: LayoutNode[]
   width: number
   height: number
+  generations: number[]
 }
