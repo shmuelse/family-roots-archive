@@ -96,6 +96,21 @@ img { max-width: 100%; display: block; }
   gap: 6px;
 }
 .filter-pill.active { background: var(--navy); color: #faf7f2; border-color: var(--navy); }
+.step-side-toggle {
+  min-height: 44px;
+  font-weight: 600;
+  justify-content: center;
+}
+.step-side-toggle.active {
+  background: #6d5428;
+  border-color: #6d5428;
+  color: #faf7f2;
+}
+.tree-people-count {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
 .canvas-controls { margin-bottom: 10px; }
 
 .tree-viewport {
@@ -549,9 +564,10 @@ th { background: #f6efe3; font-weight: 600; }
   .card-grid { grid-template-columns: 1fr; }
   .table-wrap { display: none; }
   .legend { display: none; }
-  .tabs .tab, .ghost-btn, .primary-btn, .filter-pill, .view-toggle .tab {
+  .tabs .tab, .ghost-btn, .primary-btn, .filter-pill, .view-toggle .tab, .step-side-toggle {
     min-height: 44px;
   }
+  .step-side-toggle { width: 100%; }
   .person-card-main { grid-template-columns: 8px 1fr; }
   .person-card-main:has(.person-card-portrait) { grid-template-columns: 8px 56px 1fr; }
   .person-card-portrait { width: 56px; height: 56px; }

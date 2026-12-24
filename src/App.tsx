@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { FamilyData, Person, SectionId } from './types'
 import { dataUrl } from './lib/assets'
-import { connectPeople, removePerson, syncFamilyData } from './lib/family'
+import { connectPeople, isDobaStepSide, removePerson, syncFamilyData } from './lib/family'
 import {
   clearToken,
   readStoredToken,
@@ -42,6 +42,7 @@ export default function App() {
   const [saveMessage, setSaveMessage] = useState('')
   const [dirty, setDirty] = useState(false)
   const [baseSha, setBaseSha] = useState('')
+  const [showDobaStepSide, setShowDobaStepSide] = useState(false)
 
   useEffect(() => {
     fetch(dataUrl())
@@ -100,6 +101,13 @@ export default function App() {
     }
   }
 
+  const openPerson = (id: string) => {
+    setCreating(false)
+    setSelectedId(id)
+    const person = data?.people.find((item) => item.id === id)
+    if (person && isDobaStepSide(person)) setShowDobaStepSide(true)
+  }
+
   const handleSavePerson = (person: Person) => {
     if (!data) return
     const current = data.people.find((item) => item.id === person.id)
@@ -109,6 +117,7 @@ export default function App() {
           parentIds: current.parentIds,
           spouseIds: current.spouseIds,
           stepParentIds: current.stepParentIds,
+          dobaStepSide: current.dobaStepSide,
         }
       : person
     const people = current
@@ -211,10 +220,9 @@ export default function App() {
             branches={data.branches}
             rootId={data.meta.rootId}
             editMode={editMode}
-            onSelect={(id) => {
-              setCreating(false)
-              setSelectedId(id)
-            }}
+            showDobaStepSide={showDobaStepSide}
+            onToggleDobaStepSide={() => setShowDobaStepSide((value) => !value)}
+            onSelect={openPerson}
             onAddPerson={() => {
               setCreating(true)
               setSelectedId(null)
@@ -226,7 +234,7 @@ export default function App() {
             data={data}
             onOpenPerson={(id) => {
               setSection('tree')
-              setSelectedId(id)
+              openPerson(id)
             }}
             onOpenImage={(image) => setLightbox(image)}
           />
@@ -236,7 +244,7 @@ export default function App() {
             data={data}
             onOpenPerson={(id) => {
               setSection('tree')
-              setSelectedId(id)
+              openPerson(id)
             }}
             onOpenImage={(image) => setLightbox(image)}
           />
@@ -270,10 +278,7 @@ export default function App() {
               setSelectedId(null)
               setCreating(false)
             }}
-            onOpenPerson={(id) => {
-              setCreating(false)
-              setSelectedId(id)
-            }}
+            onOpenPerson={openPerson}
             onOpenImage={(image) => setLightbox(image)}
             onSavePerson={handleSavePerson}
             onDeletePerson={(id) => {
