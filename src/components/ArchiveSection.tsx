@@ -33,6 +33,20 @@ export function ArchiveSection({ data, onOpenPerson, onOpenImage }: Props) {
             <p>{grave.details}</p>
             <p>{grave.death}</p>
             {grave.inscription && <blockquote className="inscription">{grave.inscription}</blockquote>}
+            {grave.image && (
+              <button
+                type="button"
+                className="grave-photo"
+                onClick={() => onOpenImage({
+                  ...grave.image!,
+                  credit: imageCredit(grave.image!) || grave.image!.credit,
+                })}
+              >
+                <img src={assetUrl(grave.image.src)} alt={grave.image.caption} />
+                <span>{grave.image.caption}</span>
+                <span className="image-credit">{imageCredit(grave.image) || grave.image.credit}</span>
+              </button>
+            )}
             <div className="card-actions">
               <button type="button" className="linkish" onClick={() => onOpenPerson(grave.personId)}>
                 כרטיס בעץ
@@ -41,6 +55,28 @@ export function ArchiveSection({ data, onOpenPerson, onOpenImage }: Props) {
             </div>
           </article>
         ))}
+      </div>
+
+      <div className="archive-images grave-gallery">
+        {data.archive.graves.flatMap((grave) => {
+          if (!grave.image) return []
+          const image = grave.image
+          return [(
+            <button
+              key={image.src}
+              type="button"
+              onClick={() => onOpenImage({
+                ...image,
+                credit: imageCredit(image) || image.credit,
+              })}
+            >
+              <img src={assetUrl(image.src)} alt={image.caption} />
+              <span>{image.caption}</span>
+              <span className="scan-date">{grave.death}</span>
+              <span className="image-credit">{imageCredit(image) || image.credit}</span>
+            </button>
+          )]
+        })}
       </div>
 
       <article className="info-card tidhar-card">

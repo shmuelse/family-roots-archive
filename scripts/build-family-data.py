@@ -44,6 +44,23 @@ DUMA_KHOTIMSK_SRC = "images/duma-1907-khotimsk-rivkin.jpg"
 DUMA_1906_URL = "https://commons.wikimedia.org/wiki/File:Kimovichi_Duma_Voters_1906.pdf"
 DUMA_1907_URL = "https://commons.wikimedia.org/wiki/File:Duma_voters_1907_Klimovichi.pdf"
 
+GRAVEZ_CREDIT = "מקור: Gravez"
+RACHEL_GRAVESTONE = {
+    "src": "images/rachel-segal-gravestone.jpg",
+    "caption": "מצבת סבתא רחל סגל ע\"ה — הר המנוחות, ירושלים (י' סיון תשנ\"ח)",
+    "credit": GRAVEZ_CREDIT,
+}
+DOBA_GRAVESTONE = {
+    "src": "images/doba-ben-aryeh-gravestone.jpg",
+    "caption": "מצבת הרבנית דובה בן-אריה לבית שפירא ע\"ה — הר המנוחות, ירושלים (א' אלול תשנ\"ט)",
+    "credit": GRAVEZ_CREDIT,
+}
+TZVI_MEIR_GRAVESTONE = {
+    "src": "images/tzvi-meir-gravestone.jpg",
+    "caption": "מצבת הרב צבי מאיר בן-אריה (פרוסטקוב) ז\"ל — בית העלמין קריית שאול (י\"ג תמוז תשי\"ב)",
+    "credit": GRAVEZ_CREDIT,
+}
+
 DUMA_1906_IMAGE = {
     "src": DUMA_1906_SRC,
     "caption": "רשימת הבוחרים לדומה, קלימוביץ׳ 1906, עמ׳ 13, שורה 924: Простакъ Мендель Еселевичъ — בעל בית בקלימוביץ׳",
@@ -80,6 +97,8 @@ person(
     burial="הר המנוחות, ירושלים — חברה קדישא ראשית כללית, גוש פרושים 31 / לא, חלקה 1, שורה 7, מקום 5, לצד אמה הרבנית דובא",
     bio="רחל סגל לבית בן-אריה (פרוסטקוב) היא שורש עץ המשפחה באתר זה. בתם של הרב צבי מאיר בן-אריה (פרוסטקוב) והרבנית דובא (דובה) בן-אריה לבית שפירא, ואחותה של זיוה. התגוררה בבני ברק. נפטרה ביום חמישי י׳ בסיון תשנ״ח (4 ביוני 1998) ונטמנה בהר המנוחות בירושלים, לצד אמה.",
     parentIds=["tzvi-meir", "doba"],
+    portrait="images/rachel-segal-gravestone.jpg",
+    images=[RACHEL_GRAVESTONE],
     sources=[
         {
             "label": "Gravez — רחל סגל",
@@ -129,6 +148,7 @@ person(
             "transcription": "הרב צבי מאיר בן-אריה נ\"י (פרוסטקוב) (ב\"ר מנדיל ליב שי', קלימביץ פלך מוהליב, רוסיא). למד בישיבות מיר, סלובודקא וחברון.",
             "pencilNote": "היכל התלמוד, ת\"א",
         },
+        TZVI_MEIR_GRAVESTONE,
         {
             "src": "images/tidhar-envelope-nli.jpg",
             "caption": "מעטפת התצלום: ״בן-אריה, הרב צבי מאיר (פרוסטקוב)״ ו״תמונה״",
@@ -174,11 +194,13 @@ person(
     parentIds=["yeshayahu", "henia"],
     stepParentIds=["bella"],
     spouseIds=["tzvi-meir"],
+    portrait="images/doba-ben-aryeh-gravestone.jpg",
     images=[
+        DOBA_GRAVESTONE,
         {
             "src": "images/pot1094079.jpg",
             "caption": "דף העד המקורי שמילאה דובה בכתב ידה ב־13.6.1956 על אביה ישעיהו שפירא",
-        }
+        },
     ],
     sources=[
         {
@@ -1075,6 +1097,7 @@ DATA = {
                 "details": "חברה קדישא ראשית כללית, גוש פרושים 31 / לא, חלקה 1, שורה 7, מקום 5 — לצד אמה הרבנית דובא",
                 "death": "י׳ בסיון תשנ״ח (4 ביוני 1998)",
                 "url": "https://gravez.me/deceased/1457B5DA-367E-4BCE-9C5D-6B7739D9130F",
+                "image": RACHEL_GRAVESTONE,
             },
             {
                 "personId": "doba",
@@ -1083,6 +1106,7 @@ DATA = {
                 "details": "גוש פרושים 31, חלקה 1, שורה 7, מקום 4 — לצד בתה רחל",
                 "death": "א׳ באלול תשנ״ט (13 באוגוסט 1999)",
                 "url": "https://gravez.me/deceased/CA1A4D35-2D23-4E5C-8C46-81AA308C7568",
+                "image": DOBA_GRAVESTONE,
             },
             {
                 "personId": "tzvi-meir",
@@ -1092,6 +1116,7 @@ DATA = {
                 "death": "י״ג בתמוז תשי״ב (6 ביולי 1952)",
                 "inscription": "פ״נ\nהרב ר׳ צבי מאיר\nב״ר מנחם מנדל לייב ז״ל\nבן – אריה\n(פרוסטקוב)\nישב באהלה של תורה\nכל ימיו\nביסורים ובסבל\nנפטר י״ג תמוז תשי״ב\nת.נ.צ.ב.ה.",
                 "url": "https://gravez.me/deceased/69CE7413-0D2A-4258-BFF9-8C1245F011A8",
+                "image": TZVI_MEIR_GRAVESTONE,
             },
         ],
         "tidhar": {

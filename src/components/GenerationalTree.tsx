@@ -5,8 +5,10 @@ import { assignGenerations, generationLabel } from '../lib/layout'
 import {
   childrenOf,
   peopleById,
+  isGravestoneSrc,
   personPortraitCredit,
   personSearchText,
+  personTreePhoto,
   siblingsOf,
   statusLabel,
 } from '../lib/family'
@@ -274,6 +276,7 @@ function PersonCard({
   const dates = [person.birthYear, person.birthPlace].filter(Boolean).join(', ')
   const death = [person.deathHebrew || person.deathGregorian, person.deathPlace].filter(Boolean).join(' · ')
   const portraitCredit = personPortraitCredit(person)
+  const treePhoto = personTreePhoto(person)
 
   return (
     <article
@@ -282,8 +285,12 @@ function PersonCard({
     >
       <button type="button" className="person-card-main" onClick={() => onSelect(person.id)}>
         <span className="person-card-accent" style={{ background: color }} />
-        {person.portrait && (
-          <img className="person-card-portrait" src={assetUrl(person.portrait)} alt="" />
+        {treePhoto && (
+          <img
+            className={`person-card-portrait${isGravestoneSrc(treePhoto) ? ' is-gravestone' : ''}`}
+            src={assetUrl(treePhoto)}
+            alt=""
+          />
         )}
         <span className="person-card-copy">
           <span className="person-card-kicker">

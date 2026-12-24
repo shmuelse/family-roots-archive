@@ -14,12 +14,34 @@ export function imageCredit(image: { credit?: string; src: string }): string {
   return ''
 }
 
+export function isNliTidharCredit(credit: string): boolean {
+  return credit.includes('הספרייה הלאומית') || credit.includes('ארכיון דוד תדהר')
+}
+
+export function isGravestoneSrc(src?: string): boolean {
+  return Boolean(src && src.includes('gravestone'))
+}
+
+export function personGravestoneImage(person: Person) {
+  return person.images.find((image) => isGravestoneSrc(image.src))
+}
+
+export function personTreePhoto(person: Person): string {
+  if (person.portrait) return person.portrait
+  if (person.status === 'deceased' || person.status === 'martyr') {
+    return personGravestoneImage(person)?.src || ''
+  }
+  return ''
+}
+
 export function personPortraitCredit(person: Person): string {
-  if (!person.portrait) return ''
-  if (person.portraitCredit?.trim()) return person.portraitCredit.trim()
-  const matching = person.images.find((image) => image.src === person.portrait)
-  if (matching) return imageCredit(matching)
-  return imageCredit({ src: person.portrait })
+  const photo = personTreePhoto(person)
+  if (!photo) return ''
+  const explicit = person.portraitCredit?.trim() || ''
+  if (explicit) return isNliTidharCredit(explicit) ? explicit : ''
+  const matching = person.images.find((image) => image.src === photo)
+  const credit = matching ? imageCredit(matching) : imageCredit({ src: photo })
+  return isNliTidharCredit(credit) ? credit : ''
 }
 
 export function rebuildRelationships(people: Person[]): Relationship[] {

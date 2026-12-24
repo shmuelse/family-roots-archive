@@ -160,7 +160,10 @@ export function PersonDrawer({
             <div className="drawer-images">
               {draft.images.map((image) => {
                 const credit = imageCredit(image)
-                const featured = Boolean(draft.portrait && image.src === draft.portrait)
+                const featured = Boolean(
+                  (draft.portrait && image.src === draft.portrait) ||
+                  (!draft.portrait && image.src.includes('gravestone')),
+                )
                 return (
                   <button
                     key={image.src}
