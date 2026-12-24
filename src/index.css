@@ -379,7 +379,15 @@ img { max-width: 100%; display: block; }
   width: 100%;
   background: #f4efe6;
 }
-.lightbox img[src*="duma-"] {
+.lightbox-scan {
+  overflow-x: auto;
+  overflow-y: hidden;
+  direction: ltr;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+.lightbox img[src*="duma-"],
+.lightbox-scan img {
   max-height: none;
   width: 100%;
   max-width: 100%;
@@ -387,9 +395,10 @@ img { max-width: 100%; display: block; }
   background: #f4efe6;
 }
 @media (max-width: 767px) {
-  .lightbox img[src*="duma-"] {
+  .lightbox .lightbox-scan img {
     width: 760px;
     max-width: none;
+    max-height: none;
   }
 }
 .scan-title { display: block; margin-bottom: 4px; }
@@ -461,16 +470,11 @@ th { background: #f6efe3; font-weight: 600; }
   box-shadow: var(--shadow);
 }
 .lightbox figure { width: min(920px, 100%); display: grid; gap: 10px; }
-.lightbox:has(img[src*="duma-"]) figure {
+.lightbox:has(.lightbox-scan) figure {
   width: min(1180px, 100%);
   max-height: min(94vh, 1100px);
-  overflow: auto;
-  direction: ltr;
-}
-.lightbox:has(img[src*="duma-"]) figcaption,
-.lightbox:has(img[src*="duma-"]) .image-pencil-note,
-.lightbox:has(img[src*="duma-"]) .ghost-btn {
-  direction: rtl;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 .lightbox .ghost-btn { justify-self: start; }
 .instructions { margin-top: 16px; background: #f7f0e4; border-radius: 14px; padding: 12px 14px; }
