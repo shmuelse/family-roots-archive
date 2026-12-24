@@ -163,6 +163,28 @@ export interface FamilyData {
       note: string
       images: PersonImage[]
     }
+    soferPortrait?: {
+      title: string
+      note: string
+      credit?: string
+      personId?: string
+      images: PersonImage[]
+    }
+    palestineGazette?: {
+      title: string
+      note: string
+      credit?: string
+      transcription?: string
+      url?: string
+      personId?: string
+      images: PersonImage[]
+    }
+    rivkinWedding?: {
+      title: string
+      note: string
+      credit?: string
+      images: PersonImage[]
+    }
   }
   researchLeads: ResearchLead[]
 }

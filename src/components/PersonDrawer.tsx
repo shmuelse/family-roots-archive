@@ -174,6 +174,7 @@ export function PersonDrawer({
                     <img src={assetUrl(image.src)} alt={image.caption} />
                     <span>{image.caption}</span>
                     {image.src.includes('duma-') && <span className="image-pencil-note">לחצו על הסריקה כדי להגדיל ולקרוא את השורות ברוסית</span>}
+                    {image.src.includes('palestine-gazette') && <span className="image-pencil-note">לחצו על הסריקה כדי להגדיל ולקרוא את שורת שינוי השם</span>}
                     {image.transcription && <span className="image-transcription">{image.transcription}</span>}
                     {image.pencilNote && <span className="image-pencil-note">הערת עיפרון: {image.pencilNote}</span>}
                     {credit && <span className="image-credit">{credit}</span>}
