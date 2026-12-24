@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Branch, FamilyData, Person } from '../types'
 import { assetUrl } from '../lib/assets'
-import { emptyPerson, peopleById, slugifyId, statusLabel } from '../lib/family'
+import { childrenOf, emptyPerson, peopleById, siblingsOf, slugifyId, statusLabel } from '../lib/family'
 
 interface PersonDrawerProps {
   data: FamilyData
@@ -9,6 +9,7 @@ interface PersonDrawerProps {
   creating: boolean
   editMode: boolean
   onClose: () => void
+  onOpenPerson: (id: string) => void
   onOpenImage: (src: string, caption: string) => void
   onSavePerson: (person: Person) => void
   onDeletePerson: (id: string) => void
@@ -21,6 +22,7 @@ export function PersonDrawer({
   creating,
   editMode,
   onClose,
+  onOpenPerson,
   onOpenImage,
   onSavePerson,
   onDeletePerson,
@@ -38,6 +40,14 @@ export function PersonDrawer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [creating, personId])
 
+  useEffect(() => {
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = previous
+    }
+  }, [])
+
   if (!draft) return null
 
   const update = (patch: Partial<Person>) => setDraft({ ...draft, ...patch })
@@ -50,7 +60,7 @@ export function PersonDrawer({
           <h2 id="person-title">{draft.displayName || 'אדם חדש'}</h2>
           {statusLabel(draft) && <span className={`status-pill status-${draft.status}`}>{statusLabel(draft)}</span>}
         </div>
-        <button type="button" className="ghost-btn" onClick={onClose}>
+        <button type="button" className="ghost-btn drawer-close" onClick={onClose}>
           סגירה
         </button>
       </div>
@@ -155,15 +165,36 @@ export function PersonDrawer({
           {draft.gravestoneInscription && (
             <blockquote className="inscription">{draft.gravestoneInscription}</blockquote>
           )}
-          {draft.parentIds.length > 0 && (
-            <p><strong>הורים:</strong> {draft.parentIds.map((id) => byId[id]?.shortName || id).join(', ')}</p>
-          )}
-          {draft.stepParentIds.length > 0 && (
-            <p><strong>הורים חורגים:</strong> {draft.stepParentIds.map((id) => byId[id]?.shortName || id).join(', ')}</p>
-          )}
-          {draft.spouseIds.length > 0 && (
-            <p><strong>בני זוג:</strong> {draft.spouseIds.map((id) => byId[id]?.shortName || id).join(', ')}</p>
-          )}
+          <RelationLinks
+            label="הורים"
+            ids={draft.parentIds}
+            byId={byId}
+            onOpenPerson={onOpenPerson}
+          />
+          <RelationLinks
+            label="הורים חורגים"
+            ids={draft.stepParentIds}
+            byId={byId}
+            onOpenPerson={onOpenPerson}
+          />
+          <RelationLinks
+            label="בני זוג"
+            ids={draft.spouseIds}
+            byId={byId}
+            onOpenPerson={onOpenPerson}
+          />
+          <RelationLinks
+            label="אחים ואחיות"
+            ids={siblingsOf(data.people, draft).map((person) => person.id)}
+            byId={byId}
+            onOpenPerson={onOpenPerson}
+          />
+          <RelationLinks
+            label="ילדים"
+            ids={childrenOf(data.people, draft.id).map((person) => person.id)}
+            byId={byId}
+            onOpenPerson={onOpenPerson}
+          />
           {draft.images.length > 0 && (
             <div className="drawer-images">
               {draft.images.map((image) => (
@@ -212,5 +243,31 @@ export function PersonDrawer({
         </div>
       )}
     </aside>
+  )
+}
+
+function RelationLinks({
+  label,
+  ids,
+  byId,
+  onOpenPerson,
+}: {
+  label: string
+  ids: string[]
+  byId: Record<string, Person>
+  onOpenPerson: (id: string) => void
+}) {
+  if (ids.length === 0) return null
+  return (
+    <div className="drawer-relations">
+      <strong>{label}:</strong>
+      <div>
+        {ids.map((id) => (
+          <button key={id} type="button" className="relation-chip-btn" onClick={() => onOpenPerson(id)}>
+            {byId[id]?.shortName || id}
+          </button>
+        ))}
+      </div>
+    </div>
   )
 }

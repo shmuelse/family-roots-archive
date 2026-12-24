@@ -48,11 +48,11 @@ export function EditModal({ busy, error, onClose, onSubmit }: EditModalProps) {
         <div className="instructions">
           <h3>הנחיות לשמואל</h3>
           <ol>
-            <li>ב־GitHub: Settings → Developer settings → Personal access tokens → Fine-grained tokens.</li>
-            <li>צרו אסימון חדש שמוגבל רק למאגר <code>shmuelse/family-roots-archive</code>.</li>
-            <li>תנו הרשאות Repository: Contents — Read and write, ו־Metadata — Read.</li>
+            <li>ב־GitHub היכנסו אל <bdi dir="ltr">Settings → Developer settings → Personal access tokens → Fine-grained tokens</bdi>.</li>
+            <li>צרו אסימון חדש שמוגבל רק למאגר <code dir="ltr">shmuelse/family-roots-archive</code>.</li>
+            <li>תנו הרשאות <bdi dir="ltr">Contents: Read and write</bdi> ו־<bdi dir="ltr">Metadata: Read</bdi>.</li>
             <li>הדביקו את האסימון כאן. הוא נשמר רק בדפדפן, ואינו נשלח לשום מקום מלבד GitHub.</li>
-            <li>כדי לתת גישת עריכה לבן משפחה: במאגר, Settings → Collaborators, הזמינו את המשתמש, ולאחר שיאשר — גם הוא יוכל ליצור אסימון משלו.</li>
+            <li>כדי לתת גישת עריכה לבן משפחה: במאגר, <bdi dir="ltr">Settings → Collaborators</bdi>, הזמינו את המשתמש, ולאחר שיאשר — גם הוא יוכל ליצור אסימון משלו.</li>
           </ol>
         </div>
       </div>
