@@ -32,6 +32,7 @@ export default function App() {
     credit?: string
     transcription?: string
     pencilNote?: string
+    description?: string
   } | null>(null)
   const [editOpen, setEditOpen] = useState(false)
   const [editMode, setEditMode] = useState(false)
@@ -308,6 +309,7 @@ export default function App() {
           credit={lightbox.credit}
           transcription={lightbox.transcription}
           pencilNote={lightbox.pencilNote}
+          description={lightbox.description}
           onClose={() => setLightbox(null)}
         />
       )}

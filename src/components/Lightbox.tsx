@@ -8,10 +8,11 @@ interface LightboxProps {
   credit?: string
   transcription?: string
   pencilNote?: string
+  description?: string
   onClose: () => void
 }
 
-export function Lightbox({ src, caption, credit, transcription, pencilNote, onClose }: LightboxProps) {
+export function Lightbox({ src, caption, credit, transcription, pencilNote, description, onClose }: LightboxProps) {
   const resolvedCredit = credit || (
     src.includes('tidhar') || src.includes('tzvi-meir-portrait-nli') ? NLI_TIDHAR_CREDIT : ''
   )
@@ -33,6 +34,7 @@ export function Lightbox({ src, caption, credit, transcription, pencilNote, onCl
         )}
         <figcaption>
           <span><BidiText text={caption} /></span>
+          {description && <span className="image-transcription"><BidiText text={description} /></span>}
           {transcription && <span className="image-transcription"><BidiText text={transcription} /></span>}
           {pencilNote && <span className="image-pencil-note">הערת עיפרון: {pencilNote}</span>}
           {resolvedCredit && <span className="image-credit">{resolvedCredit}</span>}
