@@ -17,6 +17,7 @@ interface PersonDrawerProps {
     credit?: string
     transcription?: string
     pencilNote?: string
+    description?: string
   }) => void
   onSavePerson: (person: Person) => void
   onDeletePerson: (id: string) => void
@@ -174,6 +175,7 @@ export function PersonDrawer({
                   >
                     <img src={assetUrl(image.src)} alt={image.caption} />
                     <span><BidiText text={image.caption} /></span>
+                    {image.description && <span className="image-transcription"><BidiText text={image.description} /></span>}
                     {image.src.includes('duma-') && <span className="image-pencil-note">לחצו על הסריקה כדי להגדיל ולקרוא את השורות ברוסית</span>}
                     {image.src.includes('palestine-gazette') && <span className="image-pencil-note">לחצו על הסריקה כדי להגדיל ולקרוא את שורת שינוי השם</span>}
                     {isDocumentScanSrc(image.src) && !image.src.includes('duma-') && !image.src.includes('palestine-gazette') && (

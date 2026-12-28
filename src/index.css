@@ -454,6 +454,8 @@ img { max-width: 100%; display: block; }
 .scan-title { display: block; margin-bottom: 4px; }
 .scan-date { display: inline-block; margin-bottom: 8px; color: var(--muted); font-size: 0.86rem; }
 .duma-card .archive-images { grid-template-columns: 1fr; }
+.wedding-images { grid-template-columns: 1fr; }
+.wedding-images .image-transcription { white-space: pre-line; }
 .grave-card .grave-photo {
   display: grid;
   gap: 6px;

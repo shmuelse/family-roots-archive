@@ -12,6 +12,7 @@ interface Props {
     credit?: string
     transcription?: string
     pencilNote?: string
+    description?: string
   }) => void
 }
 
@@ -22,7 +23,7 @@ export function ArchiveSection({ data, onOpenPerson, onOpenImage }: Props) {
     <section className="content-section">
       <div className="section-intro">
         <h2>ארכיון, מסמכים ומצבות</h2>
-        <p><BidiText text="מצבות מאומתות, ובהן מצבות ענף לנינגרד של שלמה זלמן פרוסטקוב ושל זלדה וסימה פרוסטקובה, תיק ארכיון דוד תדהר בספרייה הלאומית, תצלום מנחם מענדל לייב סופר פרוסטקוב, שינוי השם בעתון הרשמי משנת 1936, תמונות חתונת ריבקין בכפר חב״ד, רשימות הבוחרים לדומה מקלימוביץ׳ ומחוטימסק, רשימות הרביזיה של שומיאץ׳ מ־1851 ומ־1858, רישום הנישואין מקלימוביץ׳ משנת 1893, תיק החיפוש 96403 בארכיון הציוני המרכזי, רשימות הפינוי של יד ושם לאוסה מ־1942, ודיווח עיתונאי משנת 1938. הענפים המתועדים כאן כוללים את בן-אריה / פרוסטקוב, שפירא, שלוסברג, סולובייצ׳יק, סגלוביץ וברמן." /></p>
+        <p><BidiText text="מצבות מאומתות, ובהן מצבות ענף לנינגרד של שלמה זלמן פרוסטקוב ושל זלדה וסימה פרוסטקובה, תיק ארכיון דוד תדהר בספרייה הלאומית, תצלום מנחם מענדל לייב סופר פרוסטקוב, שינוי השם בעתון הרשמי משנת 1936, תמונות החתונה בכפר חב״ד, ובהן התמונה הצבעונית מחתונת מרדכי (מוטקה) ציבין, רשימות הבוחרים לדומה מקלימוביץ׳ ומחוטימסק, רשימות הרביזיה של שומיאץ׳ מ־1851 ומ־1858, רישום הנישואין מקלימוביץ׳ משנת 1893, תיק החיפוש 96403 בארכיון הציוני המרכזי, רשימות הפינוי של יד ושם לאוסה מ־1942, ודיווח עיתונאי משנת 1938. הענפים המתועדים כאן כוללים את בן-אריה / פרוסטקוב, שפירא, שלוסברג, סולובייצ׳יק, סגלוביץ וברמן." /></p>
       </div>
 
       <h3>מצבות</h3>
@@ -194,7 +195,7 @@ export function ArchiveSection({ data, onOpenPerson, onOpenImage }: Props) {
           {data.archive.rivkinWedding.credit && (
             <p className="image-credit">{data.archive.rivkinWedding.credit}</p>
           )}
-          <div className="archive-images">
+          <div className="archive-images wedding-images">
             {data.archive.rivkinWedding.images.map((image) => (
               <button
                 key={image.src}
@@ -204,8 +205,11 @@ export function ArchiveSection({ data, onOpenPerson, onOpenImage }: Props) {
                   credit: imageCredit(image) || data.archive.rivkinWedding?.credit,
                 })}
               >
+                {image.title && <strong className="scan-title"><BidiText text={image.title} /></strong>}
+                {image.date && <span className="scan-date"><BidiText text={image.date} /></span>}
                 <img src={assetUrl(image.src)} alt={image.caption} />
                 <span><BidiText text={image.caption} /></span>
+                {image.description && <span className="image-transcription"><BidiText text={image.description} /></span>}
                 <span className="image-credit">{imageCredit(image) || data.archive.rivkinWedding?.credit}</span>
               </button>
             ))}
