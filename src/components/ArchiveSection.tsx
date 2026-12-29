@@ -23,7 +23,7 @@ export function ArchiveSection({ data, onOpenPerson, onOpenImage }: Props) {
     <section className="content-section">
       <div className="section-intro">
         <h2>ארכיון, מסמכים ומצבות</h2>
-        <p><BidiText text="מצבות מאומתות, ובהן מצבת חיה שרה אזימוב בת ר׳ צבי בבית העלמין היהודי בקלימוביץ׳ (מצבה מס׳ 134), מצבות ענף לנינגרד של שלמה זלמן פרוסטקוב ושל זלדה וסימה פרוסטקובה, תיק ארכיון דוד תדהר בספרייה הלאומית, תצלום מנחם מענדל לייב סופר פרוסטקוב, שינוי השם בעתון הרשמי משנת 1936, תמונות החתונה בכפר חב״ד, ובהן התמונה הצבעונית מחתונת מרדכי (מוטקה) ציבין והתמונה בשחור־לבן עם ר' שלמה מנחם מענדל אזימוב ושיינא ריבקין לבית אזימוב, רשימות הבוחרים לדומה מקלימוביץ׳ ומחוטימסק, רשימות הרביזיה של שומיאץ׳ מ־1851 ומ־1858, רישום הנישואין מקלימוביץ׳ משנת 1893, תיק החיפוש 96403 בארכיון הציוני המרכזי, רשימות הפינוי של יד ושם לאוסה מ־1942, ודיווח עיתונאי משנת 1938. הענפים המתועדים כאן כוללים את בן-אריה / פרוסטקוב, שפירא, שלוסברג, סולובייצ׳יק, סגלוביץ וברמן." /></p>
+        <p><BidiText text="מצבות מאומתות, ובהן מצבת חיה שרה אזימוב בת ר׳ צבי בבית העלמין היהודי בקלימוביץ׳ (מצבה מס׳ 134) והמצבה הכפולה של משה ניסן ב״ר זלמן אזימוב ושל ר׳ צבי הירש ב״ר משה (מצבה מס׳ 244), מצבות ענף לנינגרד של שלמה זלמן פרוסטקוב ושל זלדה וסימה פרוסטקובה, תיק ארכיון דוד תדהר בספרייה הלאומית, תצלום מנחם מענדל לייב סופר פרוסטקוב, שינוי השם בעתון הרשמי משנת 1936, תמונות החתונה בכפר חב״ד, ובהן התמונה הצבעונית מחתונת מרדכי (מוטקה) ציבין והתמונה בשחור־לבן עם ר' שלמה מנחם מענדל אזימוב ושיינא ריבקין לבית אזימוב, רשימות הבוחרים לדומה מקלימוביץ׳ ומחוטימסק, רשימות הרביזיה של שומיאץ׳ מ־1851 ומ־1858, רישום הנישואין מקלימוביץ׳ משנת 1893, תיק החיפוש 96403 בארכיון הציוני המרכזי, רשימות הפינוי של יד ושם לאוסה מ־1942, ודיווח עיתונאי משנת 1938. הענפים המתועדים כאן כוללים את בן-אריה / פרוסטקוב, שפירא, שלוסברג, סולובייצ׳יק, סגלוביץ, ברמן ואזימוב." /></p>
       </div>
 
       <h3>מצבות</h3>
@@ -35,27 +35,33 @@ export function ArchiveSection({ data, onOpenPerson, onOpenImage }: Props) {
             <p><BidiText text={grave.details} /></p>
             <p><BidiText text={grave.death} /></p>
             {grave.inscription && <blockquote className="inscription" dir="auto"><BidiText text={grave.inscription} /></blockquote>}
-            {grave.image && (
+            {(grave.images && grave.images.length > 0 ? grave.images : grave.image ? [grave.image] : []).map((image) => (
               <button
+                key={image.src}
                 type="button"
                 className="grave-photo"
                 onClick={() => onOpenImage({
-                  ...grave.image!,
-                  credit: imageCredit(grave.image!) || grave.image!.credit,
+                  ...image,
+                  credit: imageCredit(image) || image.credit,
                 })}
               >
-                <img src={assetUrl(grave.image.src)} alt={grave.image.caption} />
-                <span><BidiText text={grave.image.caption} /></span>
-                <span className="image-credit">{imageCredit(grave.image) || grave.image.credit}</span>
+                <img src={assetUrl(image.src)} alt={image.caption} />
+                <span><BidiText text={image.caption} /></span>
+                <span className="image-credit">{imageCredit(image) || image.credit}</span>
               </button>
-            )}
+            ))}
             <div className="card-actions">
               <button type="button" className="linkish" onClick={() => onOpenPerson(grave.personId)}>
                 כרטיס בעץ
               </button>
-              {grave.url && (
-                <a href={grave.url} target="_blank" rel="noreferrer">{grave.urlLabel || 'Gravez'}</a>
-              )}
+              {(grave.links && grave.links.length > 0
+                ? grave.links
+                : grave.url
+                  ? [{ label: grave.urlLabel || 'Gravez', url: grave.url }]
+                  : []
+              ).map((link) => (
+                <a key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.label}</a>
+              ))}
             </div>
           </article>
         ))}
