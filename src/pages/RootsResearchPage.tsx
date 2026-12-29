@@ -26,12 +26,12 @@ const GRAVE_PHOTOS = [
   {
     src: 'images/chaya_sara_azimov_klimovichi_gravestone.jpg',
     caption: 'מצבה #134 — חיה שרה בת ר׳ צבי',
-    credit: 'סקר בית העלמין בקלימוביץ׳ 2021, מצבה 134; זיהוי ופענוח: שמואל סגל',
+    credit: 'סקר בית העלמין בקלימוביץ׳ 2021, מצבה 134',
   },
   {
     src: 'images/moshe_nissan_azimov_klimovichi_gravestone.jpg',
     caption: 'מצבה #244 — משה ניסן ב״ר זלמן',
-    credit: 'סקר בית העלמין בקלימוביץ׳ 2021, מצבה 244; זיהוי ופענוח: שמואל סגל',
+    credit: 'סקר בית העלמין בקלימוביץ׳ 2021, מצבה 244',
   },
   {
     src: 'images/sima_rachel_prostakov_klimovichi_gravestone.jpg',
