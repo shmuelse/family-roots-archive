@@ -19,11 +19,13 @@ import { ResearchSection } from './components/ResearchSection'
 import { EditModal } from './components/EditModal'
 import { Lightbox } from './components/Lightbox'
 import { InstallBanner } from './components/InstallBanner'
+import { RootsResearchPage } from './pages/RootsResearchPage'
+import { ROOTS_RESEARCH_TITLE, readSectionFromLocation, writeSectionHash } from './lib/routing'
 
 export default function App() {
   const [data, setData] = useState<FamilyData | null>(null)
   const [loadError, setLoadError] = useState('')
-  const [section, setSection] = useState<SectionId>('tree')
+  const [section, setSection] = useState<SectionId>(() => readSectionFromLocation())
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [creating, setCreating] = useState(false)
   const [lightbox, setLightbox] = useState<{
@@ -53,10 +55,34 @@ export default function App() {
       })
       .then((payload) => {
         setData(payload)
-        document.title = payload.meta.title
+        document.title = readSectionFromLocation() === 'roots-research'
+          ? ROOTS_RESEARCH_TITLE
+          : payload.meta.title
       })
       .catch((error: Error) => setLoadError(error.message))
   }, [])
+
+  useEffect(() => {
+    const syncFromHash = () => {
+      const next = readSectionFromLocation()
+      setSection(next)
+      if (data) {
+        document.title = next === 'roots-research' ? ROOTS_RESEARCH_TITLE : data.meta.title
+      }
+    }
+    window.addEventListener('hashchange', syncFromHash)
+    syncFromHash()
+    return () => window.removeEventListener('hashchange', syncFromHash)
+  }, [data])
+
+  const goToSection = (next: SectionId) => {
+    setSection(next)
+    writeSectionHash(next)
+    window.scrollTo({ top: 0, behavior: 'auto' })
+    if (data) {
+      document.title = next === 'roots-research' ? ROOTS_RESEARCH_TITLE : data.meta.title
+    }
+  }
 
   useEffect(() => {
     const stored = readStoredToken()
@@ -179,7 +205,7 @@ export default function App() {
       <InstallBanner />
       <Header
         section={section}
-        onSection={setSection}
+        onSection={goToSection}
         editMode={editMode}
         editorName={editorName}
         onEditClick={() => setEditOpen(true)}
@@ -234,7 +260,7 @@ export default function App() {
           <YadVashemSection
             data={data}
             onOpenPerson={(id) => {
-              setSection('tree')
+              goToSection('tree')
               openPerson(id)
             }}
             onOpenImage={(image) => setLightbox(image)}
@@ -244,13 +270,18 @@ export default function App() {
           <ArchiveSection
             data={data}
             onOpenPerson={(id) => {
-              setSection('tree')
+              goToSection('tree')
               openPerson(id)
             }}
             onOpenImage={(image) => setLightbox(image)}
           />
         )}
-        {section === 'research' && <ResearchSection data={data} />}
+        {section === 'research' && (
+          <ResearchSection data={data} onOpenRootsResearch={() => goToSection('roots-research')} />
+        )}
+        {section === 'roots-research' && (
+          <RootsResearchPage onBackToTree={() => goToSection('tree')} />
+        )}
       </main>
 
       <footer className="site-footer">

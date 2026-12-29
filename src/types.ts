@@ -205,7 +205,7 @@ export interface FamilyData {
   researchLeads: ResearchLead[]
 }
 
-export type SectionId = 'tree' | 'testimony' | 'archive' | 'research'
+export type SectionId = 'tree' | 'testimony' | 'archive' | 'research' | 'roots-research'
 
 export interface LayoutNode {
   id: string

@@ -5,6 +5,7 @@ const TABS: { id: SectionId; label: string }[] = [
   { id: 'testimony', label: 'דפי העד של סבתא דובה' },
   { id: 'archive', label: 'ארכיון, מסמכים ומצבות' },
   { id: 'research', label: 'קצוות חוט ומחקר פתוח' },
+  { id: 'roots-research', label: 'מחקר השורשים' },
 ]
 
 interface HeaderProps {
