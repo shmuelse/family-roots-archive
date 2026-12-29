@@ -100,7 +100,9 @@ export interface GraveRecord {
   inscription?: string
   url?: string
   urlLabel?: string
+  links?: SourceLink[]
   image?: PersonImage
+  images?: PersonImage[]
 }
 
 export interface ArchiveCollection {
