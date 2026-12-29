@@ -85,6 +85,39 @@ export function assignGenerations(people: Person[], rootId: string): Record<stri
   return generation
 }
 
+export function peopleReachableFromRoot(people: Person[], rootId: string): Person[] {
+  const byId = Object.fromEntries(people.map((person) => [person.id, person]))
+  const seen = new Set<string>()
+  const queue: string[] = []
+
+  if (byId[rootId]) {
+    seen.add(rootId)
+    queue.push(rootId)
+  }
+
+  const childrenOf = (id: string) =>
+    people.filter((person) => person.parentIds.includes(id) || person.stepParentIds.includes(id))
+
+  while (queue.length) {
+    const id = queue.shift() as string
+    const person = byId[id]
+    if (!person) continue
+    for (const relatedId of [
+      ...person.parentIds,
+      ...person.stepParentIds,
+      ...person.spouseIds,
+      ...childrenOf(id).map((child) => child.id),
+    ]) {
+      if (byId[relatedId] && !seen.has(relatedId)) {
+        seen.add(relatedId)
+        queue.push(relatedId)
+      }
+    }
+  }
+
+  return people.filter((person) => seen.has(person.id))
+}
+
 function orderGeneration(ids: string[], byId: Record<string, Person>): string[] {
   const remaining = new Set(ids)
   const ordered: string[] = []
@@ -95,6 +128,7 @@ function orderGeneration(ids: string[], byId: Record<string, Person>): string[] 
     soloveitchik: 3,
     sagalovich: 4,
     berman: 5,
+    azimov: 6,
   }
 
   const score = (id: string) => {
