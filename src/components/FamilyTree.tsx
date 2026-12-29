@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Branch, Person } from '../types'
-import { generationLabel, layoutTree, NODE_H, NODE_W } from '../lib/layout'
+import { generationLabel, layoutTree, NODE_H, NODE_W, peopleReachableFromRoot } from '../lib/layout'
 import { assetUrl } from '../lib/assets'
 import {
   dobaStepSideCount,
@@ -50,10 +50,20 @@ export function FamilyTree({
     () => visibleTreePeople(people, showDobaStepSide),
     [people, showDobaStepSide],
   )
+  const canvasPeople = useMemo(
+    () => peopleReachableFromRoot(treePeople, rootId),
+    [treePeople, rootId],
+  )
   const visibleBranches = useMemo(
     () => branches.filter((branch) => treePeople.some((person) => person.branch === branch.id)),
     [branches, treePeople],
   )
+  const canvasBranches = useMemo(
+    () => branches.filter((branch) => canvasPeople.some((person) => person.branch === branch.id)),
+    [branches, canvasPeople],
+  )
+  const toolbarBranches = view === 'canvas' ? canvasBranches : visibleBranches
+  const countedPeople = view === 'canvas' ? canvasPeople : treePeople
 
   const matches = query.trim()
     ? people.filter((person) => personSearchText(person).includes(query.trim()))
@@ -64,10 +74,10 @@ export function FamilyTree({
   )
 
   useEffect(() => {
-    if (branchFilter !== 'all' && !visibleBranches.some((branch) => branch.id === branchFilter)) {
+    if (branchFilter !== 'all' && !toolbarBranches.some((branch) => branch.id === branchFilter)) {
       setBranchFilter('all')
     }
-  }, [branchFilter, visibleBranches])
+  }, [branchFilter, toolbarBranches])
 
   return (
     <section className="tree-section">
@@ -110,7 +120,7 @@ export function FamilyTree({
           >
             הכל
           </button>
-          {visibleBranches.map((branch) => (
+          {toolbarBranches.map((branch) => (
             <button
               key={branch.id}
               type="button"
@@ -124,7 +134,7 @@ export function FamilyTree({
         </div>
 
         <div className="legend">
-          {visibleBranches.map((branch) => (
+          {toolbarBranches.map((branch) => (
             <span key={branch.id} className="legend-item">
               <i style={{ background: branch.color }} />
               {branch.label}
@@ -157,8 +167,8 @@ export function FamilyTree({
 
       <p className="tree-people-count">
         {showDobaStepSide || hiddenCount === 0
-          ? `${treePeople.length} כרטיסים בעץ`
-          : `${treePeople.length} כרטיסים בעץ · ${hiddenCount} מהצד החורג של סבתא דובה מוסתרים`}
+          ? `${countedPeople.length} כרטיסים בעץ`
+          : `${countedPeople.length} כרטיסים בעץ · ${hiddenCount} מהצד החורג של סבתא דובה מוסתרים`}
       </p>
 
       {creditedPortraits.length > 0 && (
@@ -188,8 +198,8 @@ export function FamilyTree({
         />
       ) : (
         <GraphicalTree
-          people={treePeople}
-          branches={visibleBranches}
+          people={canvasPeople}
+          branches={canvasBranches}
           rootId={rootId}
           editMode={editMode}
           branchFilter={branchFilter}
