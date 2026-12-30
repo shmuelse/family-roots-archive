@@ -415,6 +415,7 @@ img { max-width: 100%; display: block; }
 .drawer-images img[src*="marriage"],
 .drawer-images img[src*="cza_"],
 .drawer-images img[src*="klimovichi_duma"],
+.drawer-images img[src*="klimovichi_booklet"],
 .drawer-images img[src*="evacuation"],
 .archive-images.document-scans img {
   max-height: none;
@@ -432,6 +433,7 @@ img { max-width: 100%; display: block; }
 .lightbox img[src*="marriage"],
 .lightbox img[src*="cza_"],
 .lightbox img[src*="klimovichi_duma"],
+.lightbox img[src*="klimovichi_booklet"],
 .lightbox img[src*="evacuation"] {
   max-height: none;
   width: 100%;
@@ -446,6 +448,7 @@ img { max-width: 100%; display: block; }
   .lightbox img[src*="marriage"],
   .lightbox img[src*="cza_"],
   .lightbox img[src*="klimovichi_duma"],
+  .lightbox img[src*="klimovichi_booklet"],
   .lightbox img[src*="evacuation"] {
     width: 760px;
     max-width: none;
@@ -542,6 +545,7 @@ th { background: #f6efe3; font-weight: 600; }
 .lightbox:has(img[src*="marriage"]) figure,
 .lightbox:has(img[src*="cza_"]) figure,
 .lightbox:has(img[src*="klimovichi_duma"]) figure,
+.lightbox:has(img[src*="klimovichi_booklet"]) figure,
 .lightbox:has(img[src*="evacuation"]) figure {
   width: min(1180px, 100%);
   max-height: min(94vh, 1100px);
@@ -553,6 +557,7 @@ th { background: #f6efe3; font-weight: 600; }
 .lightbox:has(img[src*="marriage"]) .lightbox-scan,
 .lightbox:has(img[src*="cza_"]) .lightbox-scan,
 .lightbox:has(img[src*="klimovichi_duma"]) .lightbox-scan,
+.lightbox:has(img[src*="klimovichi_booklet"]) .lightbox-scan,
 .lightbox:has(img[src*="evacuation"]) .lightbox-scan {
   direction: ltr;
 }
@@ -825,6 +830,7 @@ th { background: #f6efe3; font-weight: 600; }
 .roots-table th { background: #f6efe3; }
 .roots-table tr.verified { background: #f4f7f2; }
 .roots-table tr.rejected { background: #fbf6f3; }
+.roots-table tr.disputed { background: #f8f3e6; }
 .status-chip {
   display: inline-block;
   border-radius: 999px;
@@ -834,9 +840,11 @@ th { background: #f6efe3; font-weight: 600; }
 }
 .status-chip.verified { background: #e4eedd; color: #2f5430; }
 .status-chip.rejected { background: #f8ece9; color: var(--danger); }
+.status-chip.disputed { background: #f3ead0; color: #6a5420; }
 .fact-cards, .archive-cards { display: none; gap: 12px; }
 .fact-card.verified { border-color: #c9d8c0; }
 .fact-card.rejected { border-color: #e4c4be; }
+.fact-card.disputed { border-color: #e0d0a4; }
 .lead-stack { display: grid; gap: 12px; }
 .open-lead-card { border-style: dashed; }
 .checked-lead-card { border-color: #e4c4be; background: #fbf6f3; }

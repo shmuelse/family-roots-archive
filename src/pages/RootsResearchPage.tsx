@@ -24,6 +24,12 @@ import { assetUrl } from '../lib/assets'
 type DiagramTab = 'map' | 'prostak' | 'azimov'
 type FactFilter = 'all' | FactStatus
 
+function factStatusLabel(status: FactStatus): string {
+  if (status === 'verified') return 'מאומת'
+  if (status === 'disputed') return 'מחלוקת פתוחה'
+  return 'נשלל / לא אמין'
+}
+
 const GRAVE_PHOTOS = [
   {
     src: 'images/chaya_sara_azimov_klimovichi_gravestone.jpg',
@@ -32,8 +38,13 @@ const GRAVE_PHOTOS = [
   },
   {
     src: 'images/moshe_nissan_azimov_klimovichi_gravestone.jpg',
-    caption: 'מצבה #244 — משה ניסן ב״ר זלמן',
+    caption: 'מצבה #244 — משה ניסן ב״ר זלמן ור׳ צבי הירש ב״ר משה',
     credit: 'סקר בית העלמין בקלימוביץ׳ 2021, מצבה 244',
+  },
+  {
+    src: 'images/yehoshua_zelig_rivkin_klimovichi_gravestone.jpg',
+    caption: 'מצבה #325 — ר׳ יהושע זעליג ב״ר שמעון הכהן ריבקין',
+    credit: 'סקר בית העלמין בקלימוביץ׳ 2021, מצבה 325',
   },
   {
     src: 'images/sima_rachel_prostakov_klimovichi_gravestone.jpg',
@@ -83,11 +94,11 @@ export function RootsResearchPage({ onBackToTree }: RootsResearchPageProps) {
       </div>
 
       <section id="snapshot" className="roots-section">
-        <h3>תמונת מצב והתפנית במחקר (28–29 בדצמבר 2026)</h3>
+        <h3>תמונת מצב והתפנית במחקר (28–30 בדצמבר 2026)</h3>
         <aside className="roots-callout">
           <p className="diagram-kicker">תפנית מאומתת בעדות ובמצבות</p>
           <p>
-            <BidiText text="הקלטת פריידא לוין (״פרוסטקוב זה מצד אמא שלי ולא מצד אבא שלי״) מיקמה את הקשר לפרוסטקוב בצד אמה (משה ניסן וחיה שרה אזימוב) ולא בצד ריבקין. במקביל, מצבות קלימוביץ׳ (#134 ו־#244) שללו את הייחוס לברוך צדוק פבזנר וחשפו את אביה של חיה שרה: ר׳ צבי." />
+            <BidiText text="הקלטת פריידא לוין (״פרוסטקוב זה מצד אמא שלי ולא מצד אבא שלי״) מיקמה את הקשר לפרוסטקוב בצד אמה (משה ניסן וחיה שרה אזימוב) ולא בצד ריבקין של חוטימסק. מצבה #134 רושמת את חיה שרה כבת ר׳ צבי. התשורה ״מיר זיינען פון קלימוביץ׳״ אומרת שהיא בת ברוך צדוק פבזנר. השערת העבודה, שאינה מוכחת: ברוך צדוק היה אב חורג, ור׳ צבי היה בעלה הראשון של רישא. מצבה #244 היא מצבת אב ובן משותפת של משה ניסן ור׳ צבי הירש אזימוב." />
           </p>
         </aside>
         <div className="stat-grid">
@@ -117,6 +128,12 @@ export function RootsResearchPage({ onBackToTree }: RootsResearchPageProps) {
         <aside className="roots-callout">
           <p className="diagram-kicker">{CEMETERY_SURVEY.title}</p>
           <p><BidiText text={CEMETERY_SURVEY.body} /></p>
+        </aside>
+        <aside className="roots-callout">
+          <p className="diagram-kicker">מצבה 325 — שם המשפחה אומת</p>
+          <p>
+            <BidiText text="מצבה 325 היא ר׳ יהושע זעליג הכהן ריבקין, בן ר׳ שמעון וגנעשא (איידלה), בעל שיינא באשא בת ר׳ מרדכי ומאשא מאלה פבזנר (תשורה עמ׳ 32–33). מאשא מאלה היא אחותה או אחותה־למחצה של חיה שרה לפי התשורה, ומכאן מסורת הקשר לבית ריבקין: ענף ריבקין זה יורד מאחותה של חיה שרה. הכרטיסים נוספו כענף צדדי." />
+          </p>
         </aside>
         <h4>קצוות חוט שנבדקו ולא אומתו</h4>
         <p className="section-lead">
@@ -181,11 +198,12 @@ export function RootsResearchPage({ onBackToTree }: RootsResearchPageProps) {
       </section>
 
       <section id="facts" className="roots-section">
-        <h3>עובדות מאומתות מול טענות שנשללו</h3>
+        <h3>עובדות מאומתות, מחלוקות וטענות שנשללו</h3>
         <div className="filters" role="group" aria-label="סינון עובדות">
           {([
             ['all', 'הכול'],
             ['verified', 'מאומת'],
+            ['disputed', 'מחלוקת פתוחה'],
             ['rejected', 'נשלל ולא אמין'],
           ] as const).map(([id, label]) => (
             <button
@@ -212,7 +230,7 @@ export function RootsResearchPage({ onBackToTree }: RootsResearchPageProps) {
                 <tr key={fact.id} className={fact.status}>
                   <td>
                     <span className={`status-chip ${fact.status}`}>
-                      {fact.status === 'verified' ? 'מאומת' : 'נשלל / לא אמין'}
+                      {factStatusLabel(fact.status)}
                     </span>
                   </td>
                   <td><BidiText text={fact.title} /></td>
@@ -226,7 +244,7 @@ export function RootsResearchPage({ onBackToTree }: RootsResearchPageProps) {
           {visibleFacts.map((fact) => (
             <article key={fact.id} className={`info-card fact-card ${fact.status}`}>
               <span className={`status-chip ${fact.status}`}>
-                {fact.status === 'verified' ? 'מאומת' : 'נשלל / לא אמין'}
+                {factStatusLabel(fact.status)}
               </span>
               <h4><BidiText text={fact.title} /></h4>
               <p><BidiText text={fact.detail} /></p>

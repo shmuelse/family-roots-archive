@@ -50,6 +50,7 @@ export function isDocumentScanSrc(src?: string): boolean {
     src.includes('marriage') ||
     src.includes('cza_') ||
     src.includes('klimovichi_duma') ||
+    src.includes('klimovichi_booklet') ||
     src.includes('evacuation')
   )
 }

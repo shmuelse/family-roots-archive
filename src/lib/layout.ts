@@ -129,6 +129,7 @@ function orderGeneration(ids: string[], byId: Record<string, Person>): string[] 
     sagalovich: 4,
     berman: 5,
     azimov: 6,
+    pevzner: 7,
   }
 
   const score = (id: string) => {
