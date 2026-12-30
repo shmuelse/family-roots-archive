@@ -69,18 +69,21 @@ export function ConnectionMapDiagram() {
           </article>
 
           <article className="diagram-path">
-            <p className="diagram-kicker">ר׳ צבי והשערה 2</p>
-            <DiagramNode title="ר׳ צבי" meta="זהות לא ידועה" tone="unknown" />
-            <DiagramLink kind="verified" label="מאומת — אבי חיה שרה" />
+            <p className="diagram-kicker">ר׳ צבי, רישא ומחלוקת פבזנר</p>
+            <DiagramNode title="ר׳ צבי" meta="אבי חיה שרה לפי מצבה #134 · זהות פתוחה" tone="unknown" />
+            <DiagramLink kind="verified" label="מאומת במצבה — אבי חיה שרה" />
+            <DiagramNode title="רישא מקלימוביץ׳" meta="אם חיה שרה לפי התשורה עמ׳ 17" />
+            <DiagramLink kind="hypothesis" label="השערה — בעלה הראשון של רישא? חוטימסק / קזחקוב?" />
+            <DiagramNode
+              title="ר׳ ברוך צדוק פבזנר"
+              meta="אב לפי התשורה · אב חורג לפי השערה · שנוי במחלוקת"
+              tone="unknown"
+            />
+            <DiagramLink kind="verified" label="חיה שרה אשת משה ניסן אזימוב" />
             <DiagramNode
               title="משה ניסן וחיה שרה אזימוב"
               meta="קלימוביץ׳ · מצבות #244 ו־#134"
               tone="anchor"
-            />
-            <DiagramLink kind="hypothesis" label="השערה 2 — קשר דרך ר׳ צבי?" />
-            <DiagramNode
-              title="לייב וסימא רחל פרוסטקוב"
-              meta="קלימוביץ׳ · נישואין 1893 · מצבה #152a"
             />
           </article>
 
@@ -202,21 +205,28 @@ export function AzimovBranchDiagram() {
               />
               <DiagramNode
                 title="חיה שרה בת ר׳ צבי"
-                meta="נפ׳ ט״ו אדר ב׳ תרפ״ט 27.3.1929 · מצבה #134"
+                meta="נפ׳ ט״ו אדר ב׳ תרפ״ט 27.3.1929 · מצבה #134 · אם לפי התשורה: רישא"
                 tone="anchor"
               />
             </div>
           </li>
           <li>
-            <DiagramLink kind="verified" label="ילדי משה ניסן וחיה שרה — לפי המסורת והתמונות" />
+            <DiagramLink kind="verified" label="ילדי משה ניסן וחיה שרה — לפי המסורת, התמונות והתשורה" />
             <div className="branch-split two-by-two">
-              <DiagramNode title="גירשא (צבי הירש)" meta="~1885 · נישא בגומל 1916 · אולי #244 מ־1918" />
+              <DiagramNode title="ר׳ צבי הירש אזימוב" meta="תרמ״ה–תרע״ח · החצי השמאלי של #244" />
               <DiagramNode title="שלמה מענדל אזימוב" meta="לוד · במרכז תמונת כפר חב״ד" />
               <DiagramNode
                 title="שיינא אזימוב + יחיאל יוסף ריבקין"
                 meta="1888–1982 · הורי זושא ופריידא לוין"
               />
               <DiagramNode title="פריידא אזימוב + זוסמן ריבקין" meta="הורי יצחק ריבקין" />
+            </div>
+          </li>
+          <li>
+            <DiagramLink kind="hypothesis" label="ענף צדדי לפי התשורה — מאשא מאלה, אחות או אחות־למחצה של חיה שרה" />
+            <div className="branch-split">
+              <DiagramNode title="מאשא מאלה + מרדכי פבזנר" meta="תשורה עמ׳ 17" />
+              <DiagramNode title="שיינא באשא + יהושע זעליג ריבקין" meta="מצבה #325 · תשורה עמ׳ 32–33" />
             </div>
           </li>
         </ol>
