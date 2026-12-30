@@ -197,7 +197,7 @@ export function AzimovBranchDiagram() {
             <div className="branch-split">
               <DiagramNode
                 title="ר׳ משה ניסן ב״ר זלמן אזימוב"
-                meta="נפ׳ כסלו תרפ״ד 1923/24 · מצבה #244"
+                meta="נפ׳ כסלו תרפ״ד 1923 · מצבה #244"
                 tone="anchor"
               />
               <DiagramNode

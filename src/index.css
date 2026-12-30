@@ -839,6 +839,9 @@ th { background: #f6efe3; font-weight: 600; }
 .fact-card.rejected { border-color: #e4c4be; }
 .lead-stack { display: grid; gap: 12px; }
 .open-lead-card { border-style: dashed; }
+.checked-lead-card { border-color: #e4c4be; background: #fbf6f3; }
+.checked-lead-card .source-list { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.checked-lead-card .source-url { display: block; }
 .next-steps { margin: 0 0 18px; padding-inline-start: 22px; display: grid; gap: 12px; }
 .next-steps p { margin: 4px 0 0; color: var(--muted); }
 .roots-sources { display: grid; gap: 8px; }
