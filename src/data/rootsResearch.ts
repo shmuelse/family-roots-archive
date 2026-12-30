@@ -20,12 +20,21 @@ export interface ArchiveRow {
   detail: string
 }
 
+export interface CheckedLead {
+  id: string
+  title: string
+  body: string
+  photoLabel: string
+  photoUrl: string
+}
+
 export const PAGE_TITLE = 'מחקר השורשים: עובדות מול קצות חוט פתוחים'
 export const PAGE_SUMMARY =
   'תמונת מצב עדכנית של ענפי פרוסטקוב, אזימוב וריבקין בקלימוביץ׳, פטרוביצ׳י ושומיאץ׳ — מה מאומת במסמכים ובמצבות, מה נשלל, ואיך מתקדמים מכאן.'
 
 export const TOC_ITEMS = [
   { id: 'snapshot', label: 'תמונת מצב והתפנית במחקר' },
+  { id: 'cemetery-survey', label: 'סקר בית הקברות בקלימוביץ׳' },
   { id: 'diagrams', label: 'תרשימי הענפים והחיבור המשוער' },
   { id: 'facts', label: 'עובדות מאומתות מול טענות שנשללו' },
   { id: 'open-leads', label: 'קצות חוט פתוחים להמשך החקירה' },
@@ -53,7 +62,7 @@ export const FACTS: ResearchFact[] = [
     status: 'verified',
     title: 'ר׳ משה ניסן ב״ר זלמן',
     detail:
-      'נפטר בכסלו תרפ״ד (1923/24). מצבה כפולה #244 עם צבי הירש בן משה (תרע״ח). שם האב על האבן: זלמן בלבד.',
+      'נפטר בכסלו תרפ״ד (1923). מצבה כפולה #244 עם צבי הירש בן משה (תרע״ח). שם האב על האבן: זלמן בלבד.',
   },
   {
     id: 'fact-mother-side',
@@ -114,9 +123,9 @@ export const FACTS: ResearchFact[] = [
 export const OPEN_LEADS: OpenLead[] = [
   {
     priority: 1,
-    badge: 'עדיפות 1 · שאלת מפתח',
+    badge: 'עדיפות 1 · שאלת מפתח · פויזנר #232 כמעט נפסל',
     title: 'מי הוא ר׳ צבי, אביה של חיה שרה (#134)?',
-    body: 'זהותו המלאה עדיין אינה ידועה. לבדיקה גם מצבה #232 — צבי הירש בן אלחנן פויזנר, נפטר 1914/15 — והסייג האשכנזי: אם גירשא נולד בערך ב־1885, לא סביר שנקרא על שם מי שנפטר אחרי לידתו.',
+    body: 'זהותו המלאה עדיין אינה ידועה. מצבה #232 — צבי הירש בן אלחנן פויזנר, נפטר 1914/15 — כמעט נפסלה: מצבה #177 רושמת את חנה בת ר׳ צבי הירש שו״ב, כנראה בתו של פויזנר השוחט; מאחר שהנכד גירשא נולד בערך ב־1885 ונקרא כנראה על שם סבו המנוח, פויזנר כמעט נפסל כאביה של חיה שרה. סקר בית הקברות המלא מדצמבר 2026 לא מצא מצבה של ר׳ צבי, ולא מצבה של צבי/הירש שנפטר לפני 1890.',
   },
   {
     priority: 2,
@@ -147,8 +156,9 @@ export const OPEN_LEADS: OpenLead[] = [
 export const ARCHIVE_ROWS: ArchiveRow[] = [
   {
     source: 'סקר בית העלמין קלימוביץ׳ 2021',
-    availability: 'זמין אונליין',
-    detail: 'כ־695 מצבות, כולל עוגני המחקר #134, #244, #152a, #280 ו־#375.',
+    availability: 'נבדק במלואו בדצמבר 2026',
+    detail:
+      '653 קבוצות מצבות מתוך כ־1,185 תצלומי הסקר פוענחו, כולל עוגני המחקר #134, #244, #152a, #280 ו־#375. לא נמצאה מצבה של ר׳ צבי, אביה של חיה שרה.',
   },
   {
     source: 'JewishGen — מאגר בלארוס',
@@ -176,8 +186,8 @@ export const ARCHIVE_ROWS: ArchiveRow[] = [
 export const NEXT_STEPS = [
   {
     n: 1,
-    title: 'לזהות את ר׳ צבי',
-    body: 'להשוות את מצבה #134 למצבה #232 ולרשומות פטירה ונישואין בקלימוביץ׳, תוך שמירה על הסייג האשכנזי מול גירשא יליד ~1885.',
+    title: 'לזהות את ר׳ צבי בארכיון מינסק',
+    body: 'בית הקברות בקלימוביץ׳ כבר נבדק במלואו. הכיוון הבא הוא ספרי המטריקה, רשימות המפקד ורשימות ההשלמה ב־NIAB Fond 2406 ו־Fond 2151.',
   },
   {
     n: 2,
@@ -196,11 +206,41 @@ export const NEXT_STEPS = [
   },
 ]
 
+export const CEMETERY_SURVEY = {
+  title: 'בית הקברות בקלימוביץ׳ נבדק במלואו (דצמבר 2026)',
+  body: '653 קבוצות מצבות מתוך כ־1,185 תצלומי הסקר פוענחו. לא נמצאה מצבה של ר׳ צבי (אביה של חיה שרה), ולא נמצאה שם אף מצבה של צבי/הירש שנפטר לפני 1890. הממצא מתיישב עם ההערכה שנפטר בערך ב־1881–1885 (שנים שבהן חסרים ספרי הפטירות של קלימוביץ׳), ומכאן שהכיוון הבא הוא ספרי המטריקה, רשימות המפקד ורשימות ההשלמה בארכיון במינסק (NIAB Fond 2406, Fond 2151) — ולא בית הקברות.',
+}
+
+export const CHECKED_LEADS: CheckedLead[] = [
+  {
+    id: 'grave-177',
+    title: 'מצבה 177: חנה בת ר׳ צבי הירש שו״ב',
+    body: 'כנראה 1918 — כנראה בתו של צבי הירש פויזנר השוחט (מצבה 232, נפטר 1914/15). מאחר שהנכד גירשא נולד בערך ב־1885 ונקרא כנראה על שם סבו המנוח, פויזנר כמעט נפסל כאביה של חיה שרה. נבדק, לא נוסף לעץ, ואינו משפחה.',
+    photoLabel: 'תצלום מצבה 177 ב־Google Drive',
+    photoUrl: 'https://drive.google.com/file/d/19x8xmgALdJH5ZzWQqDzIghbo8RXIXuG5/view',
+  },
+  {
+    id: 'grave-325',
+    title: 'מצבה 325: יהושע זעליג בן שמעון הכהן',
+    body: 'שם משפחה אולי ריבקין (בקטלוג הרוסי Рывкин או Рабкин), כנראה 1928/29. אין קשר ידוע לזוסמן ופריידא ריבקין. נבדק, לא נוסף לעץ, ואינו משפחה.',
+    photoLabel: 'תצלום מצבה 325 ב־Google Drive',
+    photoUrl: 'https://drive.google.com/file/d/1XKaWX_y9MvaTV0ocDJCYWaqSDY87JZXN/view',
+  },
+]
+
 export const SOURCE_LINKS = [
   { label: 'קטלוג בית העלמין בקלימוביץ׳', url: 'http://mogjewshistory.ru/Klimovichi' },
   {
     label: 'תיקיית סקר קלימוביץ׳ ב־Google Drive',
     url: 'https://drive.google.com/drive/folders/14Jqt5BbZ1b1W1_ftzkgzedjTLdsEsE8B',
+  },
+  {
+    label: 'תצלום מצבה 177 ב־Google Drive',
+    url: 'https://drive.google.com/file/d/19x8xmgALdJH5ZzWQqDzIghbo8RXIXuG5/view',
+  },
+  {
+    label: 'תצלום מצבה 325 ב־Google Drive',
+    url: 'https://drive.google.com/file/d/1XKaWX_y9MvaTV0ocDJCYWaqSDY87JZXN/view',
   },
   { label: 'מפתח ניאב פונד 2406 אופיס 1', url: 'https://inv.velikie.org/archive/niab/2406/1/' },
   { label: 'מפתח ניאב פונד 2151 אופיס 1', url: 'https://inv.velikie.org/archive/niab/2151/1/' },

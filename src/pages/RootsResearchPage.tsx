@@ -7,6 +7,8 @@ import {
 } from '../components/ResearchDiagrams'
 import {
   ARCHIVE_ROWS,
+  CEMETERY_SURVEY,
+  CHECKED_LEADS,
   FACTS,
   NEXT_STEPS,
   OPEN_LEADS,
@@ -59,7 +61,7 @@ export function RootsResearchPage({ onBackToTree }: RootsResearchPageProps) {
         <button type="button" className="ghost-btn roots-back" onClick={onBackToTree}>
           חזרה לעץ המשפחה
         </button>
-        <p className="eyebrow">דף מחקר עצמאי · עודכן 28–29 בדצמבר 2026</p>
+        <p className="eyebrow">דף מחקר עצמאי · עודכן 30 בדצמבר 2026</p>
         <h2>{PAGE_TITLE}</h2>
         <p className="roots-summary"><BidiText text={PAGE_SUMMARY} /></p>
         <nav className="roots-toc" aria-label="תוכן עניינים">
@@ -106,6 +108,33 @@ export function RootsResearchPage({ onBackToTree }: RootsResearchPageProps) {
                 <span>{photo.credit}</span>
               </figcaption>
             </figure>
+          ))}
+        </div>
+      </section>
+
+      <section id="cemetery-survey" className="roots-section">
+        <h3>סקר בית הקברות בקלימוביץ׳ — דצמבר 2026</h3>
+        <aside className="roots-callout">
+          <p className="diagram-kicker">{CEMETERY_SURVEY.title}</p>
+          <p><BidiText text={CEMETERY_SURVEY.body} /></p>
+        </aside>
+        <h4>קצוות חוט שנבדקו ולא אומתו</h4>
+        <p className="section-lead">
+          אלה קצוות חוט שנבדקו ולא אומתו. הם לא נוספו לעץ המשפחה, ואינם משפחה.
+        </p>
+        <div className="lead-stack">
+          {CHECKED_LEADS.map((lead) => (
+            <article key={lead.id} className="info-card checked-lead-card">
+              <span className="badge">נבדק · לא אומת · לא משפחה</span>
+              <h4><BidiText text={lead.title} /></h4>
+              <p><BidiText text={lead.body} /></p>
+              <ul className="source-list">
+                <li>
+                  <a href={lead.photoUrl} target="_blank" rel="noreferrer">{lead.photoLabel}</a>
+                  <span className="source-url">{lead.photoUrl}</span>
+                </li>
+              </ul>
+            </article>
           ))}
         </div>
       </section>

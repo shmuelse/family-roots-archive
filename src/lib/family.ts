@@ -223,7 +223,7 @@ export function siblingsOf(people: Person[], person: Person): Person[] {
 }
 
 const LTR_RUN =
-  /[A-Za-z\u0400-\u04FF0-9]+(?:(?:\s*[./:'’+\-–—]\s*|\s+)[A-Za-z\u0400-\u04FF0-9]+)*/g
+  /[A-Za-z\u0400-\u04FF0-9]+(?:(?:\s*[./:'’+\-–—,]\s*|\s+)[A-Za-z\u0400-\u04FF0-9]+)*/g
 
 export function isolateLtrRuns(text: string): string {
   if (!text) return text
